@@ -221,7 +221,7 @@ rivet_body = head(
       <div class="section__head">
         <p class="label">How it's run</p>
         <h2 class="h2" id="run-title" data-split>A professional codebase.</h2>
-        <p>I plan the architecture, write the specs and direct AI coding tools, then test, debug and ship each release myself. Version control is on GitHub, tasks live in Linear, crashes report through Sentry, and Greptile reviews the code before every release. There are 882 automated tests.</p>
+        <p>I plan the architecture, write the specs and direct AI coding tools, then test, debug and ship each release myself. Version control is on GitHub, tasks live in Linear, and Greptile reviews the code before every release. There are 882 automated tests.</p>
       </div>
       <ol class="points">
         <li data-reveal>
