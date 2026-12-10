@@ -22,7 +22,18 @@ css/site.css      all styles (v5)
 js/site.js        all motion: GSAP 3.12.5 + ScrollTrigger and Lenis 1.1.13, self-hosted in js/vendor/
 img/              web-ready WebP images
 will-kirby-cv.pdf the CV (allowlisted in .assetsignore)
+tools/            build_inner.py (inner pages), optimize.py (images); not deployed
 ```
+
+## Editing the inner pages
+
+`rivet/`, `investigation/`, `about/` and `now/` are generated. Edit their content in `tools/build_inner.py`, then run:
+
+```bash
+python tools/build_inner.py
+```
+
+The homepage, `index.html`, is edited by hand.
 
 ## Run locally
 

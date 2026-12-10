@@ -1,0 +1,523 @@
+# Generates the inner pages (rivet, investigation, about, now) on the v5 system.
+# Edit the content here, then run from the site folder: python tools/build_inner.py
+# The homepage (index.html) is written by hand and is not touched.
+import sys, os
+
+SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+
+HEAD = """<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
+  <meta name="theme-color" content="#F4F3EF">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://willkirby.co.uk{path}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://willkirby.co.uk{path}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E0F11'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E">
+  <script>
+    // Motion is opt-in. Hidden start states only apply under html.anim.
+    (function (d) {{
+      var c = d.documentElement.classList;
+      c.replace('no-js', 'js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {{
+        c.add('anim');
+        setTimeout(function () {{ if (!window.__wkReady) c.remove('anim'); }}, 3500);
+      }}
+    }})(document);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/vendor/gsap.min.js" defer></script>
+  <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/js/vendor/lenis.min.js" defer></script>
+  <script src="/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav__bar glass">
+      <a class="nav__brand" href="/" aria-label="Will Kirby, home">Will Kirby</a>
+      <nav aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#achievements">Achievements</a></li>
+          <li><a href="/about/"{cur_about}>About</a></li>
+          <li><a href="/now/"{cur_now}>Now</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="mailto:will@willkirby.co.uk">Email me</a>
+    </div>
+  </header>
+
+  <main id="main">
+"""
+
+FOOT = """
+    <a class="next wrap" href="{next_href}">
+      <span class="label">Up next</span>
+      <span class="next__title">{next_title} <span aria-hidden="true">→</span></span>
+    </a>
+  </main>
+
+  <footer class="footer wrap">
+    <p>© 2026 Will Kirby · <a class="link" href="https://kirbysystems.uk">Kirby Systems</a></p>
+    <p><a class="link" href="/rivet/">RIVET case study</a> · <a class="link" href="/investigation/">Investigation</a> · <a class="link" href="/about/">About</a> · <a class="link" href="/now/">Now</a></p>
+  </footer>
+</body>
+</html>
+"""
+
+
+def page(path, title, desc, body, next_href, next_title):
+    html = HEAD.format(title=title, desc=desc, path=path,
+                       cur_about=' aria-current="page"' if path == '/about/' else '',
+                       cur_now=' aria-current="page"' if path == '/now/' else '')
+    html += body + FOOT.format(next_href=next_href, next_title=next_title)
+    assert '—' not in html, f'em dash in {path}'
+    out = os.path.join(SITE, path.strip('/'), 'index.html')
+    with open(out, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(html)
+    print('wrote', out)
+
+
+def head(label, h1, lede, actions=''):
+    return f"""
+    <header class="page-head wrap">
+      <p class="label">{label}</p>
+      <h1 id="page-title"><span class="mask"><span class="mask__in">{h1}</span></span></h1>
+      <p class="page-head__lede">{lede}</p>
+      {f'<div class="page-head__actions">{actions}</div>' if actions else ''}
+    </header>
+"""
+
+
+def shot(name, sizes_avail, w, h, alt, cap, tag='', sizes='(min-width: 961px) 31vw, 92vw', full=None):
+    srcset = ', '.join(f'/img/{name}-{s}.webp {s}w' for s in sizes_avail)
+    small = f'/img/{name}-{sizes_avail[min(1, len(sizes_avail)-1)]}.webp'
+    big = full or f'/img/{name}-{sizes_avail[-1]}.webp'
+    t = f'<span class="shot__tag">{tag}</span>' if tag else ''
+    return (f'<figure class="shot" data-reveal><a href="{big}"><img src="{small}" srcset="{srcset}" sizes="{sizes}" '
+            f'width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt} Open full size."></a>'
+            f'<figcaption>{t}{cap}</figcaption></figure>')
+
+
+# ---------------- RIVET ----------------
+ms = [
+    ('M1', 'ms-m1-shell', 'The shell', 'An empty window with the navigation, theme and command bar in place before any features: the frame everything else hangs on.', 'RIVET M1: the empty application shell with sidebar navigation.'),
+    ('M2', 'ms-m2-hud', 'Live HUD, processes and services', 'Real CPU, memory, GPU, disk and network readings once a second, plus process and service lists with signed-publisher checks.', 'RIVET M2: the live HUD with CPU, memory, GPU, disk and network tiles.'),
+    ('M3', 'ms-m3-startup', 'Startup manager', 'Every app that launches with Windows, how much it slows startup, and a safe way to delay or disable it.', 'RIVET M3: the startup manager listing startup apps and their impact.'),
+    ('M4', 'ms-m4-tweaks', 'Cleanup and tweaks', 'Reclaimable space by category and plain-English Windows settings, each one reversible.', 'RIVET M4: the Tweaks screen with plain-English Windows settings.'),
+    ('M5', 'ms-m5-sprint', 'Focus sprint', 'A pomodoro-style sprint ring that can lock distractions for the length of a session.', 'RIVET M5: the focus sprint ring counting down.'),
+    ('M7', 'ms-m7-console', 'Command console', 'A keyboard-first console: type a command instead of clicking through screens.', 'RIVET M7: the command console with its help output.'),
+    ('M8', 'ms-m8-ask', 'Ask RIVET', "A local AI that answers questions about your PC using the app's own live readings, with nothing sent off the machine.", 'RIVET M8: Ask RIVET answering why the PC is slow.'),
+]
+ms_html = '\n'.join(
+    f'''          <li>
+            <div class="ms__text" data-reveal><p class="label">{k}</p><h3 class="h3">{t}</h3><p>{d}</p></div>
+            {shot(n, [480, 960, 1600], 960, 600, a, '', sizes='(min-width: 861px) 54vw, 92vw')}
+          </li>''' for k, n, t, d, a in ms)
+
+dirs = [
+    ('A', 'dir-liquid-glass', 'Liquid glass', 'Frosted panels over colour'),
+    ('B', 'dir-fluent-mica', 'Fluent / Mica', 'Native Windows 11 look'),
+    ('C', 'dir-swiss-editorial', 'Swiss editorial', 'Big numbers, quiet type'),
+    ('D', 'dir-neo-brutalist', 'Neo-brutalist', 'Loud blocks and hard edges'),
+]
+def dir_tab(i, k, n, t, d):
+    on = i == 0
+    return (f'          <button class="dirs__tab" role="tab" id="dir-tab-{k.lower()}" aria-controls="dir-{k.lower()}" '
+            f'aria-selected="{"true" if on else "false"}" tabindex="{0 if on else -1}">'
+            f'<span class="shot__tag">{k}</span><b>{t}</b><span class="dirs__desc">{d}</span></button>')
+def dir_panel(i, k, n, t, d):
+    return (f'          <div class="dirs__panel{" is-on" if i == 0 else ""}" id="dir-{k.lower()}" role="tabpanel" aria-labelledby="dir-tab-{k.lower()}"><figure>'
+            f'<a href="/img/{n}-1600.webp"><img src="/img/{n}-960.webp" srcset="/img/{n}-480.webp 480w, /img/{n}-960.webp 960w, /img/{n}-1600.webp 1600w" '
+            f'sizes="(min-width: 961px) 60vw, 92vw" width="960" height="600" loading="lazy" decoding="async" '
+            f'alt="RIVET design direction {k}: {t}, {d.lower()}. Open full size."></a>'
+            f'<figcaption><span class="shot__tag">{k}</span><b>{t}</b>{d}</figcaption></figure></div>')
+dirs_html = ('      <div class="dirs" data-dirs>\n'
+             '        <div class="dirs__tabs" role="tablist" aria-label="Design directions">\n'
+             + '\n'.join(dir_tab(i, *x) for i, x in enumerate(dirs)) + '\n'
+             '        </div>\n'
+             '        <div class="dirs__frame">\n'
+             + '\n'.join(dir_panel(i, *x) for i, x in enumerate(dirs)) + '\n'
+             '        </div>\n'
+             '      </div>')
+
+today = [
+    ('rivet-guard', [640, 1280, 1920], 640, 360, 'Guard &amp; Restore', 'Watches for Windows updates that change your settings'),
+    ('rivet-checkup', [640, 1280, 1920], 640, 360, 'Checkup', "What's slowing the PC down, with a fix for each"),
+    ('rivet-ask', [640, 1280, 1920], 640, 360, 'Ask RIVET', 'On-device answers about your own PC'),
+    ('rivet-processes', [480, 960, 1920], 960, 540, 'Processes', 'Signed-publisher checks on everything running'),
+    ('rivet-history', [480, 960, 1920], 960, 540, 'History', 'Every change logged, with roll back to a date'),
+    ('rivet-cleanup', [480, 960, 1920], 960, 540, 'Cleanup', 'Reclaimable space by category'),
+]
+today_html = '\n'.join('          ' + shot(n, s, w, h, f'RIVET {t} screen: {d[0].lower() + d[1:]}.', f'<b>{t}</b>{d}') for n, s, w, h, t, d in today)
+
+rivet_body = head(
+    'Case study', 'RIVET',
+    'A native Windows system manager that started life as a PowerShell script. How it was designed and built, and the problems that only showed up once real people could install it.',
+    '<a class="btn btn--primary" href="https://get-rivet.com" data-magnet>Try RIVET <span class="btn__icon" aria-hidden="true">↗</span></a>'
+    '<a class="btn btn--ghost" href="https://apps.microsoft.com/detail/9nvh0c7jzk0m?cid=willkirby">Microsoft Store <span class="btn__icon" aria-hidden="true">↗</span></a>') + f"""
+    <div class="wrap section" style="padding-top: clamp(48px, 6vw, 80px)">
+      <figure class="shot">
+        <img src="/img/rivet37-spark-1600.webp" srcset="/img/rivet37-spark-800.webp 800w, /img/rivet37-spark-1600.webp 1600w" sizes="(min-width: 1400px) 1320px, 92vw" width="1600" height="1071" fetchpriority="high" alt="Ask RIVET answering Why is my PC slow, with the measurements behind the answer and a fix button">
+      </figure>
+      <dl class="facts" style="margin-top: clamp(48px, 6vw, 80px)">
+        <div><dt class="label">Current version</dt><dd>3.7.8</dd></div>
+        <div><dt class="label">Store installs</dt><dd data-count="93">93</dd></div>
+        <div><dt class="label">2.x downloads</dt><dd data-count="137">137</dd></div>
+        <div><dt class="label">Built with</dt><dd>.NET 10</dd></div>
+      </dl>
+      <p class="stats__note">Store figures from Partner Center, 10 December 2026: 93 installs across 29 countries from 543 listing views, a 17.1% conversion rate. itch.io figure as of 7 December 2026.</p>
+    </div>
+
+    <section class="section wrap" aria-labelledby="story-title">
+      <div class="section__head">
+        <p class="label">The story</p>
+        <h2 class="h2" id="story-title" data-split>A script that kept growing up.</h2>
+      </div>
+      <ol class="rows">
+        <li data-reveal><span class="rows__key">1.0</span><h3 class="rows__title">Jarvis</h3><p class="rows__text">A personal productivity tool. Never shipped, but it started everything.</p></li>
+        <li data-reveal><span class="rows__key">2.x</span><h3 class="rows__title">PowerShell</h3><p class="rows__text">Thousands of lines in a single script. Released on itch.io in Free, Lite and Pro tiers: 137 downloads. <a class="link" href="https://github.com/WilliamKirbyyyyyy/rivet">Source on GitHub</a></p></li>
+        <li data-reveal><span class="rows__key">3.0 to 3.3</span><h3 class="rows__title">Native app</h3><p class="rows__text">Rebuilt from scratch in C# with .NET 10 and WPF. Live on the Microsoft Store since 29 July 2026.</p></li>
+        <li data-reveal><span class="rows__key">3.5</span><h3 class="rows__title">Guard &amp; rollback</h3><p class="rows__text">Eleven new features, including a first-run checkup, Guard &amp; Restore and roll back to a date.</p></li>
+        <li data-reveal><span class="rows__key">3.6</span><h3 class="rows__title">Ten languages, new looks</h3><p class="rows__text">Translated into nine more languages, with new themes that each have their own layout, all meeting WCAG AA contrast.</p></li>
+        <li class="is-now" data-reveal><span class="rows__key">3.7 to 3.7.8, now</span><h3 class="rows__title">Spark, and ten times lighter</h3><p class="rows__text">An assistant you summon over any app, answers that show their measurements, before-and-after proof for every fix, and a model picker sized to your PC. Idle CPU fell from 24.4% to 2.3% of one core.</p></li>
+      </ol>
+    </section>
+
+    <section class="section wrap" aria-labelledby="design-title">
+      <div class="section__head">
+        <p class="label">Design</p>
+        <h2 class="h2" id="design-title" data-split>Four directions before one line of UI.</h2>
+        <p>Before writing any interface code I mocked the same screen in four very different visual styles, to decide what RIVET should feel like rather than defaulting to the first idea.</p>
+      </div>
+{dirs_html}
+    </section>
+
+    <section class="section wrap" aria-labelledby="ms-title">
+      <div class="section__head">
+        <p class="label">Build</p>
+        <h2 class="h2" id="ms-title" data-split>Ten milestones, each one runnable.</h2>
+        <p>RIVET 3 was built in ten milestones, written to a spec, with the core logic covered by automated tests. Each milestone had to run before the next one started.</p>
+      </div>
+      <ol class="ms">
+{ms_html}
+      </ol>
+      <p class="ms__more">Not pictured: M6 tasks, deadlines and progression (with an importer for RIVET 2.x data), M9 licensing and the free trial, and M10 packaging and Microsoft Store certification.</p>
+    </section>
+
+    <section class="section wrap" aria-labelledby="run-title">
+      <div class="section__head">
+        <p class="label">How it's run</p>
+        <h2 class="h2" id="run-title" data-split>A professional codebase.</h2>
+        <p>I plan the architecture, write the specs and direct AI coding tools, then test, debug and ship each release myself. Version control is on GitHub, tasks live in Linear, crashes report through Sentry, and Greptile reviews the code before every release. There are 882 automated tests.</p>
+      </div>
+      <ol class="points">
+        <li data-reveal>
+          <p class="label">A · Packaging</p>
+          <h3>Tweaks that silently did nothing</h3>
+          <p>Store apps run in a container that quietly redirects registry writes. Every tweak looked applied but changed nothing. I proved it by measuring on the installed Store build, not by reading code. When Store review refused the standard opt-out twice, I found a fix that works within the rules.</p>
+        </li>
+        <li data-reveal>
+          <p class="label">B · Local AI</p>
+          <h3>Measured, not guessed</h3>
+          <p>Ask RIVET moved from a separate local AI server to an engine bundled in the app, with a model download that only happens if you agree. That's the single network connection RIVET makes. I built an evaluation harness and let the results decide; one technique stayed switched off because the numbers showed it made answers worse.</p>
+        </li>
+        <li data-reveal>
+          <p class="label">C · Real hardware</p>
+          <h3>One Wi-Fi card, seven times</h3>
+          <p>Windows lists a network adapter once per filter driver attached to it, so a single Wi-Fi card showed up seven times with a nonsense link speed. Tests passed; a real machine didn't. RIVET now works out which adapters are real.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section wrap" aria-labelledby="shots-title">
+      <div class="section__head">
+        <p class="label">Inside the app</p>
+        <h2 class="h2" id="shots-title" data-split>Six screens from RIVET 3.5.</h2>
+      </div>
+      <div class="gallery gallery--3">
+{today_html}
+      </div>
+      <div class="page-head__actions" style="margin-top: 48px">
+        <a class="btn btn--primary btn--lg" href="https://apps.microsoft.com/detail/9nvh0c7jzk0m?cid=willkirby" data-magnet>Get RIVET on the Microsoft Store <span class="btn__icon" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+"""
+page('/rivet/', 'RIVET case study · Will Kirby', 'How I built RIVET, a native Windows system manager, from a PowerShell script to the Microsoft Store.', rivet_body, '/investigation/', 'Investigation')
+
+
+# ---------------- Investigation ----------------
+def ev(tag, name, h, alt, cap):
+    return (f'<li data-reveal><a href="/img/{name}-1008.webp"><img src="/img/{name}-300.webp" srcset="/img/{name}-300.webp 300w, /img/{name}-600.webp 600w" '
+            f'sizes="(min-width: 961px) 23vw, (min-width: 641px) 30vw, 46vw" width="300" height="{h}" loading="lazy" decoding="async" alt="{alt} Open full size."></a>'
+            f'<p><span class="shot__tag">{tag}</span>{cap}</p></li>')
+
+nov = [
+    ('N01', 'temu-n1', 638, 'Temu listing for a six-pack of handheld spring fireworks tubes, shipped from the UK, from a store ranked in Stationery and Gift Wrapping.', '“6-Pack Handheld Spring Fireworks Tube Set”, £8.22, ships from the UK. The store is ranked in Stationery &amp; Gift Wrapping.'),
+    ('N02', 'temu-n2', 638, 'Temu listing for two No.60 industrial stainless steel scalpel blades.', 'Two No.60 stainless-steel blades, £1.92. 286 sold.'),
+    ('N03', 'temu-n3', 668, 'Temu checkout screen showing the fireworks set and the Order and Pay button, with personal details blacked out.', 'The checkout, with the “Order and Pay” button. No age prompt. The only notice on the blades was a £10 minimum order. Personal details redacted.'),
+]
+feb = [
+    ('E01', 'temu-e1', 'Temu UK homepage showing two disposable vapes in Clearance deals.', 'Disposable vapes in “Clearance deals” on the homepage, £4.12 and £3.56. Their sale has been banned UK-wide since June 2025.'),
+    ('E02', 'temu-e2', 'Temu listing for a 510 vape battery pen, ranked in the Power Tools category.', 'A 510 vape battery with charger, ranked #15 in Power Tools. 8.2K+ sold.'),
+    ('E03', 'temu-e3', 'Temu listing for mini cake sparklers, ranked in the Makeup category.', 'Mini cake sparklers, ranked #10 in Makeup. 904 sold.'),
+    ('E04', 'temu-e4', 'Temu listing for a heavy-duty ice pick.', 'A heavy-duty stainless-steel ice pick, £9.42. 404 sold.'),
+    ('E05', 'temu-e5', 'Temu listing for Roundup weedkiller in the Pet Food and Treats category.', 'Roundup weedkiller, listed under Pet Food &amp; Treats.'),
+    ('E06', 'temu-e6', 'Temu listing for slug and snail killer in the Pet Food and Treats category.', 'Slug and snail killer, also under Pet Food &amp; Treats.'),
+    ('E07', 'temu-e7', 'Temu listing for rat and mouse poison in the ultrasonic repellers category.', 'Rat and mouse poison blocks, under Ultrasonic Insect &amp; Pest Repellers.'),
+    ('E08', 'temu-e8', 'Temu listing for sterile syringes in the Kitchen Utensils category.', 'Twenty sterile syringes, under Kitchen Utensils &amp; Supplies.'),
+    ('E09', 'temu-e9', 'Temu listing for chlorine pool tablets with a danger label.', '1 kg of chlorine pool tablets labelled DANGER, £4.06. 947 sold.'),
+    ('E10', 'temu-e10', 'Temu listing for a beginner tattoo kit with needles and ink.', 'Beginner tattoo kit with needles and ink, £4.03. 2.2K+ sold.'),
+    ('E11', 'temu-e11', 'Temu listing for a set of tattoo inks.', 'Tattoo ink set with no visible REACH labelling.'),
+    ('E12', 'temu-e12', 'Temu listing for a testosterone supplement.', 'A testosterone-support supplement, under Diet &amp; Sports Nutrition.'),
+]
+nov_html = '\n'.join('        ' + ev(t, n, h, a, c) for t, n, h, a, c in nov)
+feb_html = '\n'.join('        ' + ev(t, n, 629, a, c) for t, n, a, c in feb)
+
+inv_body = head(
+    'Investigation · February 2026, updated November', 'What the app doesn’t check.',
+    'On 4 and 5 February 2026 I recorded twelve listings on the Temu UK app for products that are age-restricted or banned from sale in the UK. Each could be added to the basket with no age check shown. I wrote it up with the law each listing engages and submitted it to Trading Standards.',
+    '<a class="btn btn--ghost" href="#evidence">See the evidence <span class="btn__icon" aria-hidden="true">↓</span></a>') + f"""
+    <section class="section wrap" id="update" aria-labelledby="update-title">
+      <div class="section__head">
+        <p class="label">Update · 1 November 2026</p>
+        <h2 class="h2" id="update-title" data-split>All the way to “Order and Pay”.</h2>
+        <p>In February I only showed that restricted items could go in the basket. On 1 November 2026 I went further. In the Temu UK Android app, I took two items from search, to the basket, to Temu’s final “Order and Pay” screen: a pack of six “Spring Fireworks” tubes listed by a store ranked in Stationery &amp; Gift Wrapping, and a pack of No.60 scalpel blades. No age prompt appeared at any step. I stopped before paying.</p>
+      </div>
+      <ol class="evidence">
+{nov_html}
+      </ol>
+      <div class="pair">
+        <div class="card" data-reveal>
+          <p class="label">Where this has gone</p>
+          <ol>
+            <li>Trading Standards: the February report, updated with this evidence through the Citizens Advice consumer service on 22 November 2026.</li>
+            <li>The Office for Product Safety and Standards, the UK’s national product regulator.</li>
+            <li>My MP, asking what happened to the February report.</li>
+          </ol>
+        </div>
+        <div class="card" data-reveal>
+          <p class="label">What this doesn’t show</p>
+          <p>I didn’t pay, so I make no claim about any check after payment or at delivery. Reaching the payment screen isn’t a completed sale. The steps were filmed in one continuous screen recording, which I’ve kept but not published because it shows my address.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="found-title">
+      <div class="section__head">
+        <p class="label">What I found</p>
+        <h2 class="h2" id="found-title" data-split>Six patterns, one gap.</h2>
+      </div>
+      <ol class="findings">
+        <li data-reveal><span class="findings__tag">01</span><span><b>Disposable vapes on sale</b>, promoted on the homepage, though selling them has been unlawful UK-wide since 1 June 2025.</span></li>
+        <li data-reveal><span class="findings__tag">02</span><span><b>Vape hardware sold as a “power tool”</b>, described as ideal for “indoor and outdoor repairs”: wording an age filter wouldn’t catch.</span></li>
+        <li data-reveal><span class="findings__tag">03</span><span><b>Sparklers listed under “Makeup”.</b> Supplying these fireworks to under-18s is prohibited.</span></li>
+        <li data-reveal><span class="findings__tag">04</span><span><b>Bladed and pointed articles</b>, which can’t be sold to under-18s, with no age step shown.</span></li>
+        <li data-reveal><span class="findings__tag">05</span><span><b>Tattoo inks with no visible compliance labelling</b> in the listing.</span></li>
+        <li data-reveal><span class="findings__tag">06</span><span><b>Poisons and sharps in unrelated categories</b>: weedkiller under Pet Food, rat poison under Insect Repellers, syringes under Kitchen Utensils.</span></li>
+      </ol>
+      <blockquote class="callout" data-reveal>
+        <p class="label">The point about capability</p>
+        <p>Temu already blurs sexual-wellness listings behind an “Adults only” overlay, so the platform can gate a category. It didn’t appear to apply anything similar to vapes, fireworks, blades, pesticides or medical sharps.</p>
+      </blockquote>
+    </section>
+
+    <section class="section wrap" id="evidence" aria-labelledby="evidence-title">
+      <div class="section__head">
+        <p class="label">Evidence</p>
+        <h2 class="h2" id="evidence-title" data-split>Twelve dated screenshots.</h2>
+        <p>Captured in the Temu UK iOS app. Each shows the product, price, sales count and the category it was filed under. Tap one to open it full size.</p>
+      </div>
+      <ol class="evidence">
+{feb_html}
+      </ol>
+    </section>
+
+    <section class="section wrap" aria-labelledby="law-title">
+      <div class="section__head">
+        <p class="label">The law</p>
+        <h2 class="h2" id="law-title" data-split>What each listing engages.</h2>
+      </div>
+      <table class="table">
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Products and the UK legislation each engages</caption>
+        <thead><tr><th scope="col">Product</th><th scope="col">Legislation</th></tr></thead>
+        <tbody>
+          <tr><td>Single-use vapes</td><td>Environmental Protection (Single-use Vapes) Regulations: sale and supply unlawful UK-wide from 1 June 2025</td></tr>
+          <tr><td>All vaping products</td><td>18+ age of sale; online sellers must operate age verification</td></tr>
+          <tr><td>Sparklers</td><td>Pyrotechnic Articles (Safety) Regulations 2015: supply of F2 fireworks to under-18s prohibited</td></tr>
+          <tr><td>Knives, ice pick, saw</td><td>Criminal Justice Act 1988 s.141A; Offensive Weapons Act 2019</td></tr>
+          <tr><td>Tattoo inks</td><td>REACH Annex XVII Entry 75: labelling and substance restrictions</td></tr>
+          <tr><td>Tattooing minors</td><td>Tattooing of Minors Act 1969</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section wrap" aria-labelledby="asked-title">
+      <div class="section__head">
+        <p class="label">The report</p>
+        <h2 class="h2" id="asked-title" data-split>What I asked for, and what I didn’t claim.</h2>
+      </div>
+      <div class="pair">
+        <div class="card" data-reveal>
+          <p class="label">What I asked Trading Standards to do</p>
+          <ol>
+            <li>Log the listings for intelligence purposes.</li>
+            <li>Assess the disposable-vape listings first, since that product is banned outright rather than sold without an age check.</li>
+            <li>Consider whether filing vape hardware under “Power Tools” and fireworks under “Makeup” points to a systematic classification failure rather than isolated seller error.</li>
+          </ol>
+        </div>
+        <div class="card" data-reveal>
+          <p class="label">Limits, stated plainly</p>
+          <p>The screenshots come from one browsing session, in the UK app only. I didn’t buy anything, so in February I made no claim about checks at checkout or delivery. (The November update above covers checkout.) A listing being available isn’t evidence that an underage sale happened, and the sales figures are Temu’s own.</p>
+        </div>
+      </div>
+    </section>
+"""
+page('/investigation/', 'Temu investigation · Will Kirby', 'Twelve Temu UK listings for age-restricted or banned products with no age check, mapped to UK law and reported to Trading Standards.', inv_body, '/about/', 'About')
+
+
+# ---------------- About ----------------
+parts = [
+    (1, 'Frame', 'Holds the 2K screen a fixed 35 mm behind the lenses.'),
+    (2, 'Lens rings', 'Two 38 mm lenses, centred 63 mm apart to match the wearer’s eyes.'),
+    (3, 'Back cover', 'A shelf that keeps the motion sensor flat with its cables pointing down, so head tracking reads true, plus a cradle for the Pro Micro board.'),
+    (4, 'Face rim', 'Curved to sit against the face.'),
+    (5, 'Visor', 'One double-curved shell over all the electronics, so it looks like a headset rather than a cardboard box.'),
+    (6, 'Assembled', 'Six printed parts, each sized to fit the print bed in one piece.'),
+]
+frames = '\n'.join(
+    f'            <img{" class=\"is-on\"" if i == 5 else ""} data-frame="{i}" src="/img/build-vr-{i}-1600.webp" srcset="/img/build-vr-{i}-800.webp 800w, /img/build-vr-{i}-1600.webp 1600w" sizes="(min-width: 861px) 54vw, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="{"Exploded render of the VR headset shell: face rim, lens rings, frame, back cover and curved visor, spaced out front to back" if i == 5 else ""}">'
+    for i in range(1, 7))
+parts_html = '\n'.join(f'          <li data-part="{i}"><span class="label">{i:02d}</span><b>{t}</b><p>{d}</p></li>' for i, t, d in parts)
+
+about_body = head(
+    'About', 'Hi, I’m Will.',
+    'I’m a student and indie developer, and the founder of <b>Kirby Systems</b>. RIVET is the first thing I’ve shipped properly: it started as a PowerShell script and is now a native Windows app on the Microsoft Store.') + f"""
+    <section class="section wrap" style="padding-top: clamp(48px, 6vw, 80px)" aria-label="Profile">
+      <div class="feature">
+        <figure class="feature__media">
+          <div class="frame"><img src="/img/will-tree-1280.webp" srcset="/img/will-tree-640.webp 640w, /img/will-tree-1280.webp 1280w, /img/will-tree-1920.webp 1920w" sizes="(min-width: 861px) 56vw, 92vw" width="1280" height="853" fetchpriority="high" data-parallax="5" alt="Will Kirby outdoors under a tree, with a field fence and blue sky behind"></div>
+        </figure>
+        <div class="feature__text prose">
+          <p class="label">Profile</p>
+          <p style="margin-top:16px">I’m at <b>Blundell’s School</b>, where I’m an <b>Academic Scholar</b> and a <b>DT Scholar</b>. I’m aiming at <b>machine learning and business</b>, learning machine learning now and preparing for the <b>UK Olympiad in AI</b>.</p>
+          <p>Alongside the code there are microcontrollers, CAD and 3D printing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="music-title">
+      <div class="feature feature--flip">
+        <figure class="feature__media">
+          <div class="frame"><img src="/img/choir-remembrance-2026-1280.webp" srcset="/img/choir-remembrance-2026-640.webp 640w, /img/choir-remembrance-2026-1280.webp 1280w" sizes="(min-width: 861px) 56vw, 92vw" width="1280" height="853" loading="lazy" decoding="async" data-parallax="6" alt="Blundell’s School choir in white surplices and red poppies, singing outside the chapel at the Remembrance service, November 2026"></div>
+          <figcaption>Remembrance service, November 2026. Photo: Blundell’s School</figcaption>
+        </figure>
+        <div class="feature__text prose">
+          <p class="label">Music</p>
+          <h2 class="h2" id="music-title" data-split>Four choirs and a flute.</h2>
+          <p>I sing in four choirs at Blundell’s: the <b>Full Choir</b>, <b>Chamber Choir</b>, <b>Boys’ Close Harmony</b> and <b>Cantorum</b>. I also play in the <b>Senior Orchestra</b> and the <b>Junior Instrumental Ensemble</b>.</p>
+          <p>Highlights so far: concerts at <b>Exeter Cathedral</b> and <b>Bath Abbey</b>, a tour to Vienna singing at <b>St Stephen’s Cathedral</b> and <b>St Peter’s Church</b>, and this term’s Halloween concert, with the Lacrimosa and the Dies Irae.</p>
+          <p><b>ABRSM Grade 3 Flute with Merit</b> (2026). I was awarded a year of funded singing lessons and I’m working towards Grade 5 Singing and Grade 4 Flute.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="service-title">
+      <div class="section__head">
+        <p class="label">Service and leadership</p>
+        <h2 class="h2" id="service-title" data-split>£450 for Cancer Research UK.</h2>
+        <p>Plus £107.50 Gift Aid: 450% of the £100 target, doing 100 push-ups a day through September 2026. It’s one exercise a day for a different charity each month, as the volunteering section of my DofE Silver.</p>
+      </div>
+      <ul class="rows rows--two">
+        <li data-reveal><span>Cadet, Royal Marines section, Combined Cadet Force</span><span class="label">CCF</span></li>
+        <li data-reveal><span>Movember: <a class="link" href="https://uk.movember.com/mospace/15556991">1,500 pull-ups, finishing over the Christmas holidays</a></span><span class="label">In progress</span></li>
+        <li data-reveal><span>Next: <a class="link" href="https://www.justgiving.com/page/will-kirby-january">200 calf raises a day in January for Steps</a></span><span class="label">DofE Silver</span></li>
+        <li data-reveal><span>School Council house representative</span><span class="label">Two houses</span></li>
+        <li data-reveal><span>Senior interhouse debating competition</span><span class="label">Competed</span></li>
+        <li data-reveal><span>House Captain and a STEM Ambassador</span><span class="label">Leadership</span></li>
+      </ul>
+    </section>
+
+    <section class="section wrap" aria-labelledby="making-title">
+      <div class="feature">
+        <figure class="feature__media">
+          <div class="frame"><img src="/img/making-vr-1280.webp" srcset="/img/making-vr-640.webp 640w, /img/making-vr-1280.webp 1280w" sizes="(min-width: 861px) 56vw, 92vw" width="1280" height="853" loading="lazy" decoding="async" data-parallax="6" alt="A DIY VR headset display held up beside a laptop, showing the same SteamVR scene split into two lens-corrected views"></div>
+          <figcaption>DIY VR headset, display test</figcaption>
+        </figure>
+        <div class="feature__text prose">
+          <p class="label">Making</p>
+          <h2 class="h2" id="making-title" data-split>Hardware, too.</h2>
+          <p>I design parts in CAD and print them, and build with microcontrollers like the ESP32 and RP2040. Right now I’m <b>reprinting a DIY VR headset</b>, designing a <b>beetle watch</b> (Voronoi pattern) for GCSE 3D Design, and building a <b>high-altitude balloon</b> for a CREST Award.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="sheet-title">
+      <div class="section__head">
+        <p class="label">Build sheet</p>
+        <h2 class="h2" id="sheet-title" data-split>The headset, layer by layer.</h2>
+        <p>The new shell for my DIY VR headset, modelled in Fusion. Every dimension is a parameter, so swapping the screen or lenses rebuilds the whole thing.</p>
+      </div>
+      <div class="sheet" data-sheet>
+        <figure class="sheet__stage">
+          <div class="sheet__frames">
+{frames}
+          </div>
+          <figcaption class="sheet__bar"><span>Fusion model, exploded</span><span>173 × 92 × 125 mm</span></figcaption>
+        </figure>
+        <ol class="sheet__parts">
+{parts_html}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="record-title">
+      <div class="section__head">
+        <p class="label">Recognition</p>
+        <h2 class="h2" id="record-title" data-split>On the record.</h2>
+      </div>
+      <ul class="rows">
+        <li data-reveal><span class="rows__key">Gold</span><h3 class="rows__title">BPhO Physics Challenge</h3><p class="rows__text">2024-25</p></li>
+        <li data-reveal><span class="rows__key">Distinction</span><h3 class="rows__title">Perse Coding Team Challenge</h3><p class="rows__text">Round 2 Final. Best in school, ahead of older year groups. 2025-26</p></li>
+        <li data-reveal><span class="rows__key">Silver</span><h3 class="rows__title">BAAO Junior Astro Challenge</h3><p class="rows__text">Second in school. 2026</p></li>
+        <li data-reveal><span class="rows__key">Distinction</span><h3 class="rows__title">UK Bebras Challenge, Seniors</h3><p class="rows__text">December 2026</p></li>
+        <li data-reveal><span class="rows__key">Bronze</span><h3 class="rows__title">UKMT Senior Maths Challenge</h3><p class="rows__text">2026</p></li>
+        <li data-reveal><span class="rows__key">Gold</span><h3 class="rows__title">UK Bebras Challenge, Juniors</h3><p class="rows__text">2023</p></li>
+        <li data-reveal><span class="rows__key">Silver</span><h3 class="rows__title">UKMT Junior Maths Challenge</h3><p class="rows__text">2025. Intermediate Bronze in 2026, and about 10 bronzes and 2 silvers across UKMT challenges</p></li>
+        <li data-reveal><span class="rows__key">Merit</span><h3 class="rows__title">Oxford University Computing Challenge</h3><p class="rows__text">2023 and March 2025</p></li>
+        <li data-reveal><span class="rows__key">Bronze</span><h3 class="rows__title">Duke of Edinburgh’s Award</h3><p class="rows__text">June 2026. Silver in progress</p></li>
+      </ul>
+      <div class="card" style="margin-top:40px" data-reveal>
+        <p class="label">Currently</p>
+        <p>RIVET 3.7.8 live on the Store. CREST balloon project in progress. Entered for BIO, BPhO and UKOAI. Reprinting a DIY VR headset.</p>
+      </div>
+    </section>
+"""
+page('/about/', 'About · Will Kirby', 'Student and indie developer at Blundell’s School, Academic and DT Scholar, founder of Kirby Systems.', about_body, '/#contact', 'Contact')
+
+
+# ---------------- Now ----------------
+now_body = head('Now · December 2026', 'What I’m on now.', 'Live means it’s out. In progress means I’m working on it now. Planned means it hasn’t started yet.') + """
+    <section class="section wrap" style="padding-top: clamp(56px, 7vw, 96px)" aria-label="Now">
+      <ul class="now">
+        <li data-reveal><h2>Shipping</h2><ul><li><span class="status">Live</span>RIVET 3.7.8</li><li><span class="status">Live</span>RIVET XP 1.1</li></ul></li>
+        <li data-reveal><h2>Learning</h2><ul><li>Machine learning, with the Google ML Crash Course and Brilliant</li><li>Preparing for the UK Olympiad in AI</li></ul></li>
+        <li data-reveal><h2>Building</h2><ul><li><span class="status">In progress</span>A DIY VR headset</li><li><span class="status">In progress</span>A beetle watch for GCSE 3D Design</li><li><span class="status">In progress</span>A CREST high-altitude balloon</li></ul></li>
+        <li data-reveal><h2>Planning</h2><ul><li><span class="status">Planned</span>An entry for CERN Beamline for Schools 2028</li></ul></li>
+      </ul>
+      <p class="label" style="margin-top:24px">Last updated 10 December 2026</p>
+    </section>
+"""
+page('/now/', 'Now · Will Kirby', 'What Will Kirby is working on now.', now_body, '/#contact', 'Contact')
