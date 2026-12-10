@@ -4,3 +4,6 @@
 !.dev.vars.example
 .env*
 !.env.example
+
+# Private notes, kept out of the public repo
+LINKEDIN-UPDATES.md
