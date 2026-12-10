@@ -179,7 +179,6 @@ html.lenis, html.lenis body { height: auto; }
 }
 .hero__copy { grid-column: 1 / span 7; padding-bottom: 8px; }
 .hero__tag { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; box-shadow: 0 0 0 4px rgba(22, 163, 74, .15); }
 .hero__title {
   font-size: var(--t-display);
   font-weight: 600;
@@ -276,8 +275,22 @@ html.lenis, html.lenis body { height: auto; }
 .tl__ver { display: block; height: 1.1em; overflow: hidden; font-size: 2.5rem; font-weight: 600; letter-spacing: -.04em; line-height: 1.1; }
 .tl__ver-track { display: block; }
 .tl__ver-track > span { display: block; height: 1.1em; }
-.tl__bar { display: block; height: 3px; margin-top: 8px; border-radius: 3px; background: rgba(14, 15, 17, .1); overflow: hidden; }
-.tl__bar > span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(.25); }
+/* Denser glass here: the card sits over dark screenshots and carries small text. */
+.tl__card { min-width: 280px; background: rgba(255, 255, 255, .86); }
+.tl__segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.tl__seg {
+  display: grid; gap: 8px; padding: 6px 0 2px;
+  font: 500 .8125rem/1 var(--mono); color: var(--ink-2); text-align: left;
+  background: none; border: 0; cursor: pointer;
+}
+.tl__seg-bar { display: block; height: 3px; border-radius: 3px; background: rgba(14, 15, 17, .12); overflow: hidden; }
+.tl__seg-bar > span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.tl__seg:first-child .tl__seg-bar > span { transform: scaleX(1); }
+.tl__seg[aria-current] { color: var(--ink); }
+.tl__seg:hover { color: var(--accent-ink); }
+.tl__seg:hover .tl__seg-bar { background: rgba(255, 90, 0, .25); }
+.tl__seg:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.tl__hint { margin-top: 10px; font-size: .75rem; color: var(--ink-2); }
 
 /* Static layout (no JS, reduced motion, phones): every step shows its own screenshot. */
 html:not(.tl-pinned) .tl__media { display: none; }
@@ -609,3 +622,45 @@ html.anim .page-head > :not(h1) { opacity: 0; animation: fade-up .9s var(--ease)
 .next__title span { display: inline-block; transition: transform .5s var(--ease); }
 .next:hover .next__title span { transform: translateX(.25em); }
 .next:hover .next__title { color: var(--accent-ink); }
+
+/* ---------- RIVET page: design directions switcher ---------- */
+/* Without JS the four directions sit in a plain two-column grid. */
+.dirs__tabs { display: none; }
+.dirs__frame { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+.dirs__panel a { display: block; border-radius: 14px; overflow: hidden; background: #15161a; box-shadow: 0 20px 40px -28px rgba(14, 15, 17, .55); }
+.dirs__panel img { width: 100%; }
+.dirs__panel figcaption { margin-top: 12px; font-size: .9375rem; color: var(--ink-2); }
+.dirs__panel figcaption b { color: var(--ink); display: block; font-size: 1rem; }
+
+html.js .dirs { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center; }
+html.js .dirs__tabs { display: grid; gap: 4px; grid-column: 1 / span 4; }
+html.js .dirs__frame { display: block; position: relative; grid-column: 5 / -1; aspect-ratio: 16 / 10; }
+html.js .dirs__panel { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+html.js .dirs__panel.is-on { opacity: 1; visibility: visible; }
+html.js .dirs__panel figure, html.js .dirs__panel a { height: 100%; margin: 0; }
+html.js .dirs__panel img { height: 100%; object-fit: cover; }
+html.js .dirs__panel figcaption { display: none; }
+.dirs__tab {
+  position: relative; display: grid; grid-template-columns: 32px 1fr; column-gap: 8px; row-gap: 2px;
+  padding: 16px 18px; border: 0; border-radius: 14px; background: none;
+  font: inherit; text-align: left; color: var(--ink-2); cursor: pointer;
+  transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+.dirs__tab .shot__tag { grid-row: span 2; margin: 0; padding-top: 2px; }
+.dirs__tab b { color: var(--ink); font-size: 1.0625rem; font-weight: 600; }
+.dirs__desc { font-size: .9375rem; }
+.dirs__tab:hover { background: rgba(14, 15, 17, .04); }
+.dirs__tab[aria-selected="true"] { background: #fff; box-shadow: 0 1px 0 rgba(14, 15, 17, .06), 0 12px 32px -20px rgba(14, 15, 17, .4); }
+.dirs__tab[aria-selected="true"] .shot__tag { color: var(--accent); }
+.dirs__tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html.anim .dirs__panel { transform: scale(.985); transition: opacity .5s var(--ease), transform .7s var(--ease), visibility 0s linear .5s; }
+html.anim .dirs__panel.is-on { transform: none; transition: opacity .5s var(--ease), transform .7s var(--ease), visibility 0s; }
+
+@media (max-width: 860px) {
+  html.js .dirs { display: block; }
+  html.js .dirs__tabs { grid-template-columns: repeat(2, 1fr); margin-bottom: 16px; }
+  .dirs__tab { padding: 12px 14px; grid-template-columns: 20px 1fr; }
+  .dirs__tab b { font-size: .9375rem; }
+  .dirs__desc { display: none; }
+}
+@media (max-width: 560px) { .dirs__frame { grid-template-columns: 1fr; } }

@@ -61,7 +61,7 @@
     <!-- HERO -->
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero__copy">
-        <p class="label hero__tag"><span class="dot" aria-hidden="true"></span>RIVET 3.7.8 is live on the Microsoft Store</p>
+        <p class="label hero__tag">RIVET 3.7.8 is live on the Microsoft Store</p>
         <h1 class="hero__title" id="hero-title">
           <span class="mask"><span class="mask__in">Will Kirby</span></span>
         </h1>
@@ -117,9 +117,9 @@
             </li>
           </ol>
 
-          <div class="tl__media" aria-hidden="true">
+          <div class="tl__media">
             <div class="tl__glow" aria-hidden="true"></div>
-            <div class="tl__screen">
+            <div class="tl__screen" aria-hidden="true">
               <div class="tl__shot tl__shot--script is-on" data-shot>
                 <div class="script">
                   <p class="script__name">RIVET 2.x</p>
@@ -140,10 +140,16 @@
                    sizes="(min-width: 961px) 52vw, 92vw" width="1600" height="1071" loading="lazy" decoding="async"
                    alt="Ask RIVET answering Why is my PC slow, with the measurements behind the answer and a fix button">
             </div>
-            <div class="tl__card glass" aria-hidden="true">
-              <span class="label">Version</span>
-              <span class="tl__ver"><span class="tl__ver-track" data-ver><span>2.x</span><span>3.0</span><span>3.6</span><span>3.7.8</span></span></span>
-              <span class="tl__bar"><span data-bar></span></span>
+            <div class="tl__card glass">
+              <span class="label" aria-hidden="true">Version</span>
+              <span class="tl__ver" aria-hidden="true"><span class="tl__ver-track" data-ver><span>2.x</span><span>3.0</span><span>3.6</span><span>3.7.8</span></span></span>
+              <div class="tl__segs" role="group" aria-label="Jump to a RIVET version">
+                <button class="tl__seg" type="button" data-go="0" aria-label="RIVET 2.x, May 2026" aria-current="step"><span class="tl__seg-bar"><span data-fill></span></span><span class="tl__seg-label">2.x</span></button>
+                <button class="tl__seg" type="button" data-go="1" aria-label="RIVET 3.0, 29 July 2026"><span class="tl__seg-bar"><span data-fill></span></span><span class="tl__seg-label">3.0</span></button>
+                <button class="tl__seg" type="button" data-go="2" aria-label="RIVET 3.6, October 2026"><span class="tl__seg-bar"><span data-fill></span></span><span class="tl__seg-label">3.6</span></button>
+                <button class="tl__seg" type="button" data-go="3" aria-label="RIVET 3.7.8, 10 December 2026"><span class="tl__seg-bar"><span data-fill></span></span><span class="tl__seg-label">3.7.8</span></button>
+              </div>
+              <p class="tl__hint">Click a version, or use the arrow keys</p>
             </div>
           </div>
         </div>
