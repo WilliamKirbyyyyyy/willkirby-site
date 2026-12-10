@@ -3,341 +3,344 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Will Kirby - software that stays on your device</title>
-  <meta name="description" content="Will Kirby, founder of Kirby Systems. I build private, local-first software like RIVET for Windows, and the hardware it runs next to.">
-  <meta name="theme-color" content="#17181A">
-  <meta name="color-scheme" content="dark">
+  <title>Will Kirby - I built RIVET and shipped it on the Microsoft Store</title>
+  <meta name="description" content="Will Kirby, founder of Kirby Systems. I built RIVET, a Windows system manager with on-device AI, and shipped it on the Microsoft Store while at school.">
+  <meta name="theme-color" content="#F4F3EF">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://willkirby.co.uk/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://willkirby.co.uk/">
   <meta property="og:title" content="Will Kirby">
-  <meta property="og:description" content="Founder of Kirby Systems. Private, local-first software and the hardware it runs next to.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E1116'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E">
+  <meta property="og:description" content="I built RIVET, a Windows system manager with on-device AI, and shipped it on the Microsoft Store while at school.">
+  <meta property="og:image" content="https://willkirby.co.uk/img/rivet37-spark-1600.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E0F11'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E">
   <script>
-    // Motion is opt-in: hidden start states only apply once this class is set,
-    // so no-JS and reduced-motion visitors always get the finished page.
+    // Motion is opt-in. Hidden start states only apply under html.anim, so visitors
+    // without JS or with reduced motion always get the finished page.
     (function (d) {
       var c = d.documentElement.classList;
       c.replace('no-js', 'js');
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         c.add('anim');
-        try { if (!sessionStorage.getItem('wk-loaded')) c.add('is-loading'); } catch (e) {}
-        // Failsafe: if the scripts never arrive, show the finished page.
-        setTimeout(function () { if (!window.__wkReady) c.remove('anim', 'is-loading'); }, 4000);
+        // If the motion scripts never arrive, show everything.
+        setTimeout(function () { if (!window.__wkReady) c.remove('anim'); }, 3500);
       }
     })(document);
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/css/v3.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+  <link rel="preload" as="image" href="/img/will-hero-960.webp" imagesrcset="/img/will-hero-480.webp 480w, /img/will-hero-960.webp 960w" imagesizes="(min-width: 900px) 34vw, 80vw">
+  <link rel="stylesheet" href="/css/site.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="/js/v3.js" defer></script>
+  <script src="/js/site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- LOADER (first visit per session, motion only) -->
-  <div class="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <span class="loader__mark">WK</span>
-      <span class="loader__label">Kirby Systems</span>
-      <span class="loader__count" data-count>000</span>
-    </div>
-    <span class="loader__bar"></span>
-  </div>
-
-  <!-- NAV -->
   <header class="nav">
-    <a class="nav__brand" href="#top">
-      <span class="nav__mark" aria-hidden="true">W</span>
-      <span>Will Kirby</span>
-    </a>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-      <span class="nav__toggle-line" aria-hidden="true"></span>
-      <span class="sr-only">Menu</span>
-    </button>
-    <ul class="nav__links" id="nav-links">
-      <li><a href="/rivet/">RIVET</a></li>
-      <li><a href="/investigation/">Investigation</a></li>
-      <li><a href="/about/">About</a></li>
-      <li><a href="/now/">Now</a></li>
-      <li><a class="nav__cta" href="#contact">Contact</a></li>
-    </ul>
+    <div class="nav__bar glass">
+      <a class="nav__brand" href="/" aria-label="Will Kirby, home">Will Kirby</a>
+      <nav aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/now/">Now</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="mailto:will@willkirby.co.uk">Email me</a>
+    </div>
   </header>
 
   <main id="main">
 
-    <!-- HERO: the RIVET window traces itself, then the scan reveals the real app. -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero__body">
-        <div class="hero__copy">
-          <p class="tag-live mono"><span class="tag-live__dot" aria-hidden="true"></span>RIVET 3.7.8, live on the Microsoft Store</p>
-          <h1 class="hero__title" id="hero-title">
-            <span class="line"><span class="line__in">Will</span></span>
-            <span class="line"><span class="line__in">Kirby<span class="accent">.</span></span></span>
-          </h1>
-          <p class="hero__lede">I build private, local-first software for Windows, and the hardware it runs next to. Founder of Kirby Systems.</p>
-          <div class="actions">
-            <a class="btn btn--accent" href="#work">See the work <span aria-hidden="true">↓</span></a>
-            <a class="btn btn--line" href="mailto:will@willkirby.co.uk">will@willkirby.co.uk</a>
-          </div>
+    <!-- HERO -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <p class="label hero__tag"><span class="dot" aria-hidden="true"></span>RIVET 3.7.8 is live on the Microsoft Store</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="mask"><span class="mask__in">Will Kirby</span></span>
+        </h1>
+        <p class="hero__lede">I built <b>RIVET</b>, a Windows system manager, and shipped it on the Microsoft Store while at school. It now runs its own AI assistant entirely on your PC.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="mailto:will@willkirby.co.uk" data-magnet>Email me</a>
+          <a class="btn btn--ghost" href="/will-kirby-cv.pdf" download data-magnet>Download CV <span class="btn__icon" aria-hidden="true">↓</span></a>
         </div>
+        <p class="hero__meta">Founder, <a class="link" href="https://kirbysystems.uk">Kirby Systems</a></p>
+      </div>
+      <figure class="hero__photo">
+        <div class="hero__frame">
+          <img src="/img/will-hero-960.webp" srcset="/img/will-hero-480.webp 480w, /img/will-hero-960.webp 960w"
+               sizes="(min-width: 900px) 34vw, 80vw" width="960" height="1200" fetchpriority="high" data-parallax="6"
+               alt="Will Kirby outdoors under a tree, with a field fence and blue sky behind">
+        </div>
+      </figure>
+    </section>
 
-        <div class="hero__drawing">
-          <div class="drawing">
-              <svg class="drawing__lines" viewBox="0 0 1280 720" aria-hidden="true" focusable="false">
-                <g class="ink">
-                  <rect pathLength="1" style="--i:0" x="24" y="2" width="1226" height="52"/>
-                  <rect pathLength="1" style="--i:1" x="38" y="12" width="34" height="32"/>
-                  <path pathLength="1" style="--i:1" d="M86 16v24M86 16h14c8 0 8 12 0 12h-14M100 28l8 12M116 16v24M124 16l9 24 9-24M150 16v24h16M150 16h16M150 28h12"/>
-                  <rect pathLength="1" style="--i:2" x="184" y="16" width="54" height="24"/>
-                  <rect pathLength="1" style="--i:2" x="1063" y="16" width="81" height="24"/>
-                  <rect pathLength="1" style="--i:2" x="1156" y="16" width="80" height="24"/>
-                  <path pathLength="1" style="--i:2" d="M1166 28h10M1190 23h10v10h-10zM1216 23l9 10M1225 23l-9 10"/>
-                  <rect pathLength="1" style="--i:3" x="25" y="77" width="176" height="641"/>
-                  <rect pathLength="1" style="--i:3" x="39" y="92" width="148" height="29"/>
-                  <rect pathLength="1" style="--i:4" x="39" y="129" width="148" height="29"/>
-                  <rect pathLength="1" style="--i:4" x="39" y="166" width="148" height="30"/>
-                  <rect pathLength="1" style="--i:4" x="39" y="204" width="148" height="29"/>
-                  <rect pathLength="1" style="--i:4" x="39" y="241" width="148" height="30"/>
-                  <rect pathLength="1" style="--i:4" x="39" y="279" width="148" height="43"/>
-                  <rect pathLength="1" style="--i:4" x="39" y="330" width="148" height="29"/>
-                  <rect pathLength="1" style="--i:4" x="39" y="368" width="148" height="29"/>
-                  <rect pathLength="1" style="--i:4" x="39" y="405" width="148" height="30"/>
-                  <rect pathLength="1" style="--i:4" x="39" y="443" width="148" height="29"/>
-                  <rect pathLength="1" style="--i:5" x="223" y="76" width="323" height="174"/>
-                  <rect pathLength="1" style="--i:6" x="566" y="76" width="322" height="174"/>
-                  <rect pathLength="1" style="--i:7" x="908" y="76" width="342" height="174"/>
-                  <path pathLength="1" style="--i:8" d="M241 101h30M584 101h30M926 101h50M241 197h126M584 228h78M926 228h220"/>
-                  <rect pathLength="1" style="--i:8" x="584" y="190" width="284" height="22"/>
-                  <rect pathLength="1" style="--i:8" x="926" y="190" width="304" height="22"/>
-                  <rect pathLength="1" style="--i:6" x="223" y="273" width="670" height="339"/>
-                  <rect pathLength="1" style="--i:8" x="915" y="273" width="335" height="339"/>
-                  <path pathLength="1" style="--i:9" d="M241 298h212M933 298h72M933 326h165"/>
-                  <rect pathLength="1" style="--i:9" x="241" y="320" width="634" height="37"/>
-                  <rect pathLength="1" style="--i:9" x="241" y="366" width="634" height="37"/>
-                  <rect pathLength="1" style="--i:9" x="241" y="412" width="634" height="37"/>
-                  <rect pathLength="1" style="--i:10" x="241" y="458" width="634" height="37"/>
-                  <rect pathLength="1" style="--i:10" x="241" y="504" width="634" height="37"/>
-                  <rect pathLength="1" style="--i:10" x="241" y="550" width="634" height="37"/>
-                  <rect pathLength="1" style="--i:10" x="933" y="558" width="295" height="36"/>
-                </g>
-                <g class="hot">
-                  <path pathLength="1" style="--i:3" d="M40 107h146"/>
-                  <path pathLength="1" style="--i:5" d="M243 152c10-24 30-28 44-26M296 150h30"/>
-                  <path pathLength="1" style="--i:8" d="M586 201H780M928 201H1156"/>
-                  <path pathLength="1" style="--i:10" d="M781 330h80M781 376h80M781 422h80M781 468h80M781 514h80M781 560h80"/>
-                </g>
-              </svg>
+    <!-- WHAT I'VE BUILT: pinned timeline -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="wrap work__head">
+        <p class="label">What I've built</p>
+        <h2 class="h2" id="work-title" data-split>From a PowerShell script to the Microsoft Store.</h2>
+      </div>
 
-            <div class="drawing__shot">
-              <img src="/img/rivet-pop-1280.webp"
-                   srcset="/img/rivet-pop-640.webp 640w, /img/rivet-pop-1280.webp 1280w, /img/rivet-pop-1920.webp 1920w"
-                   sizes="(min-width: 960px) 62vw, 92vw"
-                   width="1280" height="720" fetchpriority="high"
-                   alt="RIVET's Overview, with live CPU, memory and disk readings. In the clip, Spark opens and answers “Why is my PC slow right now?”">
-              <video class="drawing__video" muted playsinline loop preload="none" aria-hidden="true"
-                     data-src="/media/rivet-spark-1600.mp4" data-src-sm="/media/rivet-spark-960.mp4"></video>
+      <div class="tl" data-timeline>
+        <div class="tl__stage wrap">
+          <ol class="tl__steps">
+            <li class="tl__step is-on" data-step>
+              <p class="label tl__date">May 2026 · itch.io</p>
+              <h3 class="h3">RIVET 2.x: one PowerShell script</h3>
+              <p>Thousands of lines in a single script, released on itch.io in Free, Lite and Pro tiers. 137 downloads.</p>
+              <div class="tl__step-shot"><div class="script"><p class="script__name">RIVET 2.x</p><p class="script__meta">PowerShell · itch.io · Free, Lite, Pro</p><p class="script__num"><span>137</span> downloads</p></div></div>
+            </li>
+            <li class="tl__step" data-step>
+              <p class="label tl__date">29 July 2026 · Microsoft Store</p>
+              <h3 class="h3">RIVET 3.0: rebuilt as a native app</h3>
+              <p>Rewritten from scratch in C# on .NET 10 with WPF, built in ten milestones to a written spec, and through Microsoft Store certification.</p>
+              <div class="tl__step-shot"><img src="/img/rivet-overview-1280.webp" srcset="/img/rivet-overview-640.webp 640w, /img/rivet-overview-1280.webp 1280w" sizes="92vw" width="1280" height="720" loading="lazy" decoding="async" alt="RIVET 3 Overview screen with live CPU, memory, GPU and network readings"></div>
+            </li>
+            <li class="tl__step" data-step>
+              <p class="label tl__date">October 2026 · 3.6</p>
+              <h3 class="h3">10 languages and new themes</h3>
+              <p>Translated into nine more languages, from German to Japanese, with themes that each get their own layout and meet WCAG AA contrast.</p>
+              <div class="tl__step-shot"><img src="/img/rivet36-de-800.webp" srcset="/img/rivet36-de-800.webp 800w, /img/rivet36-de-1600.webp 1600w" sizes="92vw" width="1600" height="1000" loading="lazy" decoding="async" alt="RIVET in German with the Glass theme: the Overview reads Guten Morgen"></div>
+            </li>
+            <li class="tl__step" data-step>
+              <p class="label tl__date">10 December 2026 · 3.7.8</p>
+              <h3 class="h3">Ask RIVET, running on your PC</h3>
+              <p>An assistant that answers questions about your machine from its own live readings, with a model that runs on-device. Idle CPU fell from 24.4% to 2.3% of one core.</p>
+              <div class="tl__step-shot"><img src="/img/rivet37-spark-800.webp" srcset="/img/rivet37-spark-800.webp 800w, /img/rivet37-spark-1600.webp 1600w" sizes="92vw" width="1600" height="1071" loading="lazy" decoding="async" alt="Ask RIVET answering Why is my PC slow, with the measurements behind the answer and a fix button"></div>
+            </li>
+          </ol>
+
+          <div class="tl__media" aria-hidden="true">
+            <div class="tl__glow" aria-hidden="true"></div>
+            <div class="tl__screen">
+              <div class="tl__shot tl__shot--script is-on" data-shot>
+                <div class="script">
+                  <p class="script__name">RIVET 2.x</p>
+                  <p class="script__meta">PowerShell · itch.io · Free, Lite, Pro</p>
+                  <p class="script__num"><span>137</span> downloads</p>
+                </div>
+              </div>
+              <img class="tl__shot" data-shot src="/img/rivet-overview-1280.webp"
+                   srcset="/img/rivet-overview-640.webp 640w, /img/rivet-overview-1280.webp 1280w"
+                   sizes="(min-width: 961px) 52vw, 92vw" width="1280" height="720" loading="lazy" decoding="async"
+                   alt="RIVET 3 Overview screen with live CPU, memory, GPU and network readings">
+              <img class="tl__shot" data-shot src="/img/rivet36-de-1600.webp"
+                   srcset="/img/rivet36-de-800.webp 800w, /img/rivet36-de-1600.webp 1600w"
+                   sizes="(min-width: 961px) 52vw, 92vw" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="RIVET in German with the Glass theme: the Overview reads Guten Morgen">
+              <img class="tl__shot" data-shot src="/img/rivet37-spark-1600.webp"
+                   srcset="/img/rivet37-spark-800.webp 800w, /img/rivet37-spark-1600.webp 1600w"
+                   sizes="(min-width: 961px) 52vw, 92vw" width="1600" height="1071" loading="lazy" decoding="async"
+                   alt="Ask RIVET answering Why is my PC slow, with the measurements behind the answer and a fix button">
             </div>
-            <span class="drawing__scan" aria-hidden="true"></span>
+            <div class="tl__card glass" aria-hidden="true">
+              <span class="label">Version</span>
+              <span class="tl__ver"><span class="tl__ver-track" data-ver><span>2.x</span><span>3.0</span><span>3.6</span><span>3.7.8</span></span></span>
+              <span class="tl__bar"><span data-bar></span></span>
+            </div>
           </div>
+        </div>
+      </div>
 
-          <dl class="titleblock">
-            <div class="titleblock__cell"><dt class="mono">Store + itch.io downloads</dt><dd class="titleblock__num" data-count-to="237">237</dd></div>
-            <div class="titleblock__cell"><dt class="mono">Countries</dt><dd class="titleblock__num" data-count-to="28">28</dd></div>
-            <div class="titleblock__cell"><dt class="mono">Apps shipped</dt><dd class="titleblock__num" data-count-to="2">2</dd></div>
-            <div class="titleblock__cell"><dt class="mono">On the Store since</dt><dd>29 July 2026</dd></div>
-          </dl>
+      <div class="wrap work__after">
+        <!-- TODO(Will): confirm current figures. These are the site's last figures, 30 November 2026. -->
+        <dl class="stats">
+          <div><dt class="label">Downloads</dt><dd data-count="237">237</dd></div>
+          <div><dt class="label">Countries</dt><dd data-count="28">28</dd></div>
+          <div><dt class="label">Languages</dt><dd data-count="10">10</dd></div>
+        </dl>
+        <p class="stats__note">Microsoft Store and itch.io combined, as of 30 November 2026.</p>
+
+        <div class="xp" data-reveal>
+          <div class="xp__shot">
+            <img src="/img/xp-desktop-1280.webp" srcset="/img/xp-desktop-640.webp 640w, /img/xp-desktop-1280.webp 1280w"
+                 sizes="(min-width: 961px) 40vw, 92vw" width="1280" height="800" loading="lazy" decoding="async"
+                 alt="RIVET XP, a Windows XP-styled task manager, on a desktop">
+          </div>
+          <div class="xp__text">
+            <p class="label">Also on the Store · August 2026</p>
+            <h3 class="h3">RIVET XP</h3>
+            <p>A free task manager styled like Windows XP, with a focus timer and a rank ladder.</p>
+            <a class="link" href="https://apps.microsoft.com/detail/9nhxtc8075s4?cid=willkirby">Get RIVET XP <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn--primary btn--lg" href="https://get-rivet.com" data-magnet>Try RIVET <span class="btn__icon" aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost btn--lg" href="/rivet/">Read the case study <span class="btn__icon" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
-    <!-- STACK TICKER -->
-    <section class="ticker" aria-label="Tech stack">
-      <ul class="ticker__track mono">
-        <li>C# / .NET 10</li><li>WPF</li><li>Python</li><li>llama.cpp</li><li>ESP32</li><li>RP2040</li><li>Arduino</li><li>CAD</li><li>3D printing</li>
-      </ul>
-      <ul class="ticker__track mono" aria-hidden="true">
-        <li>C# / .NET 10</li><li>WPF</li><li>Python</li><li>llama.cpp</li><li>ESP32</li><li>RP2040</li><li>Arduino</li><li>CAD</li><li>3D printing</li>
-      </ul>
+    <!-- HOW IT'S BUILT -->
+    <section class="build wrap" aria-labelledby="build-title">
+      <div class="build__intro">
+        <p class="label">How it's built</p>
+        <h2 class="h3" id="build-title">Run like a professional codebase.</h2>
+        <p>I plan the architecture, write the specs and direct AI coding tools, then test, debug and ship each release myself. Version control on GitHub, tasks in Linear, crash reports through Sentry, Greptile reviewing code before every release, and 825 automated tests.</p>
+      </div>
+      <ol class="build__list">
+        <li data-reveal>
+          <h3>Tweaks that silently did nothing</h3>
+          <p>Store apps run in a container that quietly redirects registry writes. I proved it by measuring the installed Store build, then found a fix that passed Store review.</p>
+        </li>
+        <li data-reveal>
+          <h3>AI measured, not guessed</h3>
+          <p>I built an evaluation harness for Ask RIVET and let the results decide. One technique stays switched off because the numbers showed it made answers worse.</p>
+        </li>
+        <li data-reveal>
+          <h3>One Wi-Fi card, seven times</h3>
+          <p>Windows lists an adapter once per filter driver. Tests passed, a real machine didn't. RIVET now works out which adapters are real.</p>
+        </li>
+      </ol>
     </section>
 
-    <!-- STATEMENT: words fill in as you scroll -->
-    <section class="statement" id="work" aria-labelledby="work-title">
-      <div class="statement__pin">
-        <p class="statement__eyebrow mono" data-type>Kirby Systems</p>
-        <h2 class="statement__text" id="work-title" data-words>Computing that stays yours. Everything I ship runs on your machine, with no cloud subscription attached.</h2>
-        <p class="statement__link mono"><a href="https://kirbysystems.uk">kirbysystems.uk <span aria-hidden="true">↗</span></a></p>
-      </div>
-    </section>
-
-    <!-- RIVET -->
-    <section class="chapter chapter--rivet" aria-labelledby="rivet-title">
-      <div class="cover">
-        <div class="cover__inner">
-          <div class="cover__top">
-            <h2 class="cover__name" id="rivet-title">RIVET</h2>
-          </div>
-          <div class="cover__media">
-            <img class="cover__badge" src="/img/rivet-logo-192.webp" srcset="/img/rivet-logo-192.webp 1x, /img/rivet-logo-384.webp 2x" width="192" height="192" loading="lazy" alt="RIVET logo">
-          </div>
-          <div class="cover__bottom">
-            <p class="cover__line">A native Windows system manager.</p>
-            <p class="cover__meta mono">Windows · .NET 10 · WPF · Live</p>
-          </div>
-        </div>
-        <span class="hazard" aria-hidden="true"></span>
-      </div>
-
-      <div class="chapter__body">
-        <!-- One screenshot, three points. Scrolling steps through them and swaps the screenshot. -->
-        <div class="story" data-story>
-          <div class="story__head">
-            <p class="story__label mono" data-type>RIVET 3.7.8 - what it does</p>
-            <p class="story__count mono" aria-hidden="true"><b data-story-now>01</b> / 03</p>
-          </div>
-          <div class="story__frame">
-            <img class="is-on" src="/img/rivet-checkup-1280.webp"
-                 srcset="/img/rivet-checkup-640.webp 640w, /img/rivet-checkup-1280.webp 1280w, /img/rivet-checkup-1920.webp 1920w"
-                 sizes="(min-width: 961px) 56vw, 92vw" width="1280" height="720" loading="lazy"
-                 alt="RIVET Checkup screen listing what is slowing the PC down, with a fix for each item">
-            <img src="/img/rivet-guard-1280.webp"
-                 srcset="/img/rivet-guard-640.webp 640w, /img/rivet-guard-1280.webp 1280w, /img/rivet-guard-1920.webp 1920w"
-                 sizes="(min-width: 961px) 56vw, 92vw" width="1280" height="720" loading="lazy"
-                 alt="RIVET Guard and Restore screen showing settings the last Windows update changed, each with a Restore button">
-            <img src="/img/rivet-ask-1280.webp"
-                 srcset="/img/rivet-ask-640.webp 640w, /img/rivet-ask-1280.webp 1280w, /img/rivet-ask-1920.webp 1920w"
-                 sizes="(min-width: 961px) 56vw, 92vw" width="1280" height="720" loading="lazy"
-                 alt="Ask RIVET answering “Why is my PC slow?” with the on-device model ready and nothing leaving the machine">
-          </div>
-          <ol class="story__steps">
-            <li class="story__step is-on" data-story-step>
-              <span class="story__num mono" aria-hidden="true">01</span>
-              <h3 class="story__title">Finds what’s slowing your PC</h3>
-              <p class="story__text">Checkup ranks what’s dragging the machine down and puts a fix next to each one.</p>
-            </li>
-            <li class="story__step" data-story-step>
-              <span class="story__num mono" aria-hidden="true">02</span>
-              <h3 class="story__title">Every change can be undone</h3>
-              <p class="story__text">Guard &amp; Restore puts back the settings Windows Update changes. History logs every fix.</p>
-            </li>
-            <li class="story__step" data-story-step>
-              <span class="story__num mono" aria-hidden="true">03</span>
-              <h3 class="story__title">AI that never leaves the PC</h3>
-              <p class="story__text">Ask RIVET and Spark run on-device. No account, no telemetry.</p>
-            </li>
-          </ol>
-          <div class="story__links">
-            <a class="btn btn--accent" href="/rivet/">Read the case study <span aria-hidden="true">→</span></a>
-            <a class="btn btn--line" href="https://get-rivet.com">get-rivet.com <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--line" href="https://apps.microsoft.com/detail/9nvh0c7jzk0m?cid=willkirby">Microsoft Store <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-
-        <div class="xp-line">
-          <img src="/img/xp-tile-96.webp" srcset="/img/xp-tile-96.webp 1x, /img/xp-tile-192.webp 2x" width="40" height="40" loading="lazy" alt="">
-          <b>RIVET XP</b>
-          <p>An XP-styled task manager with a rank ladder, also on the Store.</p>
-          <a class="text-link" href="https://apps.microsoft.com/detail/9nhxtc8075s4?cid=willkirby">Get RIVET XP <span aria-hidden="true">↗</span></a>
+    <!-- KIRBY SYSTEMS -->
+    <section class="ks" aria-labelledby="ks-title">
+      <div class="wrap ks__inner">
+        <p class="label">Kirby Systems</p>
+        <h2 class="h2" id="ks-title" data-split>Software that runs on your machine and stays there.</h2>
+        <div class="ks__body">
+          <p>Kirby Systems is the brand I publish under. RIVET needs no account and sends no telemetry. Its only network connection is the AI model download, and that only happens if you agree.</p>
+          <a class="link link--light" href="https://kirbysystems.uk">kirbysystems.uk <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
 
-    <!-- INVESTIGATION -->
-    <section class="chapter chapter--case" id="investigation" aria-labelledby="investigation-title">
-      <div class="cover cover--case">
-        <div class="cover__inner cover__inner--center">
-          <span class="cover__num cover__num--small" data-type>Investigation · February 2026</span>
-          <h2 class="case__title" id="investigation-title" data-lines>What the app <span class="accent">doesn’t</span> check.</h2>
-        </div>
+    <!-- ACHIEVEMENTS -->
+    <section class="ach wrap" id="achievements" aria-labelledby="ach-title">
+      <div class="ach__head">
+        <p class="label">Achievements</p>
+        <h2 class="h2" id="ach-title" data-split>Competitions</h2>
       </div>
-
-      <div class="chapter__body case">
-        <div class="case__intro">
-          <p class="mono case__label" data-type>Summary</p>
-          <p class="body-lg" data-reveal>In February 2026 I recorded twelve Temu UK listings for age-restricted or banned products. None asked for an age check. I mapped each one to the law and reported it to Trading Standards. In November 2026 I also sent it to OPSS, Which?, my MP and the press.</p>
-        </div>
-
-        <!-- The count runs up, then the findings step in. -->
-        <div class="tally" data-tally>
-          <div class="tally__nums">
-            <p class="tally__num"><b data-tally-to="12">12</b><span class="mono">Listings recorded</span></p>
-            <p class="tally__num tally__num--zero"><b>0</b><span class="mono">Age checks shown</span></p>
-          </div>
-          <ol class="findings">
-            <li data-tally-step><span class="findings__tag mono">E1</span><span><b>Disposable vapes on the homepage</b>, banned from sale UK-wide since June 2025.</span></li>
-            <li data-tally-step><span class="findings__tag mono">E2 · E3</span><span><b>Vape hardware under “Power Tools”</b> and <b>sparklers under “Makeup”</b>, where an age filter wouldn’t look.</span></li>
-            <li data-tally-step><span class="findings__tag mono">E5 · E7 · E8</span><span><b>Weedkiller under “Pet Food”</b>, rat poison under “Insect Repellers”, syringes under “Kitchen Utensils”.</span></li>
-          </ol>
-        </div>
-
-        <div class="case__foot">
-          <a class="btn btn--accent" href="/investigation/#evidence">View evidence <span aria-hidden="true">→</span></a>
-          <a class="btn btn--line" href="/investigation/">Read the full investigation</a>
-          <p class="case__method mono">One session · no purchase made · the law mapped for each listing</p>
-        </div>
-      </div>
+      <ol class="ach__list">
+        <li class="ach__item ach__item--top" data-reveal>
+          <span class="ach__result">Gold</span>
+          <span class="ach__name">BPhO Physics Challenge</span>
+          <span class="ach__year">2024-25</span>
+        </li>
+        <li class="ach__item ach__item--top" data-reveal>
+          <span class="ach__result">Distinction</span>
+          <span class="ach__name">Perse Coding Team Challenge<small>Round 2 Final. Best in school, ahead of older year groups</small></span>
+          <span class="ach__year">2025-26</span>
+        </li>
+        <li class="ach__item ach__item--top" data-reveal>
+          <span class="ach__result">Silver</span>
+          <span class="ach__name">BAAO Junior Astro Challenge<small>Second in school</small></span>
+          <span class="ach__year">2026</span>
+        </li>
+        <li class="ach__item" data-reveal>
+          <span class="ach__result">Distinction</span>
+          <span class="ach__name">UK Bebras Challenge, Seniors</span>
+          <span class="ach__year">Dec 2026</span>
+        </li>
+        <li class="ach__item" data-reveal>
+          <span class="ach__result">Bronze</span>
+          <span class="ach__name">UKMT Senior Maths Challenge</span>
+          <span class="ach__year">2026</span>
+        </li>
+        <li class="ach__item" data-reveal>
+          <span class="ach__result">Gold</span>
+          <span class="ach__name">UK Bebras Challenge, Juniors</span>
+          <span class="ach__year">2023</span>
+        </li>
+        <li class="ach__item" data-reveal>
+          <span class="ach__result">Silver</span>
+          <span class="ach__name">UKMT Junior Maths Challenge<small>About 10 bronzes and 2 silvers across UKMT challenges, including Intermediate Bronze in 2026</small></span>
+          <span class="ach__year">2025</span>
+        </li>
+        <!-- TODO(Will): Oxford Computing Challenge result and year, then uncomment.
+        <li class="ach__item" data-reveal>
+          <span class="ach__result">?</span>
+          <span class="ach__name">Oxford Computing Challenge</span>
+          <span class="ach__year">?</span>
+        </li> -->
+        <li class="ach__item" data-reveal>
+          <span class="ach__result">Bronze</span>
+          <span class="ach__name">Duke of Edinburgh's Award<small>Silver in progress</small></span>
+          <span class="ach__year">June 2026</span>
+        </li>
+      </ol>
     </section>
 
-    <!-- ABOUT -->
-    <section class="chapter chapter--about" id="about" aria-labelledby="about-title">
-      <div class="cover cover--about">
-        <img class="about__photo" src="/img/will-tree-1280.webp"
-             srcset="/img/will-tree-640.webp 640w, /img/will-tree-1280.webp 1280w, /img/will-tree-1920.webp 1920w"
-             sizes="100vw" width="1280" height="853" loading="lazy"
-             alt="Will Kirby outdoors under a tree, with a field fence and blue sky behind">
-        <div class="cover__inner">
-          <div class="cover__bottom cover__bottom--about">
-            <p class="cover__meta mono" data-type>About</p>
-            <h2 class="about__title" id="about-title" data-lines>Software, hardware, and the maths underneath.</h2>
-          </div>
-        </div>
+    <!-- BEYOND CODE -->
+    <section class="beyond wrap" aria-labelledby="beyond-title">
+      <div class="beyond__head">
+        <p class="label">Beyond code</p>
+        <h2 class="h2" id="beyond-title" data-split>Choir, flute and the Royal Marines.</h2>
       </div>
-
-      <div class="chapter__body">
-        <div class="about">
-          <p class="mono" data-type>Profile</p>
-          <div class="about__text">
-            <p class="body-lg" data-reveal>I’m a student at Blundell’s School, an Academic and DT Scholar, aiming at machine learning and business. I’m learning machine learning and preparing for the UK Olympiad in AI.</p>
-            <ul class="awards">
-              <li data-reveal><span class="mono">Perse Coding</span><b>Distinction</b></li>
-              <li data-reveal><span class="mono">BPhO</span><b>Gold</b></li>
-              <li data-reveal><span class="mono">Bebras</span><b>Gold</b></li>
-              <li data-reveal><span class="mono">DofE</span><b>Bronze</b></li>
-            </ul>
-            <a class="text-link" href="/about/">More about me <span aria-hidden="true">→</span></a>
-          </div>
+      <figure class="beyond__photo">
+        <div class="beyond__frame">
+          <img src="/img/choir-remembrance-2026-1280.webp" srcset="/img/choir-remembrance-2026-640.webp 640w, /img/choir-remembrance-2026-1280.webp 1280w"
+               sizes="(min-width: 961px) 58vw, 92vw" width="1280" height="853" loading="lazy" decoding="async" data-parallax="8"
+               alt="Blundell's School choir in white surplices and red poppies, singing outside the chapel at the Remembrance service, November 2026">
         </div>
+        <figcaption>Remembrance service, November 2026. Photo: Blundell's School</figcaption>
+      </figure>
+      <dl class="beyond__list">
+        <div data-reveal>
+          <dt>Music</dt>
+          <dd>I sing in Cantorum and three other school choirs. ABRSM Grade 3 Flute with Merit (2026), working towards Grade 5 Singing and Grade 4 Flute.</dd>
+        </div>
+        <div data-reveal>
+          <dt>CCF</dt>
+          <dd>Cadet in the Royal Marines section of the Combined Cadet Force.</dd>
+        </div>
+        <div data-reveal>
+          <dt>DofE</dt>
+          <dd>Bronze award in June 2026, Silver in progress. The volunteering section is a different fitness challenge for charity each month, including £450 raised for Cancer Research UK in September 2026.</dd>
+        </div>
+        <div data-reveal>
+          <dt>Scholarships</dt>
+          <dd>Academic Scholar and DT Scholar at Blundell's School.</dd>
+        </div>
+      </dl>
+      <a class="link beyond__more" href="/about/">More about me <span aria-hidden="true">→</span></a>
+    </section>
+
+    <!-- ALSO -->
+    <section class="also wrap" aria-label="Other projects">
+      <div class="also__item" data-reveal>
+        <p class="label">Investigation · 2026</p>
+        <p>I recorded twelve Temu UK listings for age-restricted or banned products sold with no age check, mapped each to the law, and reported it to Trading Standards, then OPSS and my MP.</p>
+        <a class="link" href="/investigation/">Read the investigation <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="also__item" data-reveal>
+        <p class="label">Also building</p>
+        <p>A DIY VR headset with a shell modelled in Fusion, and a high-altitude balloon for a CREST Award.</p>
+        <a class="link" href="/about/">See the builds <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <p class="mono contact__eyebrow" data-type>Contact</p>
-      <h2 class="contact__title" id="contact-title" data-lines>Let's build something.</h2>
-      <p class="contact__lede">Internships, collaborations, questions about RIVET, or anything else.</p>
-      <ul class="contact__rows">
-        <li><a href="mailto:will@willkirby.co.uk"><span>will@willkirby.co.uk</span><span class="mono">Email</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="mailto:will@get-rivet.com"><span>will@get-rivet.com</span><span class="mono">RIVET</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://get-rivet.com"><span>get-rivet.com</span><span class="mono">Website</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://www.linkedin.com/in/willkirbydev"><span>LinkedIn</span><span class="mono">willkirbydev</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://www.youtube.com/@willkirby_dev"><span>YouTube</span><span class="mono">@willkirby_dev · EPOCH</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://www.instagram.com/willkirby.dev/"><span>Instagram</span><span class="mono">willkirby.dev</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://www.tiktok.com/@willkirby.dev"><span>TikTok</span><span class="mono">@willkirby.dev</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://get-rivet.com/newsletter/"><span>Build log</span><span class="mono">Monthly newsletter</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://github.com/WilliamKirbyyyyyy"><span>GitHub</span><span class="mono">WilliamKirbyyyyyy</span><span aria-hidden="true">↗</span></a></li>
-      </ul>
+      <div class="wrap">
+        <p class="label">Contact</p>
+        <h2 class="contact__title" id="contact-title"><a href="mailto:will@willkirby.co.uk" data-split>will@willkirby.co.uk</a></h2>
+        <div class="contact__actions">
+          <a class="btn btn--primary btn--lg" href="mailto:will@willkirby.co.uk" data-magnet>Email me</a>
+          <a class="btn btn--ghost btn--lg" href="/will-kirby-cv.pdf" download data-magnet>Download CV <span class="btn__icon" aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost btn--lg" href="https://www.linkedin.com/in/willkirbydev">LinkedIn <span class="btn__icon" aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost btn--lg" href="https://github.com/WilliamKirbyyyyyy">GitHub <span class="btn__icon" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="contact__else">RIVET support: <a class="link" href="mailto:will@get-rivet.com">will@get-rivet.com</a>. Also on
+          <a class="link" href="https://www.youtube.com/@willkirby_dev">YouTube</a>,
+          <a class="link" href="https://www.instagram.com/willkirby.dev/">Instagram</a>,
+          <a class="link" href="https://www.tiktok.com/@willkirby.dev">TikTok</a> and a
+          <a class="link" href="https://get-rivet.com/newsletter/">monthly build log</a>.</p>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p class="footer__word" aria-hidden="true">Will Kirby</p>
-    <div class="footer__row mono">
-      <p>© 2026 Will Kirby · <a href="https://kirbysystems.uk">Kirby Systems</a></p>
-      <p>Built to run fast. No trackers.</p>
-    </div>
+  <footer class="footer wrap">
+    <p>© 2026 Will Kirby · <a class="link" href="https://kirbysystems.uk">Kirby Systems</a></p>
+    <p><a class="link" href="/rivet/">RIVET case study</a> · <a class="link" href="/investigation/">Investigation</a> · <a class="link" href="/about/">About</a> · <a class="link" href="/now/">Now</a></p>
   </footer>
 </body>
 </html>
