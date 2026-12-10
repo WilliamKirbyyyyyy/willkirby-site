@@ -130,6 +130,25 @@
     return () => gsap.set(items, { clearProps: 'all' });
   });
 
+  // About build sheet: the render swaps to the part being read.
+  const sheet = document.querySelector('[data-sheet]');
+  if (sheet) {
+    const frames = $$('[data-frame]', sheet);
+    const parts = $$('[data-part]', sheet);
+    const show = (i) => {
+      frames.forEach((f) => f.classList.toggle('is-on', f.dataset.frame === i));
+      parts.forEach((p) => p.classList.toggle('is-on', p.dataset.part === i));
+    };
+    mm.add('(min-width: 861px)', () => {
+      frames.forEach((f) => { f.loading = 'eager'; });
+      parts.forEach((p) => ScrollTrigger.create({
+        trigger: p, start: 'top 60%', end: 'bottom 60%',
+        onToggle: (self) => { if (self.isActive) show(p.dataset.part); },
+      }));
+      return () => show('5');
+    });
+  }
+
   // Restrained parallax on photos, desktop only.
   mm.add(DESKTOP, () => {
     $$('[data-parallax]').forEach((img) => {

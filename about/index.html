@@ -4,200 +4,181 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · Will Kirby</title>
-  <meta name="description" content="Student and indie developer at Blundell's School, Academic and DT Scholar, founder of Kirby Systems.">
-  <meta name="theme-color" content="#17181A">
-  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Student and indie developer at Blundell’s School, Academic and DT Scholar, founder of Kirby Systems.">
+  <meta name="theme-color" content="#F4F3EF">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://willkirby.co.uk/about/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://willkirby.co.uk/about/">
   <meta property="og:title" content="About · Will Kirby">
-  <meta property="og:description" content="Student and indie developer at Blundell's School, Academic and DT Scholar, founder of Kirby Systems.">
-  <link rel="canonical" href="https://willkirby.co.uk/about/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E1116'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E">
+  <meta property="og:description" content="Student and indie developer at Blundell’s School, Academic and DT Scholar, founder of Kirby Systems.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E0F11'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E">
   <script>
-    // Motion is opt-in: hidden start states only apply once this class is set.
+    // Motion is opt-in. Hidden start states only apply under html.anim.
     (function (d) {
       var c = d.documentElement.classList;
       c.replace('no-js', 'js');
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         c.add('anim');
-        setTimeout(function () { if (!window.__wkReady) c.remove('anim'); }, 4000);
+        setTimeout(function () { if (!window.__wkReady) c.remove('anim'); }, 3500);
       }
     })(document);
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="/css/v3.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="/css/site.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="/js/v3.js" defer></script>
+  <script src="/js/site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav">
-    <a class="nav__brand" href="/">
-      <span class="nav__mark" aria-hidden="true">W</span>
-      <span>Will Kirby</span>
-    </a>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-      <span class="nav__toggle-line" aria-hidden="true"></span>
-      <span class="sr-only">Menu</span>
-    </button>
-    <ul class="nav__links" id="nav-links">
-      <li><a href="/rivet/">RIVET</a></li>
-      <li><a href="/investigation/">Investigation</a></li>
-      <li><a href="/about/" aria-current="page">About</a></li>
-      <li><a href="/now/">Now</a></li>
-      <li><a class="nav__cta" href="/#contact">Contact</a></li>
-    </ul>
+    <div class="nav__bar glass">
+      <a class="nav__brand" href="/" aria-label="Will Kirby, home">Will Kirby</a>
+      <nav aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#achievements">Achievements</a></li>
+          <li><a href="/about/" aria-current="page">About</a></li>
+          <li><a href="/now/">Now</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="mailto:will@willkirby.co.uk">Email me</a>
+    </div>
   </header>
 
   <main id="main">
-    <section class="chapter chapter--about chapter--page" aria-labelledby="page-title">
-      <div class="cover cover--about">
-        <img class="about__photo" src="/img/will-tree-1280.webp"
-             srcset="/img/will-tree-640.webp 640w, /img/will-tree-1280.webp 1280w, /img/will-tree-1920.webp 1920w"
-             sizes="100vw" width="1280" height="853" fetchpriority="high"
-             alt="Will Kirby outdoors under a tree, with a field fence and blue sky behind">
-        <div class="cover__inner">
-          <div class="cover__top">
-            <span class="cover__name cover__name--sm" aria-hidden="true" data-intro="right">About</span>
-          </div>
-          <div class="cover__bottom cover__bottom--about">
-            <h1 class="about__title" id="page-title" data-intro="up">Hi, I’m Will.</h1>
-            <p class="cover__meta mono" data-intro="fade">Founder, Kirby Systems</p>
-          </div>
+
+    <header class="page-head wrap">
+      <p class="label">About</p>
+      <h1 id="page-title"><span class="mask"><span class="mask__in">Hi, I’m Will.</span></span></h1>
+      <p class="page-head__lede">I’m a student and indie developer, and the founder of <b>Kirby Systems</b>. RIVET is the first thing I’ve shipped properly: it started as a PowerShell script and is now a native Windows app on the Microsoft Store.</p>
+      
+    </header>
+
+    <section class="section wrap" style="padding-top: clamp(48px, 6vw, 80px)" aria-label="Profile">
+      <div class="feature">
+        <figure class="feature__media">
+          <div class="frame"><img src="/img/will-tree-1280.webp" srcset="/img/will-tree-640.webp 640w, /img/will-tree-1280.webp 1280w, /img/will-tree-1920.webp 1920w" sizes="(min-width: 861px) 56vw, 92vw" width="1280" height="853" fetchpriority="high" data-parallax="5" alt="Will Kirby outdoors under a tree, with a field fence and blue sky behind"></div>
+        </figure>
+        <div class="feature__text prose">
+          <p class="label">Profile</p>
+          <p style="margin-top:16px">I’m at <b>Blundell’s School</b>, where I’m an <b>Academic Scholar</b> and a <b>DT Scholar</b>. I’m aiming at <b>machine learning and business</b>, learning machine learning now and preparing for the <b>UK Olympiad in AI</b>.</p>
+          <p>Alongside the code there are microcontrollers, CAD and 3D printing.</p>
         </div>
-      </div>
-
-      <div class="chapter__body grid-paper">
-        <div class="about">
-          <p class="mono">Profile</p>
-          <div class="about__text prose">
-            <p class="body-lg" data-reveal>I’m a student and indie developer, and the founder of <b>Kirby Systems</b>. I’ve been building software for years, and RIVET is the first thing I’ve shipped properly: it started as a PowerShell script and is now a native Windows app on the Microsoft Store.</p>
-            <p data-reveal>I’m at <b>Blundell’s School</b>, where I’m an <b>Academic Scholar</b> and a <b>DT Scholar</b>. I’m aiming at <b>machine learning and business</b>. I’m learning machine learning and preparing for the <b>UK Olympiad in AI</b>.</p>
-            <p data-reveal>I learn by shipping. Alongside the code there are microcontrollers, CAD and 3D printing.</p>
-          </div>
-        </div>
-
-        <section class="feature" aria-labelledby="music-title">
-          <figure class="feature__media">
-            <div class="feature__frame"><img data-parallax src="/img/choir-remembrance-2026-1280.webp" srcset="/img/choir-remembrance-2026-640.webp 640w, /img/choir-remembrance-2026-1280.webp 1280w" sizes="(min-width: 961px) 50vw, 92vw" width="1280" height="853" loading="lazy" decoding="async" alt="Blundell’s School choir in white surplices and red poppies, singing outside the chapel at the Remembrance service, November 2026"></div>
-            <figcaption class="mono">Remembrance service, November 2026 · Photo: Blundell’s School</figcaption>
-          </figure>
-          <div class="feature__text prose">
-            <p class="mono feature__label" data-type>Music</p>
-            <h2 class="block__title" id="music-title" data-lines>Away from the screen.</h2>
-            <p>I sing in four choirs at Blundell’s: the <b>Full Choir</b>, <b>Chamber Choir</b>, <b>Boys’ Close Harmony</b> and <b>Cantorum</b>. I also play in the <b>Senior Orchestra</b> and the <b>Junior Instrumental Ensemble</b>.</p>
-            <p>Highlights so far: concerts at <b>Exeter Cathedral</b> and <b>Bath Abbey</b>, a tour to Vienna singing at <b>St Stephen’s Cathedral</b> (the Stephansdom) and <b>St Peter’s Church</b> (the Peterskirche), and this term’s Halloween concert, with the Lacrimosa and the Dies Irae.</p>
-            <p>Grades so far: <b>ABRSM Grade 3 Flute with Merit</b> and <b>Trinity Grade 3 Classical Guitar</b>. I was awarded a year of funded singing lessons and I’m working towards Grade 5 Singing and Grade 4 Flute.</p>
-          </div>
-        </section>
-
-        <section class="block block--flush" aria-labelledby="service-title">
-          <div class="block__head">
-            <p class="mono block__label" data-type>Leadership &amp; service</p>
-            <h2 class="block__title" id="service-title" data-lines>Showing up for others.</h2>
-          </div>
-          <div class="cells">
-            <div class="cell cell--raise">
-              <p class="mono">Cancer Research UK · September 2026</p>
-              <p class="raise__num">£<span data-count-to="450">450</span></p>
-              <p class="raise__text">raised for Cancer Research UK, plus £107.50 Gift Aid. 450% of the £100 target, doing 100 push-ups a day through September 2026. It’s one exercise a day for a different charity each month, as the volunteering section of my DofE Silver.</p>
-            </div>
-            <ul class="cell cell--span3 roles">
-              <li data-reveal><span>School Council house representative</span><span class="mono">Two houses</span></li>
-              <li data-reveal><span>Senior interhouse debating competition</span><span class="mono">Competed</span></li>
-              <li data-reveal><span>House Captain and a STEM Ambassador</span><span class="mono">Year 8</span></li>
-              <li data-reveal><span>Push-ups through September 2026 for Cancer Research UK</span><span class="mono">£450 raised</span></li>
-              <li data-reveal><span>Movember: <a href="https://uk.movember.com/mospace/15556991">1,500 pull-ups, finishing over the Christmas holidays</a></span><span class="mono">In progress · DofE Silver</span></li>
-              <li data-reveal><span>Next: <a href="https://www.justgiving.com/page/will-kirby-january">200 calf raises a day in January for Steps</a></span><span class="mono">DofE Silver</span></li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="feature feature--flip" aria-labelledby="making-title">
-          <figure class="feature__media">
-            <div class="feature__frame"><img data-parallax src="/img/making-vr-1280.webp" srcset="/img/making-vr-640.webp 640w, /img/making-vr-1280.webp 1280w" sizes="(min-width: 961px) 50vw, 92vw" width="1280" height="853" loading="lazy" decoding="async" alt="A DIY VR headset display held up beside a laptop, showing the same SteamVR scene split into two lens-corrected views"></div>
-            <figcaption class="mono">DIY VR headset, display test</figcaption>
-          </figure>
-          <div class="feature__text prose">
-            <p class="mono feature__label" data-type>Making</p>
-            <h2 class="block__title" id="making-title" data-lines>Hardware, too.</h2>
-            <p>I design parts in CAD and print them, and build with microcontrollers like the ESP32 and RP2040. Right now I’m <b>reprinting a DIY VR headset</b>, designing a <b>beetle watch</b> (Voronoi pattern) for GCSE 3D Design, and building a <b>high-altitude balloon</b> for a CREST Award.</p>
-          </div>
-        </section>
-
-        <section class="build" data-build aria-labelledby="build-title">
-          <div class="build__head">
-            <p class="mono block__label" data-type>Build sheet</p>
-            <h2 class="block__title" id="build-title" data-lines>The headset, layer by layer.</h2>
-            <p class="block__intro">The new shell for my DIY VR headset, modelled in Fusion. Every dimension is a parameter, so swapping the screen or lenses rebuilds the whole thing.</p>
-          </div>
-          <figure class="build__stage">
-            <div class="build__bar mono"><span>VR shell, exploded</span><span><span data-build-now>05</span> / 06</span></div>
-            <div class="build__frames">
-              <img data-step="1" src="/img/build-vr-1-1600.webp" srcset="/img/build-vr-1-800.webp 800w, /img/build-vr-1-1600.webp 1600w" sizes="(min-width: 961px) 56vw, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="">
-              <img data-step="2" src="/img/build-vr-2-1600.webp" srcset="/img/build-vr-2-800.webp 800w, /img/build-vr-2-1600.webp 1600w" sizes="(min-width: 961px) 56vw, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="">
-              <img data-step="3" src="/img/build-vr-3-1600.webp" srcset="/img/build-vr-3-800.webp 800w, /img/build-vr-3-1600.webp 1600w" sizes="(min-width: 961px) 56vw, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="">
-              <img data-step="4" src="/img/build-vr-4-1600.webp" srcset="/img/build-vr-4-800.webp 800w, /img/build-vr-4-1600.webp 1600w" sizes="(min-width: 961px) 56vw, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="">
-              <img class="is-on" data-step="5" src="/img/build-vr-5-1600.webp" srcset="/img/build-vr-5-800.webp 800w, /img/build-vr-5-1600.webp 1600w" sizes="(min-width: 961px) 56vw, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Exploded render of the VR headset shell: face rim, lens rings, frame, back cover and curved visor, spaced out front to back">
-              <img data-step="6" src="/img/build-vr-6-1600.webp" srcset="/img/build-vr-6-800.webp 800w, /img/build-vr-6-1600.webp 1600w" sizes="(min-width: 961px) 56vw, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="">
-            </div>
-            <figcaption class="build__bar mono"><span>Fusion model</span><span>173 × 92 × 125 mm</span></figcaption>
-          </figure>
-          <ol class="build__parts">
-            <li data-step="1"><span class="mono build__num">01</span><b>Frame</b><p>Holds the 2K screen a fixed 35 mm behind the lenses.</p></li>
-            <li data-step="2"><span class="mono build__num">02</span><b>Lens rings</b><p>Two 38 mm lenses, centred 63 mm apart to match the wearer’s eyes.</p></li>
-            <li data-step="3"><span class="mono build__num">03</span><b>Back cover</b><p>A shelf that keeps the motion sensor flat with its cables pointing down, so head tracking reads true, plus a cradle for the Pro Micro board.</p></li>
-            <li data-step="4"><span class="mono build__num">04</span><b>Face rim</b><p>Curved to sit against the face.</p></li>
-            <li data-step="5"><span class="mono build__num">05</span><b>Visor</b><p>One double-curved shell over all the electronics, so it looks like a headset rather than a cardboard box.</p></li>
-            <li data-step="6"><span class="mono build__num">06</span><b>Assembled</b><p>Six printed parts, each sized to fit the print bed in one piece.</p></li>
-          </ol>
-        </section>
-
-        <section class="block block--flush" aria-labelledby="record-title">
-          <div class="block__head">
-            <p class="mono block__label" data-type>Recognition</p>
-            <h2 class="block__title" id="record-title" data-lines>On the record.</h2>
-          </div>
-          <ul class="awards awards--six">
-            <li data-reveal><span class="mono">Perse Coding Team Challenge</span><b>Distinction</b><span class="mono">Best in school</span></li>
-            <li data-reveal><span class="mono">BPhO Physics Challenge</span><b>Gold</b></li>
-            <li data-reveal><span class="mono">UK Bebras, Juniors</span><b>Gold</b></li>
-            <li data-reveal><span class="mono">UK Bebras, Seniors</span><b>Distinction</b><span class="mono">2026</span></li>
-            <li data-reveal><span class="mono">UKMT Junior Maths Challenge</span><b>Silver</b></li>
-            <li data-reveal><span class="mono">UKMT Senior Maths Challenge</span><b>Bronze</b><span class="mono">2026</span></li>
-            <li data-reveal><span class="mono">Duke of Edinburgh’s Award</span><b>Bronze</b><span class="mono">Silver in progress</span></li>
-            <li data-reveal><span class="mono">BAAO Junior Astro Challenge</span><b>Silver</b><span class="mono">2026</span></li>
-          </ul>
-          <div class="currently">
-            <p class="mono currently__label">Currently</p>
-            <ul class="currently__list">
-              <li>RIVET 3.7.8, live on the Store</li>
-              <li>CREST balloon project, in progress</li>
-              <li>Entered for BIO, BPhO &amp; UKOAI</li>
-              <li>Reprinting a DIY VR headset</li>
-            </ul>
-          </div>
-        </section>
       </div>
     </section>
 
-    <a class="next" href="/#contact">
-      <span class="next__label mono">Up next - get in touch</span>
-      <span class="next__title" data-next-word>Contact <span aria-hidden="true">→</span></span>
+    <section class="section wrap" aria-labelledby="music-title">
+      <div class="feature feature--flip">
+        <figure class="feature__media">
+          <div class="frame"><img src="/img/choir-remembrance-2026-1280.webp" srcset="/img/choir-remembrance-2026-640.webp 640w, /img/choir-remembrance-2026-1280.webp 1280w" sizes="(min-width: 861px) 56vw, 92vw" width="1280" height="853" loading="lazy" decoding="async" data-parallax="6" alt="Blundell’s School choir in white surplices and red poppies, singing outside the chapel at the Remembrance service, November 2026"></div>
+          <figcaption>Remembrance service, November 2026. Photo: Blundell’s School</figcaption>
+        </figure>
+        <div class="feature__text prose">
+          <p class="label">Music</p>
+          <h2 class="h2" id="music-title" data-split>Four choirs and a flute.</h2>
+          <p>I sing in four choirs at Blundell’s: the <b>Full Choir</b>, <b>Chamber Choir</b>, <b>Boys’ Close Harmony</b> and <b>Cantorum</b>. I also play in the <b>Senior Orchestra</b> and the <b>Junior Instrumental Ensemble</b>.</p>
+          <p>Highlights so far: concerts at <b>Exeter Cathedral</b> and <b>Bath Abbey</b>, a tour to Vienna singing at <b>St Stephen’s Cathedral</b> and <b>St Peter’s Church</b>, and this term’s Halloween concert, with the Lacrimosa and the Dies Irae.</p>
+          <p><b>ABRSM Grade 3 Flute with Merit</b> (2026). I was awarded a year of funded singing lessons and I’m working towards Grade 5 Singing and Grade 4 Flute.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="service-title">
+      <div class="section__head">
+        <p class="label">Service and leadership</p>
+        <h2 class="h2" id="service-title" data-split>£450 for Cancer Research UK.</h2>
+        <p>Plus £107.50 Gift Aid: 450% of the £100 target, doing 100 push-ups a day through September 2026. It’s one exercise a day for a different charity each month, as the volunteering section of my DofE Silver.</p>
+      </div>
+      <ul class="rows rows--two">
+        <li data-reveal><span>Cadet, Royal Marines section, Combined Cadet Force</span><span class="label">CCF</span></li>
+        <li data-reveal><span>Movember: <a class="link" href="https://uk.movember.com/mospace/15556991">1,500 pull-ups, finishing over the Christmas holidays</a></span><span class="label">In progress</span></li>
+        <li data-reveal><span>Next: <a class="link" href="https://www.justgiving.com/page/will-kirby-january">200 calf raises a day in January for Steps</a></span><span class="label">DofE Silver</span></li>
+        <li data-reveal><span>School Council house representative</span><span class="label">Two houses</span></li>
+        <li data-reveal><span>Senior interhouse debating competition</span><span class="label">Competed</span></li>
+        <li data-reveal><span>House Captain and a STEM Ambassador</span><span class="label">Leadership</span></li>
+      </ul>
+    </section>
+
+    <section class="section wrap" aria-labelledby="making-title">
+      <div class="feature">
+        <figure class="feature__media">
+          <div class="frame"><img src="/img/making-vr-1280.webp" srcset="/img/making-vr-640.webp 640w, /img/making-vr-1280.webp 1280w" sizes="(min-width: 861px) 56vw, 92vw" width="1280" height="853" loading="lazy" decoding="async" data-parallax="6" alt="A DIY VR headset display held up beside a laptop, showing the same SteamVR scene split into two lens-corrected views"></div>
+          <figcaption>DIY VR headset, display test</figcaption>
+        </figure>
+        <div class="feature__text prose">
+          <p class="label">Making</p>
+          <h2 class="h2" id="making-title" data-split>Hardware, too.</h2>
+          <p>I design parts in CAD and print them, and build with microcontrollers like the ESP32 and RP2040. Right now I’m <b>reprinting a DIY VR headset</b>, designing a <b>beetle watch</b> (Voronoi pattern) for GCSE 3D Design, and building a <b>high-altitude balloon</b> for a CREST Award.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="sheet-title">
+      <div class="section__head">
+        <p class="label">Build sheet</p>
+        <h2 class="h2" id="sheet-title" data-split>The headset, layer by layer.</h2>
+        <p>The new shell for my DIY VR headset, modelled in Fusion. Every dimension is a parameter, so swapping the screen or lenses rebuilds the whole thing.</p>
+      </div>
+      <div class="sheet" data-sheet>
+        <figure class="sheet__stage">
+          <div class="sheet__frames">
+            <img data-frame="1" src="/img/build-vr-1-1600.webp" srcset="/img/build-vr-1-800.webp 800w, /img/build-vr-1-1600.webp 1600w" sizes="(min-width: 861px) 54vw, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="">
+            <img data-frame="2" src="/img/build-vr-2-1600.webp" srcset="/img/build-vr-2-800.webp 800w, /img/build-vr-2-1600.webp 1600w" sizes="(min-width: 861px) 54vw, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="">
+            <img data-frame="3" src="/img/build-vr-3-1600.webp" srcset="/img/build-vr-3-800.webp 800w, /img/build-vr-3-1600.webp 1600w" sizes="(min-width: 861px) 54vw, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="">
+            <img data-frame="4" src="/img/build-vr-4-1600.webp" srcset="/img/build-vr-4-800.webp 800w, /img/build-vr-4-1600.webp 1600w" sizes="(min-width: 861px) 54vw, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="">
+            <img class="is-on" data-frame="5" src="/img/build-vr-5-1600.webp" srcset="/img/build-vr-5-800.webp 800w, /img/build-vr-5-1600.webp 1600w" sizes="(min-width: 861px) 54vw, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="Exploded render of the VR headset shell: face rim, lens rings, frame, back cover and curved visor, spaced out front to back">
+            <img data-frame="6" src="/img/build-vr-6-1600.webp" srcset="/img/build-vr-6-800.webp 800w, /img/build-vr-6-1600.webp 1600w" sizes="(min-width: 861px) 54vw, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="">
+          </div>
+          <figcaption class="sheet__bar"><span>Fusion model, exploded</span><span>173 × 92 × 125 mm</span></figcaption>
+        </figure>
+        <ol class="sheet__parts">
+          <li data-part="1"><span class="label">01</span><b>Frame</b><p>Holds the 2K screen a fixed 35 mm behind the lenses.</p></li>
+          <li data-part="2"><span class="label">02</span><b>Lens rings</b><p>Two 38 mm lenses, centred 63 mm apart to match the wearer’s eyes.</p></li>
+          <li data-part="3"><span class="label">03</span><b>Back cover</b><p>A shelf that keeps the motion sensor flat with its cables pointing down, so head tracking reads true, plus a cradle for the Pro Micro board.</p></li>
+          <li data-part="4"><span class="label">04</span><b>Face rim</b><p>Curved to sit against the face.</p></li>
+          <li data-part="5"><span class="label">05</span><b>Visor</b><p>One double-curved shell over all the electronics, so it looks like a headset rather than a cardboard box.</p></li>
+          <li data-part="6"><span class="label">06</span><b>Assembled</b><p>Six printed parts, each sized to fit the print bed in one piece.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="record-title">
+      <div class="section__head">
+        <p class="label">Recognition</p>
+        <h2 class="h2" id="record-title" data-split>On the record.</h2>
+      </div>
+      <ul class="rows">
+        <li data-reveal><span class="rows__key">Gold</span><h3 class="rows__title">BPhO Physics Challenge</h3><p class="rows__text">2024-25</p></li>
+        <li data-reveal><span class="rows__key">Distinction</span><h3 class="rows__title">Perse Coding Team Challenge</h3><p class="rows__text">Round 2 Final. Best in school, ahead of older year groups. 2025-26</p></li>
+        <li data-reveal><span class="rows__key">Silver</span><h3 class="rows__title">BAAO Junior Astro Challenge</h3><p class="rows__text">Second in school. 2026</p></li>
+        <li data-reveal><span class="rows__key">Distinction</span><h3 class="rows__title">UK Bebras Challenge, Seniors</h3><p class="rows__text">December 2026</p></li>
+        <li data-reveal><span class="rows__key">Bronze</span><h3 class="rows__title">UKMT Senior Maths Challenge</h3><p class="rows__text">2026</p></li>
+        <li data-reveal><span class="rows__key">Gold</span><h3 class="rows__title">UK Bebras Challenge, Juniors</h3><p class="rows__text">2023</p></li>
+        <li data-reveal><span class="rows__key">Silver</span><h3 class="rows__title">UKMT Junior Maths Challenge</h3><p class="rows__text">2025. Intermediate Bronze in 2026, and about 10 bronzes and 2 silvers across UKMT challenges</p></li>
+        <!-- TODO(Will): Oxford Computing Challenge result and year. -->
+        <li data-reveal><span class="rows__key">Bronze</span><h3 class="rows__title">Duke of Edinburgh’s Award</h3><p class="rows__text">June 2026. Silver in progress</p></li>
+      </ul>
+      <div class="card" style="margin-top:40px" data-reveal>
+        <p class="label">Currently</p>
+        <p>RIVET 3.7.8 live on the Store. CREST balloon project in progress. Entered for BIO, BPhO and UKOAI. Reprinting a DIY VR headset.</p>
+      </div>
+    </section>
+
+    <a class="next wrap" href="/#contact">
+      <span class="label">Up next</span>
+      <span class="next__title">Contact <span aria-hidden="true">→</span></span>
     </a>
   </main>
 
-  <footer class="footer">
-    <p class="footer__word" aria-hidden="true">Will Kirby</p>
-    <div class="footer__row mono">
-      <p>© 2026 Will Kirby · <a href="https://kirbysystems.uk">Kirby Systems</a></p>
-      <p>Built to run fast. No trackers.</p>
-    </div>
+  <footer class="footer wrap">
+    <p>© 2026 Will Kirby · <a class="link" href="https://kirbysystems.uk">Kirby Systems</a></p>
+    <p><a class="link" href="/rivet/">RIVET case study</a> · <a class="link" href="/investigation/">Investigation</a> · <a class="link" href="/about/">About</a> · <a class="link" href="/now/">Now</a></p>
   </footer>
 </body>
 </html>
