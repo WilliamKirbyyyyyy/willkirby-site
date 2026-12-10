@@ -445,9 +445,9 @@ html.anim .hero__frame { transform: scale(.96); animation: settle 1.2s var(--eas
 @keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes settle { to { transform: none; } }
 
-html.anim [data-reveal] { opacity: 0; transform: translateY(24px); }
-html.anim [data-split] .mask__in { transform: translateY(105%); }
-html.anim [data-split]:not(.is-split):not(.is-done) { opacity: 0; }
+/* Only things that start below the fold are hidden (js marks them .is-pending), so first paint never waits for scripts. */
+html.anim [data-reveal].is-pending { opacity: 0; transform: translateY(24px); }
+html.anim [data-split].is-pending:not(.is-split) { opacity: 0; }
 html.tl-pinned .tl__step { transform: translateY(20px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
 html.tl-pinned .tl__step.is-on { transform: none; transition-delay: .1s; }
 html.tl-pinned .tl__shot { transition: opacity .6s var(--ease); }

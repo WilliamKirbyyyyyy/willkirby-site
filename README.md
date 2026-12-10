@@ -2,31 +2,28 @@
 
 My personal site. Plain HTML, CSS and JavaScript: no framework, no build step, no trackers.
 
-## What's in it (v3, live since 30 October 2026)
+## What's in it (v5, branch v5-remake)
 
-The site is styled as a set of drawing sheets:
+A light design system: one 12-column grid, five type sizes, and glass in only two places (the nav and the timeline's version card).
 
-- **Home:** a line drawing of RIVET's window draws itself, then a scan line reveals the real app and hands over to a short clip of Spark answering a question. Then come a word-fill statement, sticky chapter covers for RIVET, the investigation and About, and the contact rows.
-- **/rivet/:** the case study, with design directions in a pinned sideways strip, milestones with a sticky counter, and screenshots.
-- **/investigation/:** the Temu report to Trading Standards, as a case file with an evidence wall and a law table.
-- **/about/:** profile, music, leadership, a VR headset build sheet whose exploded renders change as you scroll, and awards.
+- **Home:** hero with Email me and Download CV, a pinned "What I've built" timeline (2.x, 3.0, 3.6, 3.7.8) that swaps screenshots as you scroll, how RIVET is built, Kirby Systems, achievements ordered by weight, beyond code, and contact.
+- **/rivet/:** the case study: story, design directions, milestones, how it's run, screens.
+- **/investigation/:** the Temu report, with the November update, evidence and the law table.
+- **/about/:** profile, music, service, making, the VR build sheet and recognition.
+- **/now/:** what I'm working on.
 
-Motion is progressive. Without JavaScript, or with `prefers-reduced-motion`, every page is already complete, because the hidden start states only apply under `html.anim`.
+Motion is progressive. Without JavaScript, or with `prefers-reduced-motion`, every page is complete: hidden start states only apply under `html.anim`, and only to things that start below the fold. No loading screen.
 
 ## Structure
 
 ```
-index.html, rivet/, investigation/, about/   the four pages
-css/v3.css        all styles
-js/v3.js          all motion: GSAP + ScrollTrigger (cdnjs) and Lenis (unpkg)
+index.html, rivet/, investigation/, about/, now/   the pages
+css/site.css      all styles (v5)
+js/site.js        all motion: GSAP + ScrollTrigger (cdnjs) and Lenis (unpkg)
 img/              web-ready WebP images
-media/            the hero clip (rivet-spark-1600.mp4 and -960.mp4)
-images/           original screenshots, untouched (not deployed)
-tools/optimize.py rebuilds img/ from images/
-css/styles.css, js/main.js   the old v2 styles; no page uses them now
+will-kirby-cv.pdf the CV (allowlisted in .assetsignore)
+css/v3.css, js/v3.js, css/styles.css, js/main.js   older versions; no page uses them now
 ```
-
-The hero clip is fetched whole and played from a blob URL. Workers static assets don't answer byte-range requests, and Safari needs them to stream video.
 
 ## Run locally
 

@@ -84,15 +84,23 @@
     });
     el.innerHTML = lines.map((l) => `<span class="mask"><span class="mask__in">${l.join(' ')}</span></span>`).join('');
     el.classList.add('is-split');
-    return () => { el.innerHTML = original; el.classList.remove('is-split'); el.classList.add('is-done'); };
+    return () => { el.innerHTML = original; el.classList.remove('is-split', 'is-pending'); };
   };
+
+  // Only what starts below the fold gets a reveal. Anything already on screen stays put,
+  // so the first paint never waits for these scripts.
+  const belowFold = (el) => el.getBoundingClientRect().top > innerHeight * 0.92;
+  const splits = $$('[data-split]').filter(belowFold);
+  const reveals = $$('[data-reveal]').filter(belowFold);
+  splits.forEach((el) => el.classList.add('is-pending'));
+  reveals.forEach((el) => el.classList.add('is-pending'));
 
   const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   ready.then(() => {
-    $$('[data-split]').forEach((el) => {
+    splits.forEach((el) => {
       const restore = splitLines(el);
-      gsap.to($$('.mask__in', el), {
-        yPercent: 0, y: 0, duration: 1.1, ease: 'power4.out', stagger: 0.08,
+      gsap.fromTo($$('.mask__in', el), { yPercent: 105 }, {
+        yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: 0.08,
         scrollTrigger: { trigger: el, start: 'top 85%', once: true },
         onComplete: restore,
       });
@@ -101,7 +109,7 @@
   });
 
   // Blocks rise in once.
-  ScrollTrigger.batch('[data-reveal]', {
+  if (reveals.length) ScrollTrigger.batch(reveals, {
     start: 'top 88%', once: true,
     onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease, stagger: 0.08, overwrite: true }),
   });
