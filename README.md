@@ -19,7 +19,7 @@ Motion is progressive. Without JavaScript, or with `prefers-reduced-motion`, eve
 ```
 index.html, rivet/, investigation/, about/, now/   the pages
 css/site.css      all styles (v5)
-js/site.js        all motion: GSAP + ScrollTrigger (cdnjs) and Lenis (unpkg)
+js/site.js        all motion: GSAP 3.12.5 + ScrollTrigger and Lenis 1.1.13, self-hosted in js/vendor/
 img/              web-ready WebP images
 will-kirby-cv.pdf the CV (allowlisted in .assetsignore)
 ```
