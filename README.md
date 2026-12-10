@@ -22,7 +22,6 @@ css/site.css      all styles (v5)
 js/site.js        all motion: GSAP + ScrollTrigger (cdnjs) and Lenis (unpkg)
 img/              web-ready WebP images
 will-kirby-cv.pdf the CV (allowlisted in .assetsignore)
-css/v3.css, js/v3.js, css/styles.css, js/main.js   older versions; no page uses them now
 ```
 
 ## Run locally
