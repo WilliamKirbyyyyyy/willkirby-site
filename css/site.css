@@ -28,6 +28,7 @@
   --gutter: clamp(20px, 4vw, 56px);
   --space: clamp(96px, 12vw, 176px);
   --radius: 22px;
+  --card-pad: clamp(20px, 2.4vw, 32px);
   --ease: cubic-bezier(.2, .7, .1, 1);
 }
 
@@ -328,7 +329,7 @@ html.tl-pinned .tl__shot.is-on { opacity: 1; }
 .xp {
   display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center;
   margin-top: clamp(80px, 9vw, 128px);
-  padding: clamp(20px, 2.4vw, 32px);
+  padding: var(--card-pad);
   background: var(--surface);
   border-radius: var(--radius);
   border: 1px solid var(--line);
@@ -686,7 +687,8 @@ html.anim .vr-hero { opacity: 0; animation: fade-up .9s var(--ease) .45s forward
 .card .h3 { margin-bottom: 8px; }
 
 /* Home: project card with a photo */
-.also__item--media { grid-column: 1 / -1; display: grid; grid-template-columns: 7fr 5fr; gap: 28px; align-items: center; padding: 0; overflow: hidden; }
+/* The gap puts the text on the same left edge as the RIVET XP card's text (column 8 of its 12-column grid). */
+.also__item--media { grid-column: 1 / -1; display: grid; grid-template-columns: 7fr 5fr; gap: calc(33.6px - .4 * var(--card-pad)); align-items: center; padding: 0; overflow: hidden; }
 .also__item--media .also__photo { display: block; height: 100%; }
 .also__item--media img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; transition: transform .7s var(--ease); }
 .also__item--media .also__photo:hover img { transform: scale(1.03); }
