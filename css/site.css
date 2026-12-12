@@ -719,3 +719,8 @@ html.anim .vr-hero { opacity: 0; animation: fade-up .9s var(--ease) .45s forward
   .also__item--media .also__body { padding: 24px 28px 28px; }
 }
 .vr-pairs .shot img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* phones: reading text at 16px or more (evidence captions, the "not pictured" note, screenshot captions were 15px) */
+@media (max-width: 640px) {
+  .evidence p, .ms__more, .shot figcaption, .dirs__panel figcaption { font-size: 1rem; }
+}
