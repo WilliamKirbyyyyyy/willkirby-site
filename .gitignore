@@ -12,3 +12,6 @@ LINKEDIN-UPDATES.md
 media/vr/*
 !media/vr/web/
 !media/vr/demo.mp4
+
+# Handwritten copy-rewrite pack (private working notes)
+rewrite-pack/
