@@ -172,6 +172,7 @@ html.lenis, html.lenis body { height: auto; }
   grid-template-columns: repeat(12, 1fr);
   column-gap: 24px;
   align-items: end;
+  min-height: min(100vh, 980px);
   min-height: min(100svh, 980px);
   padding-top: 132px;
   padding-bottom: clamp(48px, 7vw, 96px);
@@ -302,7 +303,7 @@ html:not(.tl-pinned) .tl__step::after {
 html.tl-pinned .tl__step-shot { display: none; }
 
 /* Pinned layout (desktop with motion): steps stack in one place and swap. */
-html.tl-pinned .tl__stage { height: 100vh; align-items: center; padding-top: 72px; }
+html.tl-pinned .tl__stage { height: 100vh; height: 100svh; align-items: center; padding-top: 72px; }
 html.tl-pinned .tl__steps { display: block; position: relative; align-self: center; min-height: 260px; }
 html.tl-pinned .tl__step { position: absolute; inset: 0 0 auto; opacity: 0; }
 html.tl-pinned .tl__step.is-on { opacity: 1; }
