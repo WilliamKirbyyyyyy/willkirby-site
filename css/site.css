@@ -8,6 +8,7 @@
   --line: rgba(14, 15, 17, .12);
   --accent: #FF5A00;
   --accent-ink: #B83E00;      /* accent dark enough for text on --bg */
+  --focus: var(--accent-ink); /* focus ring: 5.1:1 on --bg; dark sections switch it to --accent */
 
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -41,7 +42,7 @@ p, h1, h2, h3, dl, dd, ol, ul, figure { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 b { font-weight: 600; }
 ::selection { background: var(--accent); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
 
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -289,7 +290,7 @@ html.lenis, html.lenis body { height: auto; }
 .tl__seg[aria-current] { color: var(--ink); }
 .tl__seg:hover { color: var(--accent-ink); }
 .tl__seg:hover .tl__seg-bar { background: rgba(255, 90, 0, .25); }
-.tl__seg:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.tl__seg:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
 .tl__hint { margin-top: 10px; font-size: .75rem; color: var(--ink-2); }
 
 /* Static layout (no JS, reduced motion, phones): every step shows its own screenshot. */
@@ -361,6 +362,7 @@ html.tl-pinned .tl__shot.is-on { opacity: 1; }
   margin-top: var(--space);
   background: var(--ink); color: #F4F3EF;
   padding-block: var(--space);
+  --focus: var(--accent);
 }
 .ks .label { color: rgba(244, 243, 239, .62); }
 .ks__inner { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 24px; }
@@ -652,7 +654,7 @@ html.js .dirs__panel figcaption { display: none; }
 .dirs__tab:hover { background: rgba(14, 15, 17, .04); }
 .dirs__tab[aria-selected="true"] { background: #fff; box-shadow: 0 1px 0 rgba(14, 15, 17, .06), 0 12px 32px -20px rgba(14, 15, 17, .4); }
 .dirs__tab[aria-selected="true"] .shot__tag { color: var(--accent); }
-.dirs__tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dirs__tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 html.anim .dirs__panel { transform: scale(.985); transition: opacity .5s var(--ease), transform .7s var(--ease), visibility 0s linear .5s; }
 html.anim .dirs__panel.is-on { transform: none; transition: opacity .5s var(--ease), transform .7s var(--ease), visibility 0s; }
 
