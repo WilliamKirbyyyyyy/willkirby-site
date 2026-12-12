@@ -1,11 +1,15 @@
 /* willkirby.co.uk v5. One grid, five type sizes, glass in two places (nav, timeline card). */
 
 :root {
+  /* One warm neutral family: every grey, line and shadow is built from these. */
   --bg: #F4F3EF;
+  --bg-rgb: 244 243 239;
   --surface: #FFFFFF;
-  --ink: #0E0F11;
-  --ink-2: #53565C;
-  --line: rgba(14, 15, 17, .12);
+  --ink: #13120F;
+  --ink-rgb: 19 18 15;
+  --ink-2: #57534C;
+  --shade: #1A1815;           /* dark placeholder behind screenshots and photos */
+  --line: rgb(var(--ink-rgb) / .12);
   --accent: #FF5A00;
   --accent-ink: #B83E00;      /* accent dark enough for text on --bg */
   --focus: var(--accent-ink); /* focus ring: 5.1:1 on --bg; dark sections switch it to --accent */
@@ -98,9 +102,9 @@ html.lenis, html.lenis body { height: auto; }
   border: 1px solid rgba(255, 255, 255, .75);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .9),
-    inset 0 -1px 0 rgba(14, 15, 17, .04),
-    0 1px 2px rgba(14, 15, 17, .06),
-    0 12px 32px -12px rgba(14, 15, 17, .22);
+    inset 0 -1px 0 rgb(var(--ink-rgb) / .04),
+    0 1px 2px rgb(var(--ink-rgb) / .06),
+    0 12px 32px -12px rgb(var(--ink-rgb) / .22);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass { background: rgba(255, 255, 255, .94); }
@@ -202,8 +206,8 @@ html.lenis, html.lenis body { height: auto; }
 .hero__frame {
   overflow: hidden; border-radius: var(--radius);
   aspect-ratio: 4 / 5;
-  background: #2b3140;
-  box-shadow: 0 30px 60px -30px rgba(14, 15, 17, .45);
+  background: var(--shade);
+  box-shadow: 0 30px 60px -30px rgb(var(--ink-rgb) / .45);
 }
 .hero__frame img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -248,8 +252,8 @@ html.lenis, html.lenis body { height: auto; }
   aspect-ratio: 16 / 10;
   border-radius: 16px;
   overflow: hidden;
-  background: #15161a;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 40px 80px -40px rgba(14, 15, 17, .55);
+  background: var(--shade);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 40px 80px -40px rgb(var(--ink-rgb) / .55);
 }
 .tl__shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .script {
@@ -284,7 +288,7 @@ html.lenis, html.lenis body { height: auto; }
   font: 500 .8125rem/1 var(--mono); color: var(--ink-2); text-align: left;
   background: none; border: 0; cursor: pointer;
 }
-.tl__seg-bar { display: block; height: 3px; border-radius: 3px; background: rgba(14, 15, 17, .12); overflow: hidden; }
+.tl__seg-bar { display: block; height: 3px; border-radius: 3px; background: rgb(var(--ink-rgb) / .12); overflow: hidden; }
 .tl__seg-bar > span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
 .tl__seg:first-child .tl__seg-bar > span { transform: scaleX(1); }
 .tl__seg[aria-current] { color: var(--ink); }
@@ -299,7 +303,7 @@ html:not(.tl-pinned) .tl__steps { grid-column: 1 / -1; gap: 72px; }
 html:not(.tl-pinned) .tl__step::after {
   content: none;
 }
-.tl__step-shot { margin-top: 24px; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 48px -28px rgba(14, 15, 17, .5); }
+.tl__step-shot { margin-top: 24px; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 48px -28px rgb(var(--ink-rgb) / .5); }
 .tl__step-shot .script { aspect-ratio: 16 / 10; }
 html.tl-pinned .tl__step-shot { display: none; }
 
@@ -330,7 +334,7 @@ html.tl-pinned .tl__shot.is-on { opacity: 1; }
   border: 1px solid var(--line);
   transition: transform .5s var(--ease), box-shadow .5s var(--ease);
 }
-.xp:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(14, 15, 17, .35); }
+.xp:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgb(var(--ink-rgb) / .35); }
 .xp__shot { grid-column: 1 / span 6; border-radius: 12px; overflow: hidden; }
 .xp__text { grid-column: 8 / span 5; }
 .xp__text .h3 { margin: 10px 0 12px; }
@@ -360,16 +364,16 @@ html.tl-pinned .tl__shot.is-on { opacity: 1; }
 /* ---------- Kirby Systems ---------- */
 .ks {
   margin-top: var(--space);
-  background: var(--ink); color: #F4F3EF;
+  background: var(--ink); color: var(--bg);
   padding-block: var(--space);
   --focus: var(--accent);
 }
-.ks .label { color: rgba(244, 243, 239, .62); }
+.ks .label { color: rgb(var(--bg-rgb) / .62); }
 .ks__inner { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 24px; }
 .ks__inner .label { grid-column: 1 / -1; }
 .ks__inner .h2 { grid-column: 1 / span 9; }
 .ks__body { grid-column: 7 / span 5; margin-top: 32px; }
-.ks__body p { color: rgba(244, 243, 239, .75); margin-bottom: 20px; }
+.ks__body p { color: rgb(var(--bg-rgb) / .75); margin-bottom: 20px; }
 .link--light:hover { color: var(--accent); }
 
 /* ---------- Achievements ---------- */
@@ -513,7 +517,7 @@ html.anim .page-head > :not(h1) { opacity: 0; animation: fade-up .9s var(--ease)
 .gallery--2 { grid-template-columns: repeat(2, 1fr); }
 .gallery--3 { grid-template-columns: repeat(3, 1fr); }
 .gallery--4 { grid-template-columns: repeat(4, 1fr); }
-.shot a, .shot > img { display: block; border-radius: 14px; overflow: hidden; background: #15161a; box-shadow: 0 20px 40px -28px rgba(14, 15, 17, .55); }
+.shot a, .shot > img { display: block; border-radius: 14px; overflow: hidden; background: var(--shade); box-shadow: 0 20px 40px -28px rgb(var(--ink-rgb) / .55); }
 .shot img { width: 100%; transition: transform .7s var(--ease); }
 .shot a:hover img { transform: scale(1.03); }
 .shot figcaption { margin-top: 12px; font-size: .9375rem; color: var(--ink-2); }
@@ -629,7 +633,7 @@ html.anim .page-head > :not(h1) { opacity: 0; animation: fade-up .9s var(--ease)
 /* Without JS the four directions sit in a plain two-column grid. */
 .dirs__tabs { display: none; }
 .dirs__frame { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
-.dirs__panel a { display: block; border-radius: 14px; overflow: hidden; background: #15161a; box-shadow: 0 20px 40px -28px rgba(14, 15, 17, .55); }
+.dirs__panel a { display: block; border-radius: 14px; overflow: hidden; background: var(--shade); box-shadow: 0 20px 40px -28px rgb(var(--ink-rgb) / .55); }
 .dirs__panel img { width: 100%; }
 .dirs__panel figcaption { margin-top: 12px; font-size: .9375rem; color: var(--ink-2); }
 .dirs__panel figcaption b { color: var(--ink); display: block; font-size: 1rem; }
@@ -651,8 +655,8 @@ html.js .dirs__panel figcaption { display: none; }
 .dirs__tab .shot__tag { grid-row: span 2; margin: 0; padding-top: 2px; }
 .dirs__tab b { color: var(--ink); font-size: 1.0625rem; font-weight: 600; }
 .dirs__desc { font-size: .9375rem; }
-.dirs__tab:hover { background: rgba(14, 15, 17, .04); }
-.dirs__tab[aria-selected="true"] { background: #fff; box-shadow: 0 1px 0 rgba(14, 15, 17, .06), 0 12px 32px -20px rgba(14, 15, 17, .4); }
+.dirs__tab:hover { background: rgb(var(--ink-rgb) / .04); }
+.dirs__tab[aria-selected="true"] { background: var(--surface); box-shadow: 0 1px 0 rgb(var(--ink-rgb) / .06), 0 12px 32px -20px rgb(var(--ink-rgb) / .4); }
 .dirs__tab[aria-selected="true"] .shot__tag { color: var(--accent); }
 .dirs__tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 html.anim .dirs__panel { transform: scale(.985); transition: opacity .5s var(--ease), transform .7s var(--ease), visibility 0s linear .5s; }
@@ -676,7 +680,7 @@ html.anim .vr-hero { opacity: 0; animation: fade-up .9s var(--ease) .45s forward
 .feature__media .frame--tall { aspect-ratio: 4 / 5; }
 .feature__media .frame--tall img { object-position: 50% 85%; }
 .vr-demo { margin-top: 48px; }
-.vr-demo video { display: block; width: 100%; border-radius: var(--radius); background: #15161a; }
+.vr-demo video { display: block; width: 100%; border-radius: var(--radius); background: var(--shade); }
 .vr-demo figcaption { margin-top: 12px; font-size: var(--t-small); color: var(--ink-2); }
 .vr-list { list-style: disc; padding-left: 1.2em; display: grid; gap: 8px; margin-top: 12px; }
 .card .h3 { margin-bottom: 8px; }
