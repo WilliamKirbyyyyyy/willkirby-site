@@ -423,7 +423,7 @@ about_body = head(
         </figure>
         <div class="feature__text prose">
           <p class="label">Profile</p>
-          <p style="margin-top:16px">I’m at <b>Blundell’s School</b>, where I’m an <b>Academic Scholar</b> and a <b>DT Scholar</b>. I’m aiming at <b>machine learning and business</b>, learning machine learning now and preparing for the <b>UK Olympiad in AI</b>.</p>
+          <p style="margin-top:16px">I’m at Blundell’s School, where I’m an <b>Academic Scholar and a DT Scholar</b>. I’m aiming at machine learning and business, learning machine learning now and preparing for the UK Olympiad in AI.</p>
           <p>Alongside the code there are microcontrollers, CAD and 3D printing.</p>
         </div>
       </div>
@@ -438,8 +438,8 @@ about_body = head(
         <div class="feature__text prose">
           <p class="label">Music</p>
           <h2 class="h2" id="music-title" data-split>Four choirs and a flute.</h2>
-          <p>I sing in four choirs at Blundell’s: the <b>Full Choir</b>, <b>Chamber Choir</b>, <b>Boys’ Close Harmony</b> and <b>Cantorum</b>. I also play in the <b>Senior Orchestra</b> and the <b>Junior Instrumental Ensemble</b>.</p>
-          <p>Highlights so far: concerts at <b>Exeter Cathedral</b> and <b>Bath Abbey</b>, a tour to Vienna singing at <b>St Stephen’s Cathedral</b> and <b>St Peter’s Church</b>, and this term’s Halloween concert, with the Lacrimosa and the Dies Irae.</p>
+          <p>I sing in four choirs at Blundell’s: the Full Choir, Chamber Choir, Boys’ Close Harmony and Cantorum. I also play in the Senior Orchestra and the Junior Instrumental Ensemble.</p>
+          <p>Highlights so far: concerts at Exeter Cathedral and Bath Abbey, a tour to Vienna singing at <b>St Stephen’s Cathedral</b> and St Peter’s Church, and this term’s Halloween concert, with the Lacrimosa and the Dies Irae.</p>
           <p><b>ABRSM Grade 3 Flute with Merit</b> (2026). I was awarded a year of funded singing lessons and I’m working towards Grade 5 Singing and Grade 4 Flute.</p>
         </div>
       </div>
@@ -470,7 +470,7 @@ about_body = head(
         <div class="feature__text prose">
           <p class="label">Making</p>
           <h2 class="h2" id="making-title" data-split>Hardware, too.</h2>
-          <p>I design parts in CAD and print them, and build with microcontrollers like the ESP32 and RP2040. I’ve just finished a <a class="link" href="/projects/vr-headset/">DIY VR headset</a> that runs SteamVR, and I’m designing a <b>beetle watch</b> (Voronoi pattern) for GCSE 3D Design, and building a <b>high-altitude balloon</b> for a CREST Award.</p>
+          <p>I design parts in CAD and print them, and build with microcontrollers like the ESP32 and RP2040. I’ve just finished a <a class="link" href="/projects/vr-headset/">DIY VR headset</a> that runs SteamVR, and I’m designing a beetle watch (Voronoi pattern) for GCSE 3D Design, and building a high-altitude balloon for a CREST Award.</p>
         </div>
       </div>
     </section>
