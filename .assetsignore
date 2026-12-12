@@ -9,4 +9,8 @@
 !/about/
 !/now/
 !/media/
+/media/vr/*
+!/media/vr/web/
+!/media/vr/demo.mp4
+!/projects/
 !/will-kirby-cv.pdf

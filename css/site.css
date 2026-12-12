@@ -664,3 +664,30 @@ html.anim .dirs__panel.is-on { transform: none; transition: opacity .5s var(--ea
   .dirs__desc { display: none; }
 }
 @media (max-width: 560px) { .dirs__frame { grid-template-columns: 1fr; } }
+
+/* ---------- Project page: DIY VR headset ---------- */
+.vr-hero { margin-top: clamp(40px, 5vw, 64px); }
+.vr-hero__frame { overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); }
+.vr-hero__frame img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 80%; }
+.vr-hero figcaption { margin-top: 12px; font-size: var(--t-small); color: var(--ink-2); }
+html.anim .vr-hero { opacity: 0; animation: fade-up .9s var(--ease) .45s forwards; }
+.feature__media .frame--tall { aspect-ratio: 4 / 5; }
+.feature__media .frame--tall img { object-position: 50% 85%; }
+.vr-demo { margin-top: 48px; }
+.vr-demo video { display: block; width: 100%; border-radius: var(--radius); background: #15161a; }
+.vr-demo figcaption { margin-top: 12px; font-size: var(--t-small); color: var(--ink-2); }
+.vr-list { list-style: disc; padding-left: 1.2em; display: grid; gap: 8px; margin-top: 12px; }
+.card .h3 { margin-bottom: 8px; }
+
+/* Home: project card with a photo */
+.also__item--media { grid-column: 1 / -1; display: grid; grid-template-columns: 7fr 5fr; gap: 28px; align-items: center; padding: 0; overflow: hidden; }
+.also__item--media .also__photo { display: block; height: 100%; }
+.also__item--media img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; transition: transform .7s var(--ease); }
+.also__item--media .also__photo:hover img { transform: scale(1.03); }
+.also__item--media .also__body { padding: 28px 28px 28px 0; }
+.also__item--media h3 { margin-top: 12px; }
+@media (max-width: 760px) {
+  .also__item--media { grid-template-columns: 1fr; gap: 0; }
+  .also__item--media .also__body { padding: 24px 28px 28px; }
+}
+.vr-pairs .shot img { aspect-ratio: 4 / 3; object-fit: cover; }

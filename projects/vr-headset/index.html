@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DIY VR Headset · Will Kirby</title>
+  <meta name="description" content="A working PC VR headset for SteamVR, with a parametric shell Will Kirby designed in Fusion 360 and 3D printed.">
+  <meta name="theme-color" content="#F4F3EF">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://willkirby.co.uk/projects/vr-headset/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://willkirby.co.uk/projects/vr-headset/">
+  <meta property="og:title" content="DIY VR Headset · Will Kirby">
+  <meta property="og:description" content="A working PC VR headset for SteamVR, with a parametric shell Will Kirby designed in Fusion 360 and 3D printed.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E0F11'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EW%3C/text%3E%3C/svg%3E">
+  <script>
+    // Motion is opt-in. Hidden start states only apply under html.anim.
+    (function (d) {
+      var c = d.documentElement.classList;
+      c.replace('no-js', 'js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        c.add('anim');
+        setTimeout(function () { if (!window.__wkReady) c.remove('anim'); }, 3500);
+      }
+    })(document);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/vendor/gsap.min.js" defer></script>
+  <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/js/vendor/lenis.min.js" defer></script>
+  <script src="/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav__bar glass">
+      <a class="nav__brand" href="/" aria-label="Will Kirby, home">Will Kirby</a>
+      <nav aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/#work">Work</a></li>
+          <li><a href="/#achievements">Achievements</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/now/">Now</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="mailto:will@willkirby.co.uk">Email me</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <header class="page-head wrap">
+      <p class="label">Finished December 2026</p>
+      <h1 id="page-title"><span class="mask"><span class="mask__in">DIY VR Headset</span></span></h1>
+      <p class="page-head__lede">A working PC VR headset for SteamVR, with a parametric shell I designed and printed.</p>
+      <div class="page-head__actions"><a class="btn btn--ghost" href="https://github.com/WilliamKirbyyyyyy/vr-headset-shell">Files on GitHub <span class="btn__icon" aria-hidden="true">↗</span></a></div>
+    </header>
+
+    <figure class="vr-hero wrap">
+      <div class="vr-hero__frame"><picture><source type="image/webp" srcset="/media/vr/web/flatlay-800.webp 800w, /media/vr/web/flatlay-1600.webp 1600w" sizes="(min-width: 1280px) 1200px, 94vw"><img src="/media/vr/web/flatlay-1600.jpg" width="1600" height="1399" fetchpriority="high" decoding="async" alt="Every part of the headset laid out on a desk: the blue visor, black printed frame, back cover and face plate, the 5.5 inch screen board, two lenses with their rings, the IMU wiring, the plunger and the cables, next to the laptop it runs from"></picture></div>
+      <figcaption>Every part, before assembly.</figcaption>
+    </figure>
+
+    <section class="section wrap" aria-labelledby="deal-title">
+      <div class="feature">
+        <figure class="feature__media">
+          <div class="frame"><picture><source type="image/webp" srcset="/media/vr/web/dad-800.webp 800w, /media/vr/web/dad-1600.webp 1600w" sizes="(min-width: 861px) 56vw, 92vw"><img src="/media/vr/web/dad-1600.jpg" width="1600" height="1205" loading="lazy" decoding="async" data-parallax="6" alt="My dad wearing the finished headset, holding the blue visor up to his eyes"></picture></div>
+          <figcaption>My dad wearing it.</figcaption>
+        </figure>
+        <div class="feature__text prose">
+          <p class="label">The deal</p>
+          <h2 class="h2" id="deal-title" data-split>£100 if it worked.</h2>
+          <p>In January 2026 my dad promised me £100 if I could build a working VR headset. In December I collected it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="what-title">
+      <div class="feature feature--flip">
+        <figure class="feature__media">
+          <div class="frame frame--tall"><picture><source type="image/webp" srcset="/media/vr/web/working-800.webp 800w, /media/vr/web/working-1600.webp 1600w" sizes="(min-width: 861px) 56vw, 92vw"><img src="/media/vr/web/working-1600.jpg" width="1600" height="2125" loading="lazy" decoding="async" data-parallax="6" alt="The headset held up in front of the laptop, with the picture showing through both lenses"></picture></div>
+          <figcaption>Running, with the picture through both lenses.</figcaption>
+        </figure>
+        <div class="feature__text prose">
+          <p class="label">What it is</p>
+          <h2 class="h2" id="what-title" data-split>A real SteamVR headset.</h2>
+          <p>It’s a PC headset for SteamVR, built on the open-source <a class="link" href="https://github.com/relativty/Relativty">Relativty</a> framework. A 5.5" 1440x2560 screen sits behind two lenses, and a BNO055 IMU on an Arduino Pro Micro tracks your head.</p>
+          <p><b>It tracks rotation only (3DOF):</b> you can look around, but it doesn’t know if you lean or walk. It has no controllers yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="shell-title">
+      <div class="section__head">
+        <p class="label">The shell</p>
+        <h2 class="h2" id="shell-title" data-split>Written, not drawn.</h2>
+        <p>The shell is a parametric Fusion 360 design generated by a Python script, so lens size and IPD are just parameters. I printed two versions on a Bambu X2D in black and blue PLA. The visor uses finer layers near the top for a smoother dome.</p>
+      </div>
+      <div class="gallery gallery--2 vr-pairs">
+        <figure class="shot" data-reveal><a href="/media/vr/web/cad-iso-1600.jpg"><picture><source type="image/webp" srcset="/media/vr/web/cad-iso-800.webp 800w, /media/vr/web/cad-iso-1600.webp 1304w" sizes="(min-width: 861px) 44vw, 92vw"><img src="/media/vr/web/cad-iso-1600.jpg" width="1304" height="815" loading="lazy" decoding="async" alt="Fusion 360 model of the shell from the side, showing the curved visor and the plunger. Open full size."></picture></a><figcaption><span class="shot__tag">CAD</span><b>Fusion</b>Side, with the visor</figcaption></figure>
+        <figure class="shot" data-reveal><a href="/media/vr/web/side-1600.jpg"><picture><source type="image/webp" srcset="/media/vr/web/side-800.webp 800w, /media/vr/web/side-1600.webp 1600w" sizes="(min-width: 861px) 44vw, 92vw"><img src="/media/vr/web/side-1600.jpg" width="1600" height="1205" loading="lazy" decoding="async" alt="The printed headset from the same side: blue visor, screw heads and the plunger. Open full size."></picture></a><figcaption><span class="shot__tag">Print</span><b>Printed</b>The same side in blue PLA</figcaption></figure>
+        <figure class="shot" data-reveal><a href="/media/vr/web/cad-back-1600.jpg"><picture><source type="image/webp" srcset="/media/vr/web/cad-back-800.webp 800w, /media/vr/web/cad-back-1600.webp 832w" sizes="(min-width: 861px) 44vw, 92vw"><img src="/media/vr/web/cad-back-1600.jpg" width="832" height="520" loading="lazy" decoding="async" alt="Fusion 360 model from the face side: the lens plate with two lens holes and the nose cut-out. Open full size."></picture></a><figcaption><span class="shot__tag">CAD</span><b>Fusion</b>Lens plate, face side</figcaption></figure>
+        <figure class="shot" data-reveal><a href="/media/vr/web/front-1600.jpg"><picture><source type="image/webp" srcset="/media/vr/web/front-800.webp 800w, /media/vr/web/front-1600.webp 1600w" sizes="(min-width: 861px) 44vw, 92vw"><img src="/media/vr/web/front-1600.jpg" width="1600" height="1205" loading="lazy" decoding="async" alt="The printed headset from the face side, with both lenses fitted. Open full size."></picture></a><figcaption><span class="shot__tag">Print</span><b>Printed</b>With the lenses in</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="broke-title">
+      <div class="section__head">
+        <p class="label">What broke</p>
+        <h2 class="h2" id="broke-title" data-split>Five problems, five fixes.</h2>
+      </div>
+      <ol class="findings">
+        <li data-reveal><span class="findings__tag">01</span><span><b>The screen only fitted upside down.</b> The HDMI and power ports were in the wrong place in the CAD. I re-measured them from the back of the board and moved the cutouts.</span></li>
+        <li data-reveal><span class="findings__tag">02</span><span><b>The laptop couldn’t power the screen.</b> The screen’s power now goes to a wall charger instead of a laptop USB port.</span></li>
+        <li data-reveal><span class="findings__tag">03</span><span><b>No picture at all.</b> A faulty HDMI cable. A new one fixed it.</span></li>
+        <li data-reveal><span class="findings__tag">04</span><span><b>Tracking on the wrong axes.</b> The new mount turned the IMU over, so head movement came out on the wrong axes. I flipped two axes in the firmware.</span></li>
+        <li data-reveal><span class="findings__tag">05</span><span><b>No way to reach the power button.</b> The visor covers the screen’s ON/OFF button, so I printed a plunger that pokes through the visor to press it.</span></li>
+      </ol>
+      <div class="gallery gallery--2 vr-pairs" style="margin-top:48px">
+        <figure class="shot" data-reveal><a href="/media/vr/web/cad-shell-1600.jpg"><picture><source type="image/webp" srcset="/media/vr/web/cad-shell-800.webp 800w, /media/vr/web/cad-shell-1600.webp 1304w" sizes="(min-width: 861px) 44vw, 92vw"><img src="/media/vr/web/cad-shell-1600.jpg" width="1304" height="815" loading="lazy" decoding="async" alt="Fusion 360 model with the visor hidden: the back cover with its IMU shelf, Pro Micro cradle and screw posts. Open full size."></picture></a><figcaption><span class="shot__tag">CAD</span><b>Fusion</b>Back cover, visor hidden</figcaption></figure>
+        <figure class="shot" data-reveal><a href="/media/vr/web/internals-1600.jpg"><picture><source type="image/webp" srcset="/media/vr/web/internals-800.webp 800w, /media/vr/web/internals-1600.webp 1600w" sizes="(min-width: 861px) 44vw, 92vw"><img src="/media/vr/web/internals-1600.jpg" width="1600" height="2125" loading="lazy" decoding="async" alt="Inside the back cover: the screen’s driver board, the Arduino Pro Micro and the IMU wiring. Open full size."></picture></a><figcaption><span class="shot__tag">Print</span><b>Inside</b>Screen board and Arduino in the back</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="next-title">
+      <div class="pair">
+        <div class="card" data-reveal>
+          <p class="label">Next version</p>
+          <h2 class="h3" id="next-title">Two things to add.</h2>
+          <ul class="vr-list"><li>An LED light bar.</li><li>A wear sensor, so it knows when it’s on your head.</li></ul>
+        </div>
+        <div class="card" data-reveal>
+          <p class="label">Files</p>
+          <h2 class="h3">The whole build is on GitHub.</h2>
+          <p>The Fusion script, STLs, firmware and launch script, with the problems and fixes written up.</p>
+          <p style="margin-top:18px"><a class="link" href="https://github.com/WilliamKirbyyyyyy/vr-headset-shell">WilliamKirbyyyyyy/vr-headset-shell <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <a class="next wrap" href="/about/">
+      <span class="label">Up next</span>
+      <span class="next__title">About <span aria-hidden="true">→</span></span>
+    </a>
+  </main>
+
+  <footer class="footer wrap">
+    <p>© 2026 Will Kirby · <a class="link" href="https://kirbysystems.uk">Kirby Systems</a></p>
+    <p><a class="link" href="/rivet/">RIVET case study</a> · <a class="link" href="/investigation/">Investigation</a> · <a class="link" href="/about/">About</a> · <a class="link" href="/now/">Now</a></p>
+  </footer>
+</body>
+</html>

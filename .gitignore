@@ -7,3 +7,8 @@
 
 # Private notes, kept out of the public repo
 LINKEDIN-UPDATES.md
+
+# VR photo originals (full size, with GPS). Only the web copies are committed.
+media/vr/*
+!media/vr/web/
+!media/vr/demo.mp4

@@ -85,6 +85,7 @@ def page(path, title, desc, body, next_href, next_title):
     html += body + FOOT.format(next_href=next_href, next_title=next_title)
     assert '—' not in html, f'em dash in {path}'
     out = os.path.join(SITE, path.strip('/'), 'index.html')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w', encoding='utf-8', newline='\n') as f:
         f.write(html)
     print('wrote', out)
@@ -459,7 +460,7 @@ about_body = head(
         <div class="feature__text prose">
           <p class="label">Making</p>
           <h2 class="h2" id="making-title" data-split>Hardware, too.</h2>
-          <p>I design parts in CAD and print them, and build with microcontrollers like the ESP32 and RP2040. Right now I’m <b>reprinting a DIY VR headset</b>, designing a <b>beetle watch</b> (Voronoi pattern) for GCSE 3D Design, and building a <b>high-altitude balloon</b> for a CREST Award.</p>
+          <p>I design parts in CAD and print them, and build with microcontrollers like the ESP32 and RP2040. I’ve just finished a <a class="link" href="/projects/vr-headset/">DIY VR headset</a> that runs SteamVR, and I’m designing a <b>beetle watch</b> (Voronoi pattern) for GCSE 3D Design, and building a <b>high-altitude balloon</b> for a CREST Award.</p>
         </div>
       </div>
     </section>
@@ -468,7 +469,7 @@ about_body = head(
       <div class="section__head">
         <p class="label">Build sheet</p>
         <h2 class="h2" id="sheet-title" data-split>The headset, layer by layer.</h2>
-        <p>The new shell for my DIY VR headset, modelled in Fusion. Every dimension is a parameter, so swapping the screen or lenses rebuilds the whole thing.</p>
+        <p>The new shell for my DIY VR headset, modelled in Fusion. Every dimension is a parameter, so swapping the screen or lenses rebuilds the whole thing. <a class="link" href="/projects/vr-headset/">The full build</a>.</p>
       </div>
       <div class="sheet" data-sheet>
         <figure class="sheet__stage">
@@ -501,7 +502,7 @@ about_body = head(
       </ul>
       <div class="card" style="margin-top:40px" data-reveal>
         <p class="label">Currently</p>
-        <p>RIVET 3.7.8 live on the Store. CREST balloon project in progress. Entered for BIO, BPhO and UKOAI. Reprinting a DIY VR headset.</p>
+        <p>RIVET 3.7.8 live on the Store. CREST balloon project in progress. Entered for BIO, BPhO and UKOAI. DIY VR headset finished in December: <a class="link" href="/projects/vr-headset/">read how it was built</a>.</p>
       </div>
     </section>
 """
@@ -509,15 +510,140 @@ page('/about/', 'About · Will Kirby', 'Student and indie developer at Blundell�
 
 
 # ---------------- Now ----------------
-now_body = head('Now · December 2026', 'What I’m on now.', 'Live means it’s out. In progress means I’m working on it now. Planned means it hasn’t started yet.') + """
+now_body = head('Now · December 2026', 'What I’m on now.', 'Live means it’s out. Done means it’s finished. In progress means I’m working on it now. Planned means it hasn’t started yet.') + """
     <section class="section wrap" style="padding-top: clamp(56px, 7vw, 96px)" aria-label="Now">
       <ul class="now">
         <li data-reveal><h2>Shipping</h2><ul><li><span class="status">Live</span>RIVET 3.7.8</li><li><span class="status">Live</span>RIVET XP 1.1</li></ul></li>
         <li data-reveal><h2>Learning</h2><ul><li>Machine learning, with the Google ML Crash Course and Brilliant</li><li>Preparing for the UK Olympiad in AI</li></ul></li>
-        <li data-reveal><h2>Building</h2><ul><li><span class="status">In progress</span>A DIY VR headset</li><li><span class="status">In progress</span>A beetle watch for GCSE 3D Design</li><li><span class="status">In progress</span>A CREST high-altitude balloon</li></ul></li>
+        <li data-reveal><h2>Building</h2><ul><li><span class="status">Done</span><a class="link" href="/projects/vr-headset/">A DIY VR headset</a></li><li><span class="status">In progress</span>A beetle watch for GCSE 3D Design</li><li><span class="status">In progress</span>A CREST high-altitude balloon</li></ul></li>
         <li data-reveal><h2>Planning</h2><ul><li><span class="status">Planned</span>An entry for CERN Beamline for Schools 2028</li></ul></li>
       </ul>
-      <p class="label" style="margin-top:24px">Last updated 10 December 2026</p>
+      <p class="label" style="margin-top:24px">Last updated 12 December 2026</p>
     </section>
 """
 page('/now/', 'Now · Will Kirby', 'What Will Kirby is working on now.', now_body, '/#contact', 'Contact')
+
+
+
+# ---------------- Projects: DIY VR headset ----------------
+VR = '/media/vr/web'
+VR_REPO = 'https://github.com/WilliamKirbyyyyyy/vr-headset-shell'
+VR_DIMS = {'flatlay': (1600, 1399), 'dad': (1600, 1205), 'front': (1600, 1205), 'side': (1600, 1205),
+           'internals': (1600, 2125), 'working': (1600, 2125),
+           'cad-iso': (1304, 815), 'cad-back': (832, 520), 'cad-shell': (1304, 815)}
+
+
+def vr_pic(name, alt, sizes, lazy=True, extra=''):
+    """WebP at 800/1600 px with a 1600 px JPG fallback. Lazy unless it's above the fold."""
+    w, h = VR_DIMS[name]
+    load = 'loading="lazy" ' if lazy else 'fetchpriority="high" '
+    return (f'<picture><source type="image/webp" srcset="{VR}/{name}-800.webp 800w, {VR}/{name}-1600.webp {w}w" sizes="{sizes}">'
+            f'<img src="{VR}/{name}-1600.jpg" width="{w}" height="{h}" {load}decoding="async"{extra} alt="{alt}"></picture>')
+
+
+def vr_shot(name, alt, cap, tag):
+    return (f'<figure class="shot" data-reveal><a href="{VR}/{name}-1600.jpg">{vr_pic(name, alt + " Open full size.", "(min-width: 861px) 44vw, 92vw")}</a>'
+            f'<figcaption><span class="shot__tag">{tag}</span>{cap}</figcaption></figure>')
+
+
+# The demo slot only appears once media/vr/demo.mp4 exists (rebuild after adding it).
+if os.path.exists(os.path.join(SITE, 'media', 'vr', 'demo.mp4')):
+    vr_demo = ('\n      <figure class="vr-demo" data-reveal><video controls muted playsinline preload="metadata" '
+               'poster="/media/vr/web/working-1600.jpg" src="/media/vr/demo.mp4"></video>'
+               '<figcaption>Demo: the SteamVR view following head movement.</figcaption></figure>')
+else:
+    vr_demo = ''
+
+broke = [
+    ('The screen only fitted upside down', 'The HDMI and power ports were in the wrong place in the CAD. I re-measured them from the back of the board and moved the cutouts.'),
+    ('The laptop couldn’t power the screen', 'The screen’s power now goes to a wall charger instead of a laptop USB port.'),
+    ('No picture at all', 'A faulty HDMI cable. A new one fixed it.'),
+    ('Tracking on the wrong axes', 'The new mount turned the IMU over, so head movement came out on the wrong axes. I flipped two axes in the firmware.'),
+    ('No way to reach the power button', 'The visor covers the screen’s ON/OFF button, so I printed a plunger that pokes through the visor to press it.'),
+]
+broke_html = '\n'.join(f'        <li data-reveal><span class="findings__tag">{i:02d}</span><span><b>{t}.</b> {d}</span></li>'
+                       for i, (t, d) in enumerate(broke, 1))
+
+vr_body = head(
+    'Finished December 2026', 'DIY VR Headset',
+    'A working PC VR headset for SteamVR, with a parametric shell I designed and printed.',
+    f'<a class="btn btn--ghost" href="{VR_REPO}">Files on GitHub <span class="btn__icon" aria-hidden="true">↗</span></a>') + f"""
+    <figure class="vr-hero wrap">
+      <div class="vr-hero__frame">{vr_pic('flatlay', 'Every part of the headset laid out on a desk: the blue visor, black printed frame, back cover and face plate, the 5.5 inch screen board, two lenses with their rings, the IMU wiring, the plunger and the cables, next to the laptop it runs from', '(min-width: 1280px) 1200px, 94vw', lazy=False)}</div>
+      <figcaption>Every part, before assembly.</figcaption>
+    </figure>
+
+    <section class="section wrap" aria-labelledby="deal-title">
+      <div class="feature">
+        <figure class="feature__media">
+          <div class="frame">{vr_pic('dad', 'My dad wearing the finished headset, holding the blue visor up to his eyes', '(min-width: 861px) 56vw, 92vw', extra=' data-parallax="6"')}</div>
+          <figcaption>My dad wearing it.</figcaption>
+        </figure>
+        <div class="feature__text prose">
+          <p class="label">The deal</p>
+          <h2 class="h2" id="deal-title" data-split>£100 if it worked.</h2>
+          <p>In January 2026 my dad promised me £100 if I could build a working VR headset. In December I collected it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="what-title">
+      <div class="feature feature--flip">
+        <figure class="feature__media">
+          <div class="frame frame--tall">{vr_pic('working', 'The headset held up in front of the laptop, with the picture showing through both lenses', '(min-width: 861px) 56vw, 92vw', extra=' data-parallax="6"')}</div>
+          <figcaption>Running, with the picture through both lenses.</figcaption>
+        </figure>
+        <div class="feature__text prose">
+          <p class="label">What it is</p>
+          <h2 class="h2" id="what-title" data-split>A real SteamVR headset.</h2>
+          <p>It’s a PC headset for SteamVR, built on the open-source <a class="link" href="https://github.com/relativty/Relativty">Relativty</a> framework. A 5.5" 1440x2560 screen sits behind two lenses, and a BNO055 IMU on an Arduino Pro Micro tracks your head.</p>
+          <p><b>It tracks rotation only (3DOF):</b> you can look around, but it doesn’t know if you lean or walk. It has no controllers yet.</p>
+        </div>
+      </div>{vr_demo}
+    </section>
+
+    <section class="section wrap" aria-labelledby="shell-title">
+      <div class="section__head">
+        <p class="label">The shell</p>
+        <h2 class="h2" id="shell-title" data-split>Written, not drawn.</h2>
+        <p>The shell is a parametric Fusion 360 design generated by a Python script, so lens size and IPD are just parameters. I printed two versions on a Bambu X2D in black and blue PLA. The visor uses finer layers near the top for a smoother dome.</p>
+      </div>
+      <div class="gallery gallery--2 vr-pairs">
+        {vr_shot('cad-iso', 'Fusion 360 model of the shell from the side, showing the curved visor and the plunger.', '<b>Fusion</b>Side, with the visor', 'CAD')}
+        {vr_shot('side', 'The printed headset from the same side: blue visor, screw heads and the plunger.', '<b>Printed</b>The same side in blue PLA', 'Print')}
+        {vr_shot('cad-back', 'Fusion 360 model from the face side: the lens plate with two lens holes and the nose cut-out.', '<b>Fusion</b>Lens plate, face side', 'CAD')}
+        {vr_shot('front', 'The printed headset from the face side, with both lenses fitted.', '<b>Printed</b>With the lenses in', 'Print')}
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="broke-title">
+      <div class="section__head">
+        <p class="label">What broke</p>
+        <h2 class="h2" id="broke-title" data-split>Five problems, five fixes.</h2>
+      </div>
+      <ol class="findings">
+{broke_html}
+      </ol>
+      <div class="gallery gallery--2 vr-pairs" style="margin-top:48px">
+        {vr_shot('cad-shell', 'Fusion 360 model with the visor hidden: the back cover with its IMU shelf, Pro Micro cradle and screw posts.', '<b>Fusion</b>Back cover, visor hidden', 'CAD')}
+        {vr_shot('internals', 'Inside the back cover: the screen’s driver board, the Arduino Pro Micro and the IMU wiring.', '<b>Inside</b>Screen board and Arduino in the back', 'Print')}
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="next-title">
+      <div class="pair">
+        <div class="card" data-reveal>
+          <p class="label">Next version</p>
+          <h2 class="h3" id="next-title">Two things to add.</h2>
+          <ul class="vr-list"><li>An LED light bar.</li><li>A wear sensor, so it knows when it’s on your head.</li></ul>
+        </div>
+        <div class="card" data-reveal>
+          <p class="label">Files</p>
+          <h2 class="h3">The whole build is on GitHub.</h2>
+          <p>The Fusion script, STLs, firmware and launch script, with the problems and fixes written up.</p>
+          <p style="margin-top:18px"><a class="link" href="{VR_REPO}">WilliamKirbyyyyyy/vr-headset-shell <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+"""
+page('/projects/vr-headset/', 'DIY VR Headset · Will Kirby', 'A working PC VR headset for SteamVR, with a parametric shell Will Kirby designed in Fusion 360 and 3D printed.', vr_body, '/about/', 'About')
