@@ -262,7 +262,7 @@ rivet_body = head(
 {today_html}
       </div>
       <div class="page-head__actions" style="margin-top: 48px">
-        <a class="btn btn--primary btn--lg" href="https://apps.microsoft.com/detail/9nvh0c7jzk0m?cid=willkirby" data-magnet>Get RIVET on the Microsoft Store <span class="btn__icon" aria-hidden="true">↗</span></a>
+        <a class="btn btn--primary btn--lg" href="https://apps.microsoft.com/detail/9nvh0c7jzk0m?cid=willkirby" data-magnet>Get RIVET on the Store <span class="btn__icon" aria-hidden="true">↗</span></a>
       </div>
     </section>
 """

@@ -34,7 +34,6 @@ body {
   color: var(--ink);
   font: 400 var(--t-body)/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
