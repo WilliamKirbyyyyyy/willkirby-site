@@ -199,7 +199,7 @@ rivet_body = head(
       </div>
       <ol class="rows">
         <li data-reveal><span class="rows__key">1.0</span><h3 class="rows__title">Jarvis</h3><p class="rows__text">A personal productivity tool. Never shipped, but it started everything.</p></li>
-        <li data-reveal><span class="rows__key">2.x</span><h3 class="rows__title">PowerShell</h3><p class="rows__text">Thousands of lines in a single script. Released on itch.io in Free, Lite and Pro tiers: 137 downloads. <a class="link" href="https://github.com/WilliamKirbyyyyyy/rivet">Source on GitHub</a></p></li>
+        <li data-reveal><span class="rows__key">2.x</span><h3 class="rows__title">PowerShell</h3><p class="rows__text">Thousands of lines in a single script. Released on itch.io in Free, Lite and Pro tiers: 137 downloads. <a class="link" href="https://github.com/WilliamKirbyyyyyy/rivet-2">Source on GitHub</a></p></li>
         <li data-reveal><span class="rows__key">3.0 to 3.3</span><h3 class="rows__title">Native app</h3><p class="rows__text">Rebuilt from scratch in C# with .NET 10 and WPF. Live on the Microsoft Store since 29 July 2026.</p></li>
         <li data-reveal><span class="rows__key">3.5</span><h3 class="rows__title">Guard &amp; rollback</h3><p class="rows__text">Eleven new features, including a first-run checkup, Guard &amp; Restore and roll back to a date.</p></li>
         <li data-reveal><span class="rows__key">3.6</span><h3 class="rows__title">Ten languages, new looks</h3><p class="rows__text">Translated into nine more languages, with new themes that each have their own layout, all meeting WCAG AA contrast.</p></li>
