@@ -299,7 +299,7 @@ feb_html = '\n'.join('        ' + ev(t, n, 629, a, c) for t, n, a, c in feb)
 
 inv_body = head(
     'Investigation · February 2026, updated November', 'What the app doesn’t check.',
-    'On 4 and 5 February 2026 I recorded twelve listings on the Temu UK app for products that are age-restricted or banned from sale in the UK. Each could be added to the basket with no age check shown. I wrote it up with the law each listing engages and submitted it to Trading Standards.',
+    'On 4 and 5 February 2026 I recorded twelve listings on the Temu UK app for products that are age-restricted or banned from sale in the UK. Each could be added to the basket with no age check shown. The account had never verified its age. Some adult products showed as a grey “18+” image. The vapes didn’t. I wrote it up with the law each listing engages and submitted it to Trading Standards.',
     '<a class="btn btn--ghost" href="#evidence">See the evidence <span class="btn__icon" aria-hidden="true">↓</span></a>') + f"""
     <section class="section wrap" id="update" aria-labelledby="update-title">
       <div class="section__head">
@@ -349,7 +349,7 @@ inv_body = head(
       <div class="section__head">
         <p class="label">Evidence</p>
         <h2 class="h2" id="evidence-title" data-split>Twelve dated screenshots.</h2>
-        <p>Captured in the Temu UK iOS app. Each shows the product, price, sales count and the category it was filed under. Tap one to open it full size.</p>
+        <p>Captured in the Temu UK Android app on a Google Pixel. Each shows the product, price, sales count and the category it was filed under. Tap one to open it full size.</p>
       </div>
       <ol class="evidence">
 {feb_html}
@@ -453,11 +453,10 @@ about_body = head(
       </div>
       <ul class="rows rows--two">
         <li data-reveal><span>Cadet, Royal Marines section, Combined Cadet Force</span><span class="label">CCF</span></li>
-        <li data-reveal><span>Movember: <a class="link" href="https://uk.movember.com/mospace/15556991">1,500 pull-ups, finishing over the Christmas holidays</a></span><span class="label">In progress</span></li>
-        <li data-reveal><span>Next: <a class="link" href="https://www.justgiving.com/page/will-kirby-january">200 calf raises a day in January for Steps</a></span><span class="label">DofE Silver</span></li>
-        <li data-reveal><span>School Council house representative</span><span class="label">Two houses</span></li>
+        <li data-reveal><span>Movember: <a class="link" href="https://uk.movember.com/mospace/15556991">2,580 pull-ups (1,500 plus 5 for every £1 donated), £216 raised, finishing over the Christmas holidays</a></span><span class="label">In progress</span></li>
+        <li data-reveal><span>School Council representative for Francis House (previously School House)</span><span class="label">Two houses</span></li>
         <li data-reveal><span>Senior interhouse debating competition</span><span class="label">Competed</span></li>
-        <li data-reveal><span>House Captain and a STEM Ambassador</span><span class="label">Leadership</span></li>
+        <li data-reveal><span>Was House Captain and a STEM Ambassador in Year 8</span><span class="label">Leadership</span></li>
       </ul>
     </section>
 
