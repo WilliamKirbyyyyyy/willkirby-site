@@ -276,36 +276,36 @@ def ev(tag, name, h, alt, cap):
             f'<p><span class="shot__tag">{tag}</span>{cap}</p></li>')
 
 nov = [
-    ('N01', 'temu-n1', 638, 'Temu listing for a six-pack of handheld spring fireworks tubes, shipped from the UK, from a store ranked in Stationery and Gift Wrapping.', '“6-Pack Handheld Spring Fireworks Tube Set”, £8.22, ships from the UK. The store is ranked in Stationery &amp; Gift Wrapping.'),
+    ('N01', 'temu-n1', 638, 'Temu listing for a six-pack of handheld spring fireworks tubes, shipped from the UK, from a store ranked in Stationery and Gift Wrapping.', '“6-Pack Handheld Spring Fireworks Tube Set”, £8.22, ships from the UK. The store is ranked in Stationery &amp; Gift Wrapping. The title also says “with Colored Paper”, and I haven’t confirmed what’s inside.'),
     ('N02', 'temu-n2', 638, 'Temu listing for two No.60 industrial stainless steel scalpel blades.', 'Two No.60 stainless-steel blades, £1.92. 286 sold.'),
-    ('N03', 'temu-n3', 668, 'Temu checkout screen showing the fireworks set and the Order and Pay button, with personal details blacked out.', 'The checkout, with the “Order and Pay” button. No age prompt. The only notice on the blades was a £10 minimum order. Personal details redacted.'),
+    ('N03', 'temu-n3', 668, 'Temu checkout screen with an Order and Pay button for the tubes listed as fireworks, and a notice that the blades are under the £10 minimum order. Personal details are blacked out.', 'The checkout. “Order and Pay (1)” covers the tubes only. The blades show “Orders under £10 cannot be placed”. No age prompt on this screen. Personal details redacted.'),
 ]
 feb = [
-    ('E01', 'temu-e1', 'Temu UK homepage showing two disposable vapes in Clearance deals.', 'Disposable vapes in “Clearance deals” on the homepage, £4.12 and £3.56. Their sale has been banned UK-wide since June 2025.'),
-    ('E02', 'temu-e2', 'Temu listing for a 510 vape battery pen, ranked in the Power Tools category.', 'A 510 vape battery with charger, ranked #15 in Power Tools. 8.2K+ sold.'),
-    ('E03', 'temu-e3', 'Temu listing for mini cake sparklers, ranked in the Makeup category.', 'Mini cake sparklers, ranked #10 in Makeup. 904 sold.'),
+    ('E01', 'temu-e1', 'Temu UK homepage showing two vapes that looked disposable, one in Clearance deals and one in Lightning deals.', 'Two vapes that looked disposable, on the homepage: £4.12 in “Clearance deals” and £3.56 in “Lightning deals”. Selling single-use vapes has been banned UK-wide since June 2025.'),
+    ('E02', 'temu-e2', 'Temu listing for a 510 battery pen, from a store ranked in Power Tools.', 'A 510 battery pen with charger. The store is ranked #15 in Power Tools. 8.2K+ sold.'),
+    ('E03', 'temu-e3', 'Temu listing for mini cake sparklers, from a store ranked in Makeup.', 'Mini cake sparklers. The store is ranked #10 in Makeup. 904 sold.'),
     ('E04', 'temu-e4', 'Temu listing for a heavy-duty ice pick.', 'A heavy-duty stainless-steel ice pick, £9.42. 404 sold.'),
-    ('E05', 'temu-e5', 'Temu listing for Roundup weedkiller in the Pet Food and Treats category.', 'Roundup weedkiller, listed under Pet Food &amp; Treats.'),
-    ('E06', 'temu-e6', 'Temu listing for slug and snail killer in the Pet Food and Treats category.', 'Slug and snail killer, also under Pet Food &amp; Treats.'),
-    ('E07', 'temu-e7', 'Temu listing for rat and mouse poison in the ultrasonic repellers category.', 'Rat and mouse poison blocks, under Ultrasonic Insect &amp; Pest Repellers.'),
-    ('E08', 'temu-e8', 'Temu listing for sterile syringes in the Kitchen Utensils category.', 'Twenty sterile syringes, under Kitchen Utensils &amp; Supplies.'),
+    ('E05', 'temu-e5', 'Temu listing for Roundup weedkiller, from a store ranked in Pet Food and Treats.', 'Roundup weedkiller. The store is ranked #9 in Pet Food &amp; Treats.'),
+    ('E06', 'temu-e6', 'Temu listing for slug and snail killer, from a store ranked in Pet Food and Treats.', 'Slug and snail killer. The store is ranked #9 in Pet Food &amp; Treats.'),
+    ('E07', 'temu-e7', 'Temu listing for rat and mouse poison, ranked as a new arrival in ultrasonic repellers.', 'Rat and mouse poison blocks, ranked #3 New Arrival in Ultrasonic Insect &amp; Pest Repellers.'),
+    ('E08', 'temu-e8', 'Temu listing for sterile syringes, from a store ranked in Kitchen Utensils and Supplies.', 'Twenty sterile syringes. The store is ranked #7 in Kitchen Utensils &amp; Supplies.'),
     ('E09', 'temu-e9', 'Temu listing for chlorine pool tablets with a danger label.', '1 kg of chlorine pool tablets labelled DANGER, £4.06. 947 sold.'),
     ('E10', 'temu-e10', 'Temu listing for a beginner tattoo kit with needles and ink.', 'Beginner tattoo kit with needles and ink, £4.03. 2.2K+ sold.'),
-    ('E11', 'temu-e11', 'Temu listing for a set of tattoo inks.', 'Tattoo ink set with no visible REACH labelling.'),
-    ('E12', 'temu-e12', 'Temu listing for a testosterone supplement.', 'A testosterone-support supplement, under Diet &amp; Sports Nutrition.'),
+    ('E11', 'temu-e11', 'Temu listing for a set of tattoo inks.', 'Tattoo ink set. No compliance labelling is visible on this screen.'),
+    ('E12', 'temu-e12', 'Temu listing for a supplement called Testo-MX.', '“Testo” supplement capsules. The store is ranked #4 in Diet &amp; Sports Nutrition.'),
 ]
 nov_html = '\n'.join('        ' + ev(t, n, h, a, c) for t, n, h, a, c in nov)
 feb_html = '\n'.join('        ' + ev(t, n, 629, a, c) for t, n, a, c in feb)
 
 inv_body = head(
     'Investigation · February 2026, updated November', 'What the app doesn’t check.',
-    'On 4 and 5 February 2026 I recorded twelve listings on the Temu UK app for products that are age-restricted or banned from sale in the UK. Each could be added to the basket with no age check shown. The account had never verified its age. Some adult products showed as a grey “18+” image. The vapes didn’t. I wrote it up with the law each listing engages and submitted it to Trading Standards.',
+    'On 4 and 5 February 2026 I recorded twelve listings on the Temu app, set to the UK, without signing in. Some were for products that can’t be sold to under-18s, or appeared to be banned from sale altogether. Others, such as pesticides and syringes, I included because of safety concerns. I added each one to the basket and saw no age check. I didn’t buy anything. I wrote it up with the law I thought was relevant and submitted it to Trading Standards.',
     '<a class="btn btn--ghost" href="#evidence">See the evidence <span class="btn__icon" aria-hidden="true">↓</span></a>') + f"""
     <section class="section wrap" id="update" aria-labelledby="update-title">
       <div class="section__head">
         <p class="label">Update · 1 November 2026</p>
-        <h2 class="h2" id="update-title" data-split>All the way to “Order and Pay”.</h2>
-        <p>In February I only showed that restricted items could go in the basket. On 1 November 2026 I went further. In the Temu UK Android app, I took two items from search, to the basket, to Temu’s final “Order and Pay” screen: a pack of six “Spring Fireworks” tubes listed by a store ranked in Stationery &amp; Gift Wrapping, and a pack of No.60 scalpel blades. No age prompt appeared at any step. I stopped before paying.</p>
+        <h2 class="h2" id="update-title" data-split>As far as checkout.</h2>
+        <p>In February I stopped at the basket. On 1 November 2026 I went further. In the Temu UK Android app, I took a six-pack of tubes listed as “Spring Fireworks” from search, to the basket, to the checkout page. I also added two packs of No.60 scalpel blades, and at checkout Temu’s £10 minimum order applied to them. I saw no age prompt up to that point, and I stopped before paying.</p>
       </div>
       <ol class="evidence">
 {nov_html}
@@ -321,7 +321,7 @@ inv_body = head(
         </div>
         <div class="card" data-reveal>
           <p class="label">What this doesn’t show</p>
-          <p>I didn’t pay, so I make no claim about any check after payment or at delivery. Reaching the payment screen isn’t a completed sale. The steps were filmed in one continuous screen recording, which I’ve kept but not published because it shows my address.</p>
+          <p>I don’t know whether the tubes are pyrotechnic or just spring-loaded confetti, so I only say they were listed as fireworks. I didn’t pay, so I make no claim about any check at payment, after it, or at delivery. Reaching checkout isn’t a completed sale. The steps were filmed in one continuous screen recording, which I’ve kept but not published because it shows my address.</p>
         </div>
       </div>
     </section>
@@ -332,24 +332,24 @@ inv_body = head(
         <h2 class="h2" id="found-title" data-split>Six patterns, one gap.</h2>
       </div>
       <ol class="findings">
-        <li data-reveal><span class="findings__tag">01</span><span><b>Disposable vapes on sale</b>, promoted on the homepage, though selling them has been unlawful UK-wide since 1 June 2025.</span></li>
-        <li data-reveal><span class="findings__tag">02</span><span><b>Vape hardware sold as a “power tool”</b>, described as ideal for “indoor and outdoor repairs”: wording an age filter wouldn’t catch.</span></li>
-        <li data-reveal><span class="findings__tag">03</span><span><b>Sparklers listed under “Makeup”.</b> Supplying these fireworks to under-18s is prohibited.</span></li>
-        <li data-reveal><span class="findings__tag">04</span><span><b>Bladed and pointed articles</b>, which can’t be sold to under-18s, with no age step shown.</span></li>
-        <li data-reveal><span class="findings__tag">05</span><span><b>Tattoo inks with no visible compliance labelling</b> in the listing.</span></li>
-        <li data-reveal><span class="findings__tag">06</span><span><b>Poisons and sharps in unrelated categories</b>: weedkiller under Pet Food, rat poison under Insect Repellers, syringes under Kitchen Utensils.</span></li>
+        <li data-reveal><span class="findings__tag">01</span><span><b>Vapes that looked disposable</b>, promoted on the homepage. Selling single-use vapes has been unlawful UK-wide since 1 June 2025.</span></li>
+        <li data-reveal><span class="findings__tag">02</span><span><b>A 510 battery pen described as a repair tool</b>, from a store ranked in Power Tools. 510 is a common vape fitting, but the part of the listing I captured doesn’t mention vaping.</span></li>
+        <li data-reveal><span class="findings__tag">03</span><span><b>Sparklers from a store ranked in “Makeup”.</b> Category F2 fireworks can’t be supplied to under-18s. The screenshot doesn’t show which category these are.</span></li>
+        <li data-reveal><span class="findings__tag">04</span><span><b>A pointed tool, and separately, blades.</b> In my 4–5 February 2026 screenshots: an ice pick, with no age check shown when I added it to the basket. On 1 November 2026: No.60 scalpel blades, with no age prompt on the checkout screen. Knife blades can’t be sold to under-18s. Whether the ice pick is covered depends on what it’s made for.</span></li>
+        <li data-reveal><span class="findings__tag">05</span><span><b>Tattoo inks with no compliance labelling</b> on the screen I captured. The rest of the listing may show it.</span></li>
+        <li data-reveal><span class="findings__tag">06</span><span><b>Poisons and sharps beside unrelated categories</b>: weedkiller and slug killer from a store ranked in Pet Food &amp; Treats, syringes from one ranked in Kitchen Utensils, and rat poison ranked among ultrasonic repellers.</span></li>
       </ol>
       <blockquote class="callout" data-reveal>
-        <p class="label">The point about capability</p>
-        <p>Temu already blurs sexual-wellness listings behind an “Adults only” overlay, so the platform can gate a category. It didn’t appear to apply anything similar to vapes, fireworks, blades, pesticides or medical sharps.</p>
+        <p class="label">What Temu does hide</p>
+        <p>In February I noted that Temu hid some adult products behind an “Adults only” image, but I didn’t keep a screenshot. So Temu can treat a product type differently, but this hides a picture and doesn’t prove there’s an age check. I saw no similar image on the vapes or sparklers I recorded on 4 and 5 February 2026. I also saw none on the scalpel blades I recorded on 1 November 2026.</p>
       </blockquote>
     </section>
 
     <section class="section wrap" id="evidence" aria-labelledby="evidence-title">
       <div class="section__head">
         <p class="label">Evidence</p>
-        <h2 class="h2" id="evidence-title" data-split>Twelve dated screenshots.</h2>
-        <p>Captured in the Temu UK Android app on a Google Pixel. Each shows the product, price, sales count and the category it was filed under. Tap one to open it full size.</p>
+        <h2 class="h2" id="evidence-title" data-split>Twelve screenshots from February.</h2>
+        <p>Captured on 4 and 5 February 2026 in the Temu UK Android app on a Google Pixel. E01 is the homepage. The rest are listings, showing the product, price and sales count. Where a badge says “Store”, it ranks the seller’s store in that category, not the product. Tap one to open it full size.</p>
       </div>
       <ol class="evidence">
 {feb_html}
@@ -359,18 +359,18 @@ inv_body = head(
     <section class="section wrap" aria-labelledby="law-title">
       <div class="section__head">
         <p class="label">The law</p>
-        <h2 class="h2" id="law-title" data-split>What each listing engages.</h2>
+        <h2 class="h2" id="law-title" data-split>The law I think is relevant.</h2>
       </div>
       <table class="table">
-        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Products and the UK legislation each engages</caption>
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Products and the UK legislation I think is relevant</caption>
         <thead><tr><th scope="col">Product</th><th scope="col">Legislation</th></tr></thead>
         <tbody>
           <tr><td>Single-use vapes</td><td>Environmental Protection (Single-use Vapes) Regulations: sale and supply unlawful UK-wide from 1 June 2025</td></tr>
-          <tr><td>All vaping products</td><td>18+ age of sale; online sellers must operate age verification</td></tr>
-          <tr><td>Sparklers</td><td>Pyrotechnic Articles (Safety) Regulations 2015: supply of F2 fireworks to under-18s prohibited</td></tr>
-          <tr><td>Knives, ice pick, saw</td><td>Criminal Justice Act 1988 s.141A; Offensive Weapons Act 2019</td></tr>
-          <tr><td>Tattoo inks</td><td>REACH Annex XVII Entry 75: labelling and substance restrictions</td></tr>
-          <tr><td>Tattooing minors</td><td>Tattooing of Minors Act 1969</td></tr>
+          <tr><td>Vaping products</td><td>Selling nicotine vapes to under-18s was already an offence in February 2026. In England and Wales, the Tobacco and Vapes Act 2026 s.10 now covers all vaping products</td></tr>
+          <tr><td>Sparklers</td><td>Pyrotechnic Articles (Safety) Regulations 2015: category F2 can’t be supplied to under-18s, or category F1 to under-16s</td></tr>
+          <tr><td>Blades and pointed tools</td><td>Criminal Justice Act 1988 s.141A: no sale of knives or knife blades to under-18s. Other bladed or pointed articles are covered if made or adapted for causing injury</td></tr>
+          <tr><td>Tattoo inks</td><td>EU REACH Annex XVII Entry 75 sets labelling and substance limits. Great Britain’s own version, the REACH (Amendment) (No. 3) Regulations 2026, wasn’t law when I took these screenshots. It comes into force on 5 January 2027, and its labelling rules apply from January 2029</td></tr>
+          <tr><td>Tattoo kits</td><td>Tattooing of Minors Act 1969: bans tattooing under-18s, not selling the kits</td></tr>
         </tbody>
       </table>
     </section>
@@ -385,18 +385,18 @@ inv_body = head(
           <p class="label">What I asked Trading Standards to do</p>
           <ol>
             <li>Log the listings for intelligence purposes.</li>
-            <li>Assess the disposable-vape listings first, since that product is banned outright rather than sold without an age check.</li>
+            <li>Assess the disposable-vape listings first, since that product is banned outright, not just age-restricted.</li>
             <li>Consider whether filing vape hardware under “Power Tools” and fireworks under “Makeup” points to a systematic classification failure rather than isolated seller error.</li>
           </ol>
         </div>
         <div class="card" data-reveal>
           <p class="label">Limits, stated plainly</p>
-          <p>The screenshots come from one browsing session, in the UK app only. I didn’t buy anything, so in February I made no claim about checks at checkout or delivery. (The November update above covers checkout.) A listing being available isn’t evidence that an underage sale happened, and the sales figures are Temu’s own.</p>
+          <p>The screenshots come from 4 and 5 February 2026, in the UK app only. Not every product here has a legal age limit. I didn’t buy anything, so in February I made no claim about checks at checkout or delivery. (The November update goes as far as the checkout page, before payment.) A listing being available isn’t evidence that an underage sale happened, and the sales figures are Temu’s own.</p>
         </div>
       </div>
     </section>
 """
-page('/investigation/', 'Temu investigation · Will Kirby', 'Twelve Temu UK listings for age-restricted or banned products with no age check, mapped to UK law and reported to Trading Standards.', inv_body, '/about/', 'About')
+page('/investigation/', 'Temu investigation · Will Kirby', 'Twelve Temu UK listings, from sparklers to vapes that looked disposable, added to the basket with no age check shown. Reported to Trading Standards.', inv_body, '/about/', 'About')
 
 
 # ---------------- About ----------------
