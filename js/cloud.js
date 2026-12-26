@@ -34,17 +34,19 @@ const canvasSize = () => `${canvas.clientWidth}x${canvas.clientHeight}@${deviceP
 // Phones can scroll the page a frame or two before the canvas catches up. So the engine's black
 // reaches past the slot on every side but stops short of the section's own edges, with most of
 // that slack on the side the scrolling needs. Neither edge ever shows.
-let band = null, bandColor = null;
+let band = null, bandColor = null, bandTop = 0;
 const darkOf = (slot) => slot && slot.closest('[data-cloud-dark]');
 const colorOf = (el) => getComputedStyle(el).backgroundColor.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255);
 const setBand = (el) => {
   if (el === band) return;
   if (band) band.classList.remove('is-live');
-  if (el) { bandColor = colorOf(el); el.classList.add('is-live'); }
+  if (el) {
+    bandColor = colorOf(el); el.classList.add('is-live');
+    bandTop = el.getBoundingClientRect().top > 0 ? Infinity : -Infinity; // coming in from below, or from above
+  }
   else if (cloud) cloud.setDark(null);
   band = el;
 };
-let bandTop = 0;
 const placeBand = () => {
   if (!band) return;
   const r = band.getBoundingClientRect(), h = band.querySelector('[data-cloud]').getBoundingClientRect();
