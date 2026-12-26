@@ -1,0 +1,147 @@
+/* The shelf: a plain list first, then boxes on a curved shelf once js/shelf.js has stood them up. */
+
+.shelf { margin-top: clamp(56px, 7vw, 104px); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- The list, as it reads without JavaScript ---------- */
+.rels[hidden] { display: none; }
+.rel { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 24px; align-items: center; padding: 40px 0; border-top: 1px solid var(--line); }
+.rel__text { grid-column: 1 / span 6; }
+.rel__shot { grid-column: 8 / -1; }
+.rel__shot img { width: 100%; max-height: 420px; object-fit: cover; object-position: 0 0; border-radius: 2px; }
+.rel__shot .script { aspect-ratio: 16 / 10; }
+.rel .h3 { margin-top: 10px; }
+.rel__line { font-weight: 500; }
+.rel__copy { margin: 10px 0 16px; max-width: 52ch; color: var(--ink-2); }
+@media (max-width: 760px) { .rel__text, .rel__shot { grid-column: 1 / -1; } }
+
+/* ---------- The colours of each box. Taken from the thing itself ---------- */
+.box--temu { --c: #FFFFFF; --t: #13120F; --v: #13120F; --crop-w: 1; --crop-x: 0; --crop-y: .245; }
+.box--r2   { --c: #012456; --t: #EEEDF0; --v: #FFD23F; }
+.box--r30  { --c: #17181A; --t: #F4F3EF; --v: #FF5A00; --crop-w: .37; --crop-x: .132; --crop-y: .06; }
+.box--xp   { --c: #214FA1; --t: #ECE9D6; --v: #ECE9D6; --crop-w: .44; --crop-x: 0; --crop-y: .02; }
+.box--r36  { --c: #B83E00; --t: #FFFFFF; --v: #FFFFFF; --crop-w: .33; --crop-x: .17; --crop-y: .055; }
+.box--r37  { --c: #17181A; --t: #FF5A00; --v: #FF5A00; --crop-w: .43; --crop-x: .02; --crop-y: .035; }
+.box--vr   { --c: #0A73B5; --t: #FFFFFF; --v: #FFFFFF; --crop-w: .53; --crop-x: 0; --crop-y: .35; }
+.box--r38  { --c: #FF5A00; --t: #17181A; --v: #17181A; --crop-w: .38; --crop-x: .02; --crop-y: .545; }
+
+/* ---------- The stage ---------- */
+.stage {
+  position: relative; height: calc(min(46vh, 420px) * 1.22); height: calc(min(46svh, 420px) * 1.22);
+  perspective: 1400px; perspective-origin: 50% 50%;
+  overflow: hidden; overflow: clip visible;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab;
+}
+.stage.is-dragging { cursor: grabbing; }
+/* Its height is the box height, which the script reads. */
+.stage__floor { position: absolute; left: 50%; bottom: 0; width: min(1100px, 92vw); height: min(46vh, 420px); height: min(46svh, 420px); transform: translateX(-50%); pointer-events: none; }
+.stage__floor::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 15%;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(var(--ink-rgb) / .2), rgb(var(--ink-rgb) / .08) 55%, transparent);
+}
+@media (max-width: 767px) {
+  .stage { height: calc(min(68vw, 40svh) * 1.3); }
+  .stage__floor { height: min(68vw, 40svh); }
+}
+
+.box {
+  position: absolute; left: 50%; top: 48%; display: block;
+  width: 0; height: 0; padding: 0; border: 0; background: none; color: var(--t); font: inherit; cursor: pointer;
+  transform-style: preserve-3d; will-change: transform;
+}
+.is-dragging .box { cursor: inherit; }
+.box:focus-visible { outline: none; }
+.box:focus-visible .box__front { outline: 3px solid var(--focus); outline-offset: 4px; }
+.box__face {
+  position: absolute; top: calc(var(--H) / -2); height: var(--H); display: block; overflow: hidden;
+  background: var(--c); border-radius: 2px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.box__face::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--shade-by, 0); pointer-events: none; }
+.box__spine { --shade-by: var(--spine); width: calc(var(--H) * .17); left: calc(var(--H) * -.085); transform: translateZ(calc(var(--H) * .37)); }
+.box__front { --shade-by: var(--front); width: calc(var(--H) * .74); left: calc(var(--H) * -.37); transform: rotateY(90deg) translateZ(calc(var(--H) * .085)); }
+.box__back { --shade-by: var(--front); width: calc(var(--H) * .74); left: calc(var(--H) * -.37); transform: rotateY(-90deg) translateZ(calc(var(--H) * .085)); }
+
+.box__name {
+  position: absolute; left: 50%; top: calc(var(--H) * .045); writing-mode: vertical-rl; transform: translateX(-50%);
+  font-size: calc(var(--H) * .092); font-weight: 600; line-height: 1; letter-spacing: -.035em; white-space: nowrap;
+}
+.box__foot {
+  position: absolute; left: 0; right: 0; bottom: calc(var(--H) * .045); text-align: center;
+  font-size: calc(var(--H) * .058); font-weight: 600; line-height: 1; letter-spacing: -.03em; color: var(--v);
+}
+.box__title {
+  position: absolute; left: calc(var(--H) * .042); top: calc(var(--H) * .04);
+  font-size: calc(var(--H) * .165); font-weight: 600; line-height: .92; letter-spacing: -.055em; text-align: left;
+}
+.box__title span { display: block; }
+.box__title span + span { color: var(--v); }
+.box--vr .box__title { font-size: calc(var(--H) * .135); line-height: 1; }
+.box--temu .box__title { font-size: calc(var(--H) * .112); line-height: 1.05; }
+.box__art { position: absolute; inset: auto 0 0; height: 58%; overflow: hidden; background: var(--shade); }
+.box__art img {
+  position: absolute; left: 0; top: 0; max-width: none; width: calc(100% / var(--crop-w)); height: auto;
+  transform: translate(calc(var(--crop-x) * -100%), calc(var(--crop-y) * -100%));
+}
+/* White needs an edge against the page. */
+.box--temu .box__face { box-shadow: inset 0 0 0 1px rgb(var(--ink-rgb) / .16); }
+/* RIVET's hazard stripes, where the app itself uses them: under the title. */
+.box--r37 .box__art, .box--r38 .box__art { border-top: calc(var(--H) * .028) solid; border-image: repeating-linear-gradient(135deg, #FF5A00 0 8px, #17181A 8px 16px) 12; }
+.box--r2 .box__art { background: none; border-top: 1px solid rgb(238 237 240 / .35); padding: calc(var(--H) * .042); font-family: var(--mono); text-align: left; }
+.box--r2 .box__art > span { display: block; font-size: calc(var(--H) * .036); line-height: 1.5; }
+.box--r2 .box__art .script__num { position: absolute; left: calc(var(--H) * .042); bottom: calc(var(--H) * .042); font-size: calc(var(--H) * .05); line-height: 1; }
+.box--r2 .box__art .script__num span { display: block; font-size: calc(var(--H) * .2); letter-spacing: -.06em; line-height: 1; margin-bottom: .06em; }
+
+/* ---------- Caption and controls ---------- */
+.cap { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-top: 20px; }
+.cap__row { display: grid; overflow: hidden; }
+.cap__row > span { grid-area: 1 / 1; }
+.cap__name { font-size: var(--t-h2); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; }
+.cap__date { margin-top: 6px; color: var(--ink-2); }
+.cap__line { font-size: var(--t-h3); line-height: 1.35; letter-spacing: -.01em; }
+.cap__controls { display: flex; gap: 8px; align-items: center; }
+.round { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; transition: border-color .2s, opacity .2s; }
+.round:hover { border-color: var(--ink); }
+.round:disabled { opacity: .35; cursor: default; border-color: var(--line); }
+.round svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+button.btn { cursor: pointer; color: inherit; }
+@media (max-width: 760px) { .cap { grid-template-columns: 1fr; } }
+
+/* ---------- 2026 ---------- */
+.ruler { margin-top: 32px; }
+.ruler__line { position: relative; height: 48px; border-top: 1px solid rgb(var(--ink-rgb) / .35); cursor: pointer; }
+.ruler__month { position: absolute; top: 0; padding: 14px 0 0; font-size: var(--t-small); line-height: 1; color: var(--ink-2); }
+.ruler__month::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 8px; background: rgb(var(--ink-rgb) / .35); }
+.ruler__mark { position: absolute; top: -4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--ink); }
+.ruler__dot { position: absolute; top: -9px; width: 17px; height: 17px; margin-left: -8.5px; border-radius: 50%; background: var(--accent); }
+@media (max-width: 640px) { .ruler__month:nth-child(even) { font-size: 0; } }
+
+/* ---------- The sheet ---------- */
+.sheet-lock { overflow: hidden; }
+.sheet-lock body { padding-right: var(--bar); }
+.unbox {
+  position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  overflow: auto; overscroll-behavior: contain; background: var(--c); color: var(--t); --focus: var(--t);
+}
+.unbox::backdrop { background: none; }
+.unbox__in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 40px; align-items: center; min-height: 100%; max-width: calc(var(--wrap) + var(--gutter) * 2); margin: auto; padding: 88px var(--gutter) 56px; }
+.unbox__text { grid-column: 1 / span 5; }
+.unbox__shot { grid-column: 6 / -1; justify-self: end; }
+.unbox__shot img { display: block; width: auto; max-width: 100%; max-height: 78vh; max-height: 78svh; border-radius: 2px; }
+.unbox__shot .script { width: min(46vw, 640px); aspect-ratio: 16 / 10; border: 1px solid rgb(238 237 240 / .35); }
+.unbox__title { margin: 12px 0 0 -.03em; font-size: clamp(3rem, 1.6rem + 4.6vw, 6.5rem); font-weight: 600; line-height: 1; letter-spacing: -.05em; }
+.unbox__title .mask { padding-bottom: .12em; margin-bottom: 0; }
+.unbox__line { margin-top: 12px; font-size: var(--t-h3); font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
+.unbox__copy { margin-top: 16px; max-width: 46ch; }
+.unbox__go { margin-top: 32px; }
+.unbox__link { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 999px; background: var(--t); color: var(--c); font-weight: 500; text-decoration: none; }
+/* RIVET's orange is for shapes and big type only. */
+.unbox.box--r37 { color: #F4F3EF; }
+.unbox.box--r37 .unbox__title { color: var(--t); }
+.unbox.box--r38 .unbox__link { color: #F4F3EF; }
+.unbox__close { position: fixed; top: 16px; right: var(--gutter); z-index: 1; height: 48px; padding: 0 22px; border: 1px solid currentColor; border-radius: 999px; background: var(--c); color: inherit; font: 500 1rem/1 var(--sans); cursor: pointer; }
+@media (max-width: 899px) {
+  .unbox__text, .unbox__shot { grid-column: 1 / -1; justify-self: start; }
+  .unbox__in { align-content: start; }
+  .unbox__shot .script { width: calc(100vw - 2 * var(--gutter)); }
+}

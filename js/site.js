@@ -65,72 +65,6 @@
     });
   }
 
-  // What I've built: on desktop the stage pins, and scrolling steps through the versions.
-  const tl = document.querySelector('[data-timeline]');
-  if (tl) {
-    const steps = $$('[data-step]', tl);
-    const shots = $$('[data-shot]', tl);
-    const track = tl.querySelector('[data-ver]');
-    const segs = $$('[data-go]', tl);
-    const fills = $$('[data-fill]', tl);
-    const n = steps.length;
-    let current = 0;
-    const show = (i) => {
-      if (i === current) return;
-      current = i;
-      steps.forEach((s, j) => s.classList.toggle('is-on', j === i));
-      shots.forEach((s, j) => s.classList.toggle('is-on', j === i));
-      segs.forEach((s, j) => (j === i ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current')));
-      gsap.to(track, { yPercent: (-100 / n) * i, duration: 0.6, ease: 'power3.inOut' });
-    };
-
-    mm.add(`${DESKTOP} and (min-height: 640px)`, () => {
-      root.classList.add('tl-pinned');
-      // Load the stage screenshots now that they are going to be seen.
-      shots.forEach((img) => { if (img.loading) img.loading = 'eager'; });
-      const st = ScrollTrigger.create({
-        trigger: tl, start: 'top top', end: `+=${n * 75}%`, pin: true, anticipatePin: 1,
-        onUpdate: (self) => {
-          // The first segment starts full; each later one fills as you scroll through it.
-          fills.forEach((f, j) => {
-            const v = j === 0 ? 1 : Math.min(1, Math.max(0, self.progress * n - j + 1));
-            f.style.transform = `scaleX(${v})`;
-          });
-          show(Math.min(n - 1, Math.floor(self.progress * n)));
-        },
-      });
-      // Jump to a version: scroll to the middle of its stretch of the pin.
-      const go = (i) => {
-        const y = st.start + ((i + 0.5) / n) * (st.end - st.start);
-        if (lenis) lenis.scrollTo(y, { duration: 1.1 });
-        else window.scrollTo({ top: y, behavior: 'smooth' });
-      };
-      const onClick = (e) => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); };
-      // Left and right arrows step through the versions while the timeline is on screen.
-      const onKey = (e) => {
-        if (!st.isActive || e.altKey || e.ctrlKey || e.metaKey) return;
-        if (e.target.closest('input, textarea, select, [contenteditable]')) return;
-        const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (!k || current + k < 0 || current + k >= n) return;
-        e.preventDefault();
-        go(current + k);
-      };
-      tl.addEventListener('click', onClick);
-      document.addEventListener('keydown', onKey);
-      // The screen drifts a little against the copy as it pins.
-      gsap.fromTo(tl.querySelector('.tl__screen'), { y: 40 }, {
-        y: -20, ease: 'none',
-        scrollTrigger: { trigger: tl, start: 'top bottom', end: () => `+=${innerHeight + st.end - st.start}`, scrub: true },
-      });
-      ScrollTrigger.refresh();
-      return () => {
-        tl.removeEventListener('click', onClick);
-        document.removeEventListener('keydown', onKey);
-        root.classList.remove('tl-pinned'); current = -1; show(0);
-      };
-    });
-  }
-
   // Split a heading into masked lines. After the reveal, the original markup goes back,
   // so the text reflows normally when the window is resized.
   const splitLines = (el) => {
@@ -186,17 +120,6 @@
         onUpdate: () => { el.textContent = Math.round(state.v); },
       }),
     });
-  });
-
-  // Phones and tablets: the timeline is a plain list, so each step rises in as it arrives.
-  mm.add('(max-width: 960px), (max-height: 639px)', () => {
-    const items = $$('.tl__step');
-    gsap.set(items, { opacity: 0, y: 24 });
-    ScrollTrigger.batch(items, {
-      start: 'top 88%', once: true,
-      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.7, ease, stagger: 0.06 }),
-    });
-    return () => gsap.set(items, { clearProps: 'all' });
   });
 
   // About build sheet: the render swaps to the part being read.
