@@ -22,14 +22,14 @@ const build = () => {
   const stage = el('div', 'stage');
   stage.setAttribute('role', 'group');
   stage.setAttribute('aria-label', 'My releases. Use the left and right arrow keys to move along the shelf.');
-  stage.append(el('div', 'stage__floor'));
+  stage.append(el('div', 'stage__size'), el('div', 'stage__floor'));
   items.forEach((it, i) => {
     const [first, ...rest] = it.name.split(' '), foot = /^RIVET \d/.test(it.name) ? rest.join(' ') : it.iso.slice(0, 4);
     const box = el('button', `box box--${it.key}`);
     box.type = 'button'; box.dataset.i = i;
     box.innerHTML = `<span class="box__face box__spine"><span class="box__name">${/^RIVET \d/.test(it.name) ? first : it.name}</span><span class="box__foot">${foot}</span></span>`
       + `<span class="box__face box__front"><span class="box__title"><span>${first}</span><span>${rest.join(' ')}</span></span><span class="box__art"></span></span>`
-      + '<span class="box__face box__back"></span>';
+      + ['back', 'rim', 'pages', 'lip', 'fore', 'under'].map((k) => `<span class="box__face box__${k}"></span>`).join('');
     const art = box.querySelector('.box__art');
     if (it.shot.matches('img')) {
       const pic = new Image();
@@ -47,7 +47,7 @@ const build = () => {
   const prev = el('button', 'round', icon('M9 2L4 7l5 5')), next = el('button', 'round', icon('M5 2l5 5-5 5'));
   prev.type = next.type = 'button';
   prev.setAttribute('aria-label', 'Previous release'); next.setAttribute('aria-label', 'Next release');
-  const look = el('button', 'btn btn--ghost', 'Open the box'); look.type = 'button';
+  const look = el('button', 'btn btn--ghost', 'Open the book'); look.type = 'button';
   const controls = el('div', 'cap__controls'); controls.append(prev, next, look);
   cap.append(text, controls);
 
@@ -70,12 +70,14 @@ const build = () => {
   list.hidden = true;
 
   /* ---------- geometry ---------- */
-  const P = 1400, STEP = 2;
-  let H, ws, d, gap, U, table;
+  const P = 1400, STEP = 2, EYE = .95; // the eye is this many book heights above the middle of the books
+  const floor = stage.querySelector('.stage__floor');
+  let H, ws, d, gap, U, table, margin;
   const measure = () => {
-    H = stage.querySelector('.stage__floor').offsetHeight; // the CSS decides the height
+    H = stage.querySelector('.stage__size').offsetHeight; // the CSS decides the height
     ws = H * .17; d = H * .74; gap = H * .035; U = H * (innerWidth < 768 ? 1.05 : 1.3);
-    stage.style.setProperty('--H', `${H}px`);
+    stage.style.setProperty('--H', `${H}px`); stage.style.setProperty('--eye', `${H * EYE}px`);
+    margin = parseFloat(getComputedStyle(cap).paddingLeft);
     const far = last * (ws + gap) + d; table = [0];
     for (let u = 0, x = 0; u <= far; u += STEP) { x += STEP / (1 + ((u + STEP / 2) / U) ** 1.6); table.push(x); }
   };
@@ -85,18 +87,45 @@ const build = () => {
   let s = last, T = last, shown = -1, hover = -1, tx = 0, ty = 0, tiltX = 0, tiltY = 0;
   let dragging = false, visible = false, raf = 0, before = 0;
 
+  // One light, up and to the left, a little in front. Every face is as bright as it faces that light.
+  const LIGHT = [-.25, .76]; // across, towards the viewer; its height only matters to the page tops
+  const lit = (x, z) => .38 + .62 * Math.max(0, x * LIGHT[0] + z * LIGHT[1]) / .8;
+
   const layout = () => {
-    items.forEach((it, i) => {
+    const E = H * EYE;
+    let from = Infinity, to = -Infinity;
+    const at = items.map((it, i) => {
       const r = i - s, B = Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) / 2 : .5 * Math.sign(r);
       const u = r * (ws + gap) + (d - ws + 1.4 * gap) * B;
-      const sc = 1 / (1 + (Math.abs(u) / U) ** 1.6), k = 1 / sc, o = smooth(Math.max(0, 1 - Math.abs(r)));
-      const z = P * (1 - k) + o * H * .1, x = xOf(u) * k;
-      const y = (H * .5 * (1 - sc) * .42 + o * H * .012 - it.lift * H * .05) * k;
-      const ry = Math.sign(u) * Math.min(1, Math.abs(u) / U) * 26 * (1 - o) - 90 * o + tiltY * o, rx = tiltX * o;
-      it.box.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,${z.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg)`;
-      it.box.style.zIndex = Math.round(3000 + z);
-      it.box.style.setProperty('--spine', Math.min(.6, o * .55 + (1 - sc) * .32).toFixed(3));
-      it.box.style.setProperty('--front', ((1 - o) * .82).toFixed(3));
+      const sc = 1 / (1 + (Math.abs(u) / U) ** 1.6), o = smooth(Math.max(0, 1 - Math.abs(r)));
+      const z = P * (1 - 1 / sc) + o * H * .1, k = (P - z) / P, x = xOf(u);
+      const y = H * .5 * (1 - sc) * .42 + o * H * .012;
+      const turn = Math.sign(u) * Math.min(1, Math.abs(u) / U) * 26 * (1 - o) - 90 * o;
+      // How far the books reach on screen, corner by corner.
+      const c = Math.cos(turn * Math.PI / 180), n = Math.sin(turn * Math.PI / 180);
+      for (const a of [-ws / 2, ws / 2]) for (const b of [-d / 2, d / 2]) {
+        const edge = (x * k + a * c + b * n) / (k - (b * c - a * n) / P);
+        from = Math.min(from, edge); to = Math.max(to, edge);
+      }
+      return { it, u, sc, o, z, k, x, y, turn, c, n };
+    });
+    const shift = 0;
+    floor.style.transform = `translateX(${((from + to) / 2 + shift).toFixed(1)}px) scaleX(${((to - from) / floor.offsetWidth * 1.12).toFixed(3)})`;
+
+    at.forEach(({ it, u, sc, o, z, k, x, y, turn, c, n }) => {
+      const up = it.lift * H * .05;
+      const st = it.box.style;
+      st.transform = `translate3d(${((x + shift) * k).toFixed(2)}px,${((y - up + E) * k - E).toFixed(2)}px,${z.toFixed(2)}px) rotateX(${(tiltX * o).toFixed(3)}deg) rotateY(${(turn + tiltY * o).toFixed(3)}deg)`;
+      st.zIndex = Math.round(3000 + z);
+      // Covers standing in the gap between two books get little of the light.
+      const gapped = 1 - .5 * (1 - o) ** 3, far = 1 - (1 - sc) * .3;
+      const spine = lit(n, c) * far, front = Math.max(.3, lit(c, -n) * gapped), back = Math.max(.3, Math.min(lit(-c, n) * gapped, spine * .62));
+      st.setProperty('--spine', (1 - Math.min(1, spine)).toFixed(3));
+      st.setProperty('--front', (1 - Math.min(1, front / .97)).toFixed(3));
+      st.setProperty('--back', (1 - back).toFixed(3));
+      st.setProperty('--cast', (u > 0 ? Math.min(1, u / (d * .6)) * (1 - o) : 0).toFixed(3)); // from the book on its left
+      st.setProperty('--gap', (1 - o).toFixed(3));
+      st.setProperty('--up', `${(up * k).toFixed(1)}px`);
     });
     const a = clamp(Math.floor(s), 0, last - 1), f = s - a;
     dot.style.left = `${(items[a].at + (items[a + 1].at - items[a].at) * f) * 100}%`;
@@ -110,7 +139,7 @@ const build = () => {
     items.forEach((it, j) => {
       const open = j === i;
       it.box.tabIndex = open ? 0 : -1;
-      it.box.setAttribute('aria-label', `${it.name}, ${it.date}${open ? '. Open the box' : ''}`);
+      it.box.setAttribute('aria-label', `${it.name}, ${it.date}${open ? '. Open the book' : ''}`);
       if (open) it.box.setAttribute('aria-current', 'true'); else it.box.removeAttribute('aria-current');
     });
     prev.disabled = i === 0; next.disabled = i === last;
