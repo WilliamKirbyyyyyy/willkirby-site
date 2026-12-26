@@ -257,27 +257,6 @@ html.lenis, html.lenis body { height: auto; }
 .stats dd { font-size: var(--t-display); font-weight: 600; letter-spacing: -.05em; line-height: 1; margin-top: 12px; }
 .stats__note { margin-top: 16px; font-size: var(--t-small); color: var(--ink-2); }
 
-.xp {
-  display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center;
-  margin-top: clamp(80px, 9vw, 128px);
-  padding: var(--card-pad);
-  background: var(--surface);
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  position: relative;
-  transition: transform .5s var(--ease);
-}
-.xp::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: 0 24px 48px -28px rgb(var(--ink-rgb) / .35); opacity: 0; transition: opacity .5s var(--ease);
-}
-.xp:hover { transform: translateY(-4px); }
-.xp:hover::after { opacity: 1; }
-.xp__shot { grid-column: 1 / span 6; border-radius: 12px; overflow: hidden; }
-.xp__text { grid-column: 8 / span 5; }
-.xp__text .h3 { margin: 10px 0 12px; }
-.xp__text p:not(.label) { color: var(--ink-2); margin-bottom: 20px; }
-
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 56px; }
 
 /* ---------- How it's built ---------- */
@@ -361,9 +340,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 960px) {
-  .build__intro, .build__list, .ach__list, .beyond__photo, .beyond__list, .beyond__more,
-  .xp__shot, .xp__text { grid-column: 1 / -1; }
-  .xp__text { margin-top: 24px; }
+  .build__intro, .build__list, .ach__list, .beyond__photo, .beyond__list, .beyond__more { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
   .stats { grid-template-columns: 1fr 1fr; }
