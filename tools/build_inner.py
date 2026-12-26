@@ -184,7 +184,7 @@ rivet_body = head(
         <img src="/img/rivet37-spark-1600.webp" srcset="/img/rivet37-spark-800.webp 800w, /img/rivet37-spark-1600.webp 1600w" sizes="(min-width: 1400px) 1320px, 92vw" width="1600" height="1071" fetchpriority="high" alt="Ask RIVET answering Why is my PC slow, with the measurements behind the answer and a fix button">
       </figure>
       <dl class="facts" style="margin-top: clamp(48px, 6vw, 80px)">
-        <div><dt class="label">Current version</dt><dd>3.7.8</dd></div>
+        <div><dt class="label">Current version</dt><dd>3.8</dd></div>
         <div><dt class="label">Store installs</dt><dd data-count="93">93</dd></div>
         <div><dt class="label">2.x downloads</dt><dd data-count="137">137</dd></div>
         <div><dt class="label">Built with</dt><dd>.NET 10</dd></div>
@@ -203,7 +203,7 @@ rivet_body = head(
         <li data-reveal><span class="rows__key">3.0 to 3.3</span><h3 class="rows__title">Native app</h3><p class="rows__text">Rebuilt from scratch in C# with .NET 10 and WPF. Live on the Microsoft Store since 29 July 2026.</p></li>
         <li data-reveal><span class="rows__key">3.5</span><h3 class="rows__title">Guard &amp; rollback</h3><p class="rows__text">Eleven new features, including a first-run checkup, Guard &amp; Restore and roll back to a date.</p></li>
         <li data-reveal><span class="rows__key">3.6</span><h3 class="rows__title">Ten languages, new looks</h3><p class="rows__text">Translated into nine more languages, with new themes that each have their own layout, all meeting WCAG AA contrast.</p></li>
-        <li class="is-now" data-reveal><span class="rows__key">3.7 to 3.7.8, now</span><h3 class="rows__title">Spark, and ten times lighter</h3><p class="rows__text">An assistant you summon over any app, answers that show their measurements, before-and-after proof for every fix, and a model picker sized to your PC. Idle CPU fell from 24.4% to 2.3% of one core.</p></li>
+        <li class="is-now" data-reveal><span class="rows__key">3.7 to 3.8, now</span><h3 class="rows__title">Spark, and ten times lighter</h3><p class="rows__text">An assistant you summon over any app, answers that show their measurements, before-and-after proof for every fix, and a model picker sized to your PC. Idle CPU fell from 24.4% to 2.3% of one core.</p></li>
       </ol>
     </section>
 
@@ -511,7 +511,7 @@ about_body = head(
       </ul>
       <div class="card" style="margin-top:40px" data-reveal>
         <p class="label">Currently</p>
-        <p>RIVET 3.7.8 live on the Store. CREST balloon project in progress. Entered for BIO, BPhO and UKOAI. DIY VR headset finished in December: <a class="link" href="/projects/vr-headset/">read how it was built</a>.</p>
+        <p>RIVET 3.8 live on the Store. CREST balloon project in progress. Entered for BIO, BPhO and UKOAI. DIY VR headset finished in December: <a class="link" href="/projects/vr-headset/">read how it was built</a>.</p>
       </div>
     </section>
 """
@@ -522,7 +522,7 @@ page('/about/', 'About · Will Kirby', 'Student and indie developer at Blundell�
 now_body = head('Now · December 2026', 'What I’m on now.', 'Live means it’s out. Done means it’s finished. In progress means I’m working on it now. Planned means it hasn’t started yet.') + """
     <section class="section wrap" style="padding-top: clamp(56px, 7vw, 96px)" aria-label="Now">
       <ul class="now">
-        <li data-reveal><h2>Shipping</h2><ul><li><span class="status">Live</span>RIVET 3.7.8</li><li><span class="status">Live</span>RIVET XP 1.1</li></ul></li>
+        <li data-reveal><h2>Shipping</h2><ul><li><span class="status">Live</span>RIVET 3.8</li><li><span class="status">Live</span>RIVET XP 1.1</li></ul></li>
         <li data-reveal><h2>Learning</h2><ul><li>Machine learning, with the Google ML Crash Course and Brilliant</li><li>Preparing for the UK Olympiad in AI</li></ul></li>
         <li data-reveal><h2>Building</h2><ul><li><span class="status">Done</span><a class="link" href="/projects/vr-headset/">A DIY VR headset</a></li><li><span class="status">In progress</span>A beetle watch for GCSE 3D Design</li><li><span class="status">In progress</span>A CREST high-altitude balloon</li></ul></li>
         <li data-reveal><h2>Planning</h2><ul><li><span class="status">Planned</span>An entry for CERN Beamline for Schools 2028</li></ul></li>

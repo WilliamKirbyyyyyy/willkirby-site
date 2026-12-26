@@ -6,7 +6,7 @@ My personal site. Plain HTML, CSS and JavaScript: no framework, no build step, n
 
 A light design system: one 12-column grid, five type sizes, and glass in only two places (the nav and the timeline's version card).
 
-- **Home:** hero with Email me and Download CV, a pinned "What I've built" timeline (2.x, 3.0, 3.6, 3.7.8) that swaps screenshots as you scroll, how RIVET is built, Kirby Systems, achievements ordered by weight, beyond code, and contact.
+- **Home:** hero with Email me and Download CV, a 3D shelf of releases (Temu investigation to RIVET 3.8) with a 2026 timeline, how RIVET is built, Kirby Systems, achievements ordered by weight, beyond code, and contact.
 - **/rivet/:** the case study: story, design directions, milestones, how it's run, screens.
 - **/investigation/:** the Temu report, with the November update, evidence and the law table.
 - **/about/:** profile, music, service, making, the VR build sheet and recognition.
