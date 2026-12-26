@@ -34,18 +34,22 @@
         // If the motion scripts never arrive, show everything.
         setTimeout(function () { if (!window.__wkReady) c.remove('anim'); }, 3500);
       }
+      // If the cloud script never arrives, each slot shows its still drawing.
+      setTimeout(function () { if (!window.__wkCloud) c.add('no-cloud'); }, 6000);
     })(document);
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"></noscript>
-  <link rel="preload" as="image" href="/img/will-hero-960.webp" imagesrcset="/img/will-hero-480.webp 480w, /img/will-hero-960.webp 960w" imagesizes="(min-width: 900px) 34vw, 80vw">
+  <link rel="preload" as="image" href="/img/will-hero-960.webp" imagesrcset="/img/will-hero-480.webp 480w, /img/will-hero-960.webp 960w" imagesizes="(min-width: 900px) 184px, 22vw">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/motion.css">
   <script src="/js/vendor/gsap.min.js" defer></script>
   <script src="/js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="/js/vendor/lenis.min.js" defer></script>
   <script src="/js/site.js" defer></script>
+  <script src="/js/cloud.js" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -65,10 +69,19 @@
     </div>
   </header>
 
+  <canvas id="cloud" aria-hidden="true"></canvas>
+  <button class="motion-toggle" type="button" data-cloud-toggle aria-label="Pause animation" hidden>
+    <svg class="is-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg>
+    <svg class="is-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg>
+  </button>
+
   <main id="main">
 
     <!-- HERO -->
     <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="cloud-slot hero__cloud" data-cloud="0" aria-hidden="true">
+        <svg viewBox="-90 -72.5 180 145" fill="none" stroke="#13120F" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M-70 -44L-35 42L0 -24L35 42L70 -44"/></svg>
+      </div>
       <div class="hero__copy">
         <p class="label hero__tag">RIVET 3.7.8 is live on the Microsoft Store</p>
         <h1 class="hero__title" id="hero-title">
@@ -84,7 +97,7 @@
       <figure class="hero__photo">
         <div class="hero__frame">
           <img src="/img/will-hero-960.webp" srcset="/img/will-hero-480.webp 480w, /img/will-hero-960.webp 960w"
-               sizes="(min-width: 900px) 34vw, 80vw" width="960" height="1200" fetchpriority="high" data-parallax="6"
+               sizes="(min-width: 900px) 184px, 22vw" width="960" height="1200" fetchpriority="high"
                alt="Will Kirby outdoors under a tree, with a field fence and blue sky behind">
         </div>
       </figure>

@@ -1,0 +1,53 @@
+/* Homepage motion: the particle cloud. Loaded after site.css, on the homepage only. */
+
+/* The canvas is opaque and painted in --bg, and sits under everything on the page. */
+#cloud {
+  position: fixed; inset: 0; z-index: -1;
+  width: 100%; height: 100%; height: 100lvh; /* lvh: phone toolbars sliding away don't resize it */
+  pointer-events: none;
+}
+#cloud[hidden] { display: none; }
+
+.cloud-slot { pointer-events: none; }
+.cloud-slot svg { display: none; width: 100%; height: 100%; }
+.no-js .cloud-slot svg, .no-cloud .cloud-slot svg { display: block; }
+
+.motion-toggle {
+  position: fixed; right: 12px; bottom: 12px; z-index: 40;
+  display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: var(--bg); color: var(--ink-2); cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.motion-toggle[hidden] { display: none; }
+.motion-toggle:hover { color: var(--ink); border-color: var(--ink); }
+.motion-toggle.is-away:not(:focus-visible) { visibility: hidden; }
+.motion-toggle svg { width: 14px; height: 14px; fill: currentColor; }
+.motion-toggle .is-play, .motion-toggle.is-paused .is-pause { display: none; }
+.motion-toggle.is-paused .is-play { display: block; }
+
+/* ---------- Hero: words on the left, the W on the right, a smaller photo tucked beside its first leg ---------- */
+.hero { grid-template-rows: 1fr auto; padding-top: 88px; }
+.hero__copy { grid-column: 1 / span 6; grid-row: 1 / -1; position: relative; z-index: 1; }
+.hero__cloud {
+  /* On wide screens the W runs past the text column, towards the edge of the window. */
+  --spare: max(0px, (100vw - var(--wrap) - 2 * var(--gutter)) / 2);
+  grid-column: 7 / -1; grid-row: 1 / -1; align-self: start;
+  height: 66vh; height: 66svh; max-height: 700px;
+  margin-right: calc(-.75 * var(--spare) - .5 * var(--gutter));
+}
+.hero__photo { grid-column: 7 / -1; grid-row: 2; justify-self: start; width: clamp(116px, 10vw, 168px); }
+.hero__frame { border-radius: 12px; box-shadow: none; }
+.hero__lede { text-wrap: pretty; }
+
+@media (max-width: 899px) {
+  .hero { grid-template-columns: 1fr auto; grid-template-rows: none; row-gap: 0; column-gap: 16px; align-items: end; padding-top: 48px; }
+  .hero__copy { display: contents; }
+  .hero__copy > * { grid-column: 1 / -1; }
+  .hero__cloud { grid-column: 1 / -1; grid-row: 1; height: 46vh; height: 46svh; margin-inline: calc(-.6 * var(--gutter)); }
+  .hero__copy > .hero__tag { grid-column: 1; grid-row: 2; margin-bottom: 16px; }
+  .hero__copy > .hero__title { grid-column: 1; grid-row: 3; }
+  .hero__photo { grid-column: 2; grid-row: 2 / span 2; order: 0; width: clamp(76px, 22vw, 150px); }
+  .hero__actions, .hero__meta { justify-self: start; }
+}
