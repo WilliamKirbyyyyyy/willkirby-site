@@ -363,16 +363,11 @@ html.tl-pinned .tl__shot.is-on { opacity: 1; }
   padding-top: var(--space);
 }
 .build__intro { grid-column: 1 / span 5; }
-.build__intro .h3 { margin: 16px 0 16px; }
+.build__intro .h3 { margin: 0 0 16px; }
 .build__intro p:not(.label) { color: var(--ink-2); }
-.build__list { grid-column: 7 / span 6; counter-reset: b; }
-.build__list li { counter-increment: b; padding: 24px 0 24px 56px; border-top: 1px solid var(--line); position: relative; }
+.build__list { grid-column: 7 / span 6; }
+.build__list li { padding: 24px 0; border-top: 1px solid var(--line); }
 .build__list li:last-child { border-bottom: 1px solid var(--line); }
-.build__list li::before {
-  content: counter(b, decimal-leading-zero);
-  position: absolute; left: 0; top: 28px;
-  font: 500 var(--t-small)/1 var(--mono); color: var(--accent-ink);
-}
 .build__list h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: 6px; }
 .build__list p { color: var(--ink-2); font-size: 1rem; }
 
@@ -383,12 +378,6 @@ html.tl-pinned .tl__shot.is-on { opacity: 1; }
   padding-block: var(--space);
   --focus: var(--accent);
 }
-.ks .label { color: rgb(var(--bg-rgb) / .62); }
-.ks__inner { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 24px; }
-.ks__inner .label { grid-column: 1 / -1; }
-.ks__inner .h2 { grid-column: 1 / span 9; }
-.ks__body { grid-column: 7 / span 5; margin-top: 32px; }
-.ks__body p { color: rgb(var(--bg-rgb) / .75); margin-bottom: 20px; }
 .link--light:hover { color: var(--accent); }
 
 /* ---------- Achievements ---------- */
@@ -450,8 +439,7 @@ html.tl-pinned .tl__shot.is-on { opacity: 1; }
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 960px) {
   .build__intro, .build__list, .ach__list, .beyond__photo, .beyond__list, .beyond__more,
-  .ks__inner .h2, .ks__body, .xp__shot, .xp__text { grid-column: 1 / -1; }
-  .ks__body { margin-top: 8px; }
+  .xp__shot, .xp__text { grid-column: 1 / -1; }
   .xp__text { margin-top: 24px; }
 }
 @media (max-width: 640px) {
@@ -706,18 +694,6 @@ html.anim .vr-hero { opacity: 0; animation: fade-up .9s var(--ease) .45s forward
 .vr-list { list-style: disc; padding-left: 1.2em; display: grid; gap: 8px; margin-top: 12px; }
 .card .h3 { margin-bottom: 8px; }
 
-/* Home: project card with a photo */
-/* The gap puts the text on the same left edge as the RIVET XP card's text (column 8 of its 12-column grid). */
-.also__item--media { grid-column: 1 / -1; display: grid; grid-template-columns: 7fr 5fr; gap: calc(33.6px - .4 * var(--card-pad)); align-items: center; padding: 0; overflow: hidden; }
-.also__item--media .also__photo { display: block; height: 100%; }
-.also__item--media img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; transition: transform .7s var(--ease); }
-.also__item--media .also__photo:hover img { transform: scale(1.03); }
-.also__item--media .also__body { padding: 28px 28px 28px 0; }
-.also__item--media h3 { margin-top: 12px; }
-@media (max-width: 760px) {
-  .also__item--media { grid-template-columns: 1fr; gap: 0; }
-  .also__item--media .also__body { padding: 24px 28px 28px; }
-}
 .vr-pairs .shot img { aspect-ratio: 4 / 3; object-fit: cover; }
 
 /* phones: reading text at 16px or more (evidence captions, the "not pictured" note, screenshot captions were 15px) */

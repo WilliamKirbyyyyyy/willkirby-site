@@ -11,8 +11,8 @@ const KEY = 'wk-motion-paused';
 let canvas = document.querySelector('#cloud');
 let createCloud, cloud = null, current = null;
 let small = innerWidth < 768, still = reduced, userPaused = false;
-let raf = 0, settled = false, changedAt = 0, size = '';
-let frames = 0, since = 0;
+let raf = 0, stepped = false, settled = false, changedAt = 0, size = '', rush = 0;
+let frames = 0, since = 0, measuring = true;
 
 try { userPaused = localStorage.getItem(KEY) === '1'; } catch { /* storage blocked: start playing */ }
 
@@ -27,55 +27,93 @@ const nearest = () => {
 };
 const canvasSize = () => `${canvas.clientWidth}x${canvas.clientHeight}@${devicePixelRatio}`;
 
+/* ---------- dark sections ---------- */
+// A dark section is black in CSS. While its slot is the current one it turns see-through and the
+// engine paints the black instead. Its top and bottom strips stay CSS black, and the engine's black
+// stops inside them, so its edges are always the page's own even if the browser scrolls a frame ahead.
+let band = null, bandColor = null;
+const darkOf = (slot) => slot && slot.closest('[data-cloud-dark]');
+const colorOf = (el) => getComputedStyle(el).backgroundColor.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255);
+const setBand = (el) => {
+  if (el === band) return;
+  if (band) band.classList.remove('is-live');
+  if (el) { bandColor = colorOf(el); el.classList.add('is-live'); }
+  else if (cloud) cloud.setDark(null);
+  band = el;
+};
+const placeBand = () => {
+  if (!band) return;
+  const r = band.getBoundingClientRect(), inset = 40;
+  cloud.setDark({ x: r.left, y: r.top + inset, w: r.width, h: r.height - inset * 2, color: bandColor });
+};
+
 // No WebGL2, a lost context or a failed download: each slot shows its own SVG instead.
 const giveUp = () => {
   cancelAnimationFrame(raf); raf = 0; cloud = null;
+  setBand(null);
   canvas.hidden = true;
   root.classList.add('no-cloud');
   if (button) button.hidden = true;
 };
 
-// A picture that isn't moving is drawn once in the middle of the canvas, then the canvas itself
-// is moved to the slot. Scrolling a paused page costs no drawing at all.
+/* ---------- still pictures ---------- */
+// A picture that isn't moving is drawn once, copied into its slot, and then scrolls with the page
+// like any image. The section behind it keeps its own CSS background.
 const drawStill = (slot, tidy) => {
-  const r = slot.getBoundingClientRect(), n = +slot.dataset.cloud;
-  cloud.setFrame({
-    x: (canvas.clientWidth - r.width) / 2, y: (canvas.clientHeight - r.height) / 2, w: r.width, h: r.height,
-  }, true);
-  if (+canvas.dataset.shape !== n) { canvas.dataset.shape = n; cloud.setShape(n); settled = true; }
-  else if (tidy || !settled) { cloud.settle(); settled = true; }
+  cloud.pause();
+  setBand(null);
+  const r = slot.getBoundingClientRect(), n = +slot.dataset.cloud, dark = darkOf(slot);
+  const cw = canvas.clientWidth, ch = canvas.clientHeight, x = (cw - r.width) / 2, y = (ch - r.height) / 2;
+  cloud.setDark(dark ? { x: 0, y: 0, w: cw, h: ch, color: colorOf(dark) } : null);
+  cloud.setFrame({ x, y, w: r.width, h: r.height }, true);
+  if (+canvas.dataset.shape !== n) { canvas.dataset.shape = n; cloud.setShape(n); }
+  else if (tidy || !settled) cloud.settle();
   else { cloud.step(1e-4); cloud.render(); }
+  stepped = settled = true;
+  cloud.setDark(null);
+
+  const pic = slot.querySelector('.cloud-still') || slot.appendChild(document.createElement('canvas'));
+  pic.className = 'cloud-still';
+  const b = Math.max(0, Math.min(24, r.left, root.clientWidth - r.right)), k = canvas.width / cw; // room for loose particles
+  const w = r.width + b * 2, h = r.height + b * 2;
+  pic.width = Math.round(w * k); pic.height = Math.round(h * k);
+  pic.style.cssText = `left:${-b}px;top:${-b}px;width:${w}px;height:${h}px`;
+  pic.getContext('2d').drawImage(canvas, (x - b) * k, (y - b) * k, pic.width, pic.height, 0, 0, pic.width, pic.height);
+  slot.classList.add('has-still');
   current = slot;
 };
-const moveStill = (slot) => {
-  const r = slot.getBoundingClientRect();
-  canvas.style.transform = `translate3d(${r.left + r.width / 2 - canvas.clientWidth / 2}px,${r.top + r.height / 2 - canvas.clientHeight / 2}px,0)`;
-};
+const clearStills = () => slots.forEach((s) => s.classList.remove('has-still'));
 
+/* ---------- following the page ---------- */
 function track() {
-  if (!cloud) return;
+  if (!cloud) return false;
   const best = nearest();
   if (button) button.classList.toggle('is-away', !best);
-  if (!best) {
-    cloud.pause(); canvas.dataset.mode = 'off'; canvas.style.visibility = 'hidden';
+  if (still || userPaused) {
+    canvas.dataset.mode = still ? 'still' : 'paused';
+    canvas.style.visibility = 'hidden';
+    if (best && !best.classList.contains('has-still')) drawStill(best);
+    return false;
+  }
+  if (!best || root.classList.contains('sheet-open')) {
+    cloud.pause(); setBand(null);
+    canvas.dataset.mode = 'off'; canvas.style.visibility = 'hidden';
     frames = 0; return false;
   }
   canvas.style.visibility = '';
-  if (still || userPaused) {
-    if (cloud.running) cloud.pause();
-    canvas.dataset.mode = still ? 'still' : 'paused';
-    if (best !== current) drawStill(best);
-    moveStill(best);
-    return false;
-  }
-  const r = best.getBoundingClientRect();
-  canvas.style.transform = '';
-  cloud.setFrame({ x: r.left, y: r.top, w: r.width, h: r.height }, best !== current && current ? 'ease' : false);
-  if (best !== current) {
+  const r = best.getBoundingClientRect(), before = band, switched = best !== current;
+  cloud.setFrame({ x: r.left, y: r.top, w: r.width, h: r.height }, switched && current ? 'ease' : false);
+  if (switched) {
     current = best; changedAt = performance.now();
     canvas.dataset.shape = best.dataset.cloud; cloud.setShape(+best.dataset.cloud);
   }
-  settled = true;
+  setBand(darkOf(best));
+  placeBand();
+  if (switched || before !== band) { // the new background goes up in the same frame as the switch
+    if (!stepped) cloud.step(1 / 60);
+    cloud.render();
+  }
+  stepped = settled = true;
   canvas.dataset.mode = 'running';
   cloud.play();
   return true;
@@ -86,12 +124,13 @@ function track() {
 const frame = (now) => {
   raf = requestAnimationFrame(frame);
   if (!track()) { cancelAnimationFrame(raf); raf = 0; return; }
+  if (rush > 0) { rush--; for (let i = 0; i < 3; i++) cloud.step(1 / 30); return; }
   measure(now);
 };
 const wake = () => { if (cloud && !raf) { frames = 0; frame(performance.now()); } };
+const onScroll = () => { if (raf) track(); else wake(); };
 
 // Average over the first 2 seconds. Too slow: a quarter of the particles. Still too slow: a still picture.
-let measuring = true;
 const measure = (now) => {
   if (!measuring) return;
   if (document.hidden) { frames = 0; return; }
@@ -101,7 +140,7 @@ const measure = (now) => {
   canvas.dataset.fps = fps.toFixed(1);
   frames = 0;
   if (!small && fps < 45) { small = true; rebuild(); }
-  else { measuring = false; if (fps < 30) { still = true; current = null; if (button) button.hidden = true; } }
+  else { measuring = false; if (fps < 30) { still = true; if (button) button.hidden = true; } }
 };
 
 const start = () => {
@@ -110,20 +149,21 @@ const start = () => {
   if (!cloud) { giveUp(); return; }
   canvas.dataset.particles = small ? 65536 : 262144;
   canvas.dataset.shape = 0;
-  current = null; settled = false;
+  current = null; stepped = settled = false;
+  rush = 20; // the first frames run fast, so the shape can be read within a second
   const mine = canvas;
   mine.addEventListener('webglcontextlost', () => { if (mine === canvas) giveUp(); });
 };
 const rebuild = () => {
   const old = canvas;
   canvas = old.cloneNode(false); // a canvas whose context was given up can't get a new one
+  setBand(null);
   cloud.destroy();
   old.replaceWith(canvas);
   start();
 };
 
 const label = () => {
-  if (!button) return;
   const text = userPaused ? 'Play animation' : 'Pause animation';
   button.setAttribute('aria-label', text);
   button.title = text;
@@ -135,9 +175,9 @@ const onResize = () => {
   if (canvasSize() !== size) {
     size = canvasSize();
     cloud.resize();
-    if ((still || userPaused) && current) drawStill(current);
+    clearStills();
   }
-  wake();
+  onScroll();
 };
 
 const init = async () => {
@@ -151,24 +191,21 @@ const init = async () => {
       userPaused = !userPaused;
       try { localStorage.setItem(KEY, userPaused ? '1' : '0'); } catch { /* the choice lasts for this visit */ }
       label();
-      if (userPaused && current) {
-        cloud.pause();
-        drawStill(current, performance.now() - changedAt < 2500); // finish a half-made shape before freezing it
-      } else if (!userPaused && current) {
-        const r = current.getBoundingClientRect();
-        cloud.setFrame({ x: r.left, y: r.top, w: r.width, h: r.height }, true);
-      }
-      wake();
+      if (userPaused) {
+        const best = nearest();
+        if (best && best === current) drawStill(best, performance.now() - changedAt < 2500); // finish a half-made shape before freezing it
+      } else { clearStills(); current = null; }
+      onScroll();
     });
   }
-  addEventListener('scroll', wake, { passive: true });
+  // Lenis reports each scroll step as it makes it. Native scrolling (phones, keys, the scrollbar) uses the event.
+  if (window.__wkLenis) window.__wkLenis.on('scroll', onScroll);
+  addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onResize);
+  addEventListener('wk-wake', onScroll);
   wake();
 };
 
 // After first paint, so the text and the photo never wait for it.
 window.__wkCloud = true;
-if (canvas && slots.length) {
-  const go = () => requestAnimationFrame(() => setTimeout(init, 0));
-  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
-}
+if (canvas && slots.length) requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(init, 0)));

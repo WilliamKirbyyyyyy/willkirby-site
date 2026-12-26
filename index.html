@@ -93,20 +93,22 @@
           <a class="btn btn--ghost" href="/will-kirby-cv.pdf" download data-magnet>Download CV <span class="btn__icon" aria-hidden="true">↓</span></a>
         </div>
         <p class="hero__meta">Founder, <a class="link" href="https://kirbysystems.uk">Kirby Systems</a></p>
+        <figure class="hero__photo">
+          <div class="hero__frame">
+            <img src="/img/will-hero-960.webp" srcset="/img/will-hero-480.webp 480w, /img/will-hero-960.webp 960w"
+                 sizes="(min-width: 900px) 184px, 22vw" width="960" height="1200" fetchpriority="high"
+                 alt="Will Kirby outdoors under a tree, with a field fence and blue sky behind">
+          </div>
+        </figure>
       </div>
-      <figure class="hero__photo">
-        <div class="hero__frame">
-          <img src="/img/will-hero-960.webp" srcset="/img/will-hero-480.webp 480w, /img/will-hero-960.webp 960w"
-               sizes="(min-width: 900px) 184px, 22vw" width="960" height="1200" fetchpriority="high"
-               alt="Will Kirby outdoors under a tree, with a field fence and blue sky behind">
-        </div>
-      </figure>
     </section>
 
     <!-- WHAT I'VE BUILT: pinned timeline -->
     <section class="work" id="work" aria-labelledby="work-title">
-      <div class="wrap work__head">
-        <p class="label">What I've built</p>
+      <div class="wrap duo duo--flip work__head">
+        <div class="cloud-slot" data-cloud="6" aria-hidden="true">
+          <svg viewBox="184 61 1006 1006" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M330 352H428V653H330ZM330 670H428V945H330ZM454 352H684L857 448 831 602 720 668 678 670 935 945H772L553 682 530 670H454ZM472 484H728L770 515 746 560H472Z"/><path fill="#FF5A00" d="M1033 183L884 354 728 355 878 445 850 600 936 477 1044 470 938 412Z"/></svg>
+        </div>
         <h2 class="h2" id="work-title" data-split>From a PowerShell script to the Microsoft Store.</h2>
       </div>
 
@@ -185,7 +187,7 @@
         </dl>
         <p class="stats__note">Downloads: RIVET and RIVET XP on the Microsoft Store plus RIVET 2.x on itch.io. Countries: RIVET Store installs. As of December 2026.</p>
 
-        <div class="xp" data-reveal>
+        <div class="xp">
           <div class="xp__shot">
             <img src="/img/xp-desktop-1280.webp" srcset="/img/xp-desktop-640.webp 640w, /img/xp-desktop-1280.webp 1280w"
                  sizes="(min-width: 961px) 40vw, 92vw" width="1280" height="800" loading="lazy" decoding="async"
@@ -206,23 +208,34 @@
       </div>
     </section>
 
+    <!-- ASK RIVET -->
+    <section class="ask wrap duo" aria-labelledby="ask-title">
+      <div class="cloud-slot" data-cloud="2" aria-hidden="true">
+        <svg viewBox="-90 -78 180 156" fill="currentColor" aria-hidden="true"><path d="M0 -72A72 72 0 0 0 72 0 72 72 0 0 0 0 72 72 72 0 0 0 -72 0 72 72 0 0 0 0 -72ZM47 -65A20 20 0 0 0 67 -45 20 20 0 0 0 47 -25 20 20 0 0 0 27 -45 20 20 0 0 0 47 -65Z"/></svg>
+      </div>
+      <div class="duo__text">
+        <p class="label">October 2026 · 3.7</p>
+        <h2 class="h2" id="ask-title" data-split>Ask RIVET, running on your PC</h2>
+        <p>An assistant that answers questions about your machine from its own live readings, with a model that runs on-device.</p>
+      </div>
+    </section>
+
     <!-- HOW IT'S BUILT -->
     <section class="build wrap" aria-labelledby="build-title">
       <div class="build__intro">
-        <p class="label">How it's built</p>
         <h2 class="h3" id="build-title">Run like a professional codebase.</h2>
         <p>I plan the architecture, write the specs and direct AI coding tools, then test, debug and ship each release myself. Version control on GitHub, tasks in Linear, Greptile reviewing code before every release, and 882 automated tests.</p>
       </div>
       <ol class="build__list">
-        <li data-reveal>
+        <li>
           <h3>Tweaks that silently did nothing</h3>
           <p>Store apps run in a container that quietly redirects registry writes. I proved it by measuring the installed Store build, then found a fix that passed Store review.</p>
         </li>
-        <li data-reveal>
+        <li>
           <h3>AI measured, not guessed</h3>
           <p>I built an evaluation harness for Ask RIVET and let the results decide. One technique stays switched off because the numbers showed it made answers worse.</p>
         </li>
-        <li data-reveal>
+        <li>
           <h3>One Wi-Fi card, seven times</h3>
           <p>Windows lists an adapter once per filter driver. Tests passed, a real machine didn't. RIVET now works out which adapters are real.</p>
         </li>
@@ -230,11 +243,13 @@
     </section>
 
     <!-- KIRBY SYSTEMS -->
-    <section class="ks" aria-labelledby="ks-title">
-      <div class="wrap ks__inner">
-        <p class="label">Kirby Systems</p>
-        <h2 class="h2" id="ks-title" data-split>Software that runs on your machine and stays there.</h2>
-        <div class="ks__body">
+    <section class="ks" data-cloud-dark aria-labelledby="ks-title">
+      <div class="wrap duo duo--flip">
+        <div class="cloud-slot" data-cloud="7" aria-hidden="true">
+          <svg viewBox="188 170 880 880" fill="currentColor" stroke="currentColor" stroke-width="24" stroke-linejoin="round" aria-hidden="true"><path d="M395 416L490 354V868L395 802ZM536 540L718 354H848L618 594H592ZM534 690L596 631H678L861 828V868H704Z"/></svg>
+        </div>
+        <div class="duo__text">
+          <h2 class="h2" id="ks-title" data-split>Software that runs on your machine and stays there.</h2>
           <p>Kirby Systems is the brand I publish under. RIVET needs no account and sends no telemetry. Its only network connection is the AI model download, and that only happens if you agree.</p>
           <a class="link link--light" href="https://kirbysystems.uk">kirbysystems.uk <span aria-hidden="true">↗</span></a>
         </div>
@@ -244,51 +259,50 @@
     <!-- ACHIEVEMENTS -->
     <section class="ach wrap" id="achievements" aria-labelledby="ach-title">
       <div class="ach__head">
-        <p class="label">Achievements</p>
         <h2 class="h2" id="ach-title" data-split>Competitions</h2>
       </div>
       <ol class="ach__list">
-        <li class="ach__item ach__item--top" data-reveal>
+        <li class="ach__item ach__item--top">
           <span class="ach__result">Gold</span>
           <span class="ach__name">BPhO Physics Challenge</span>
           <span class="ach__year">2024-25</span>
         </li>
-        <li class="ach__item ach__item--top" data-reveal>
+        <li class="ach__item ach__item--top">
           <span class="ach__result">Distinction</span>
           <span class="ach__name">Perse Coding Team Challenge<small>Round 2 Final. Best in school, ahead of older year groups</small></span>
           <span class="ach__year">2025-26</span>
         </li>
-        <li class="ach__item ach__item--top" data-reveal>
+        <li class="ach__item ach__item--top">
           <span class="ach__result">Silver</span>
           <span class="ach__name">BAAO Junior Astro Challenge<small>Second in school</small></span>
           <span class="ach__year">2026</span>
         </li>
-        <li class="ach__item" data-reveal>
+        <li class="ach__item">
           <span class="ach__result">Distinction</span>
           <span class="ach__name">UK Bebras Challenge, Seniors</span>
           <span class="ach__year">Dec 2026</span>
         </li>
-        <li class="ach__item" data-reveal>
+        <li class="ach__item">
           <span class="ach__result">Bronze</span>
           <span class="ach__name">UKMT Senior Maths Challenge</span>
           <span class="ach__year">2026</span>
         </li>
-        <li class="ach__item" data-reveal>
+        <li class="ach__item">
           <span class="ach__result">Gold</span>
           <span class="ach__name">UK Bebras Challenge, Juniors</span>
           <span class="ach__year">2023</span>
         </li>
-        <li class="ach__item" data-reveal>
+        <li class="ach__item">
           <span class="ach__result">Silver</span>
           <span class="ach__name">UKMT Junior Maths Challenge<small>About 10 bronzes and 2 silvers across UKMT challenges, including Intermediate Bronze in 2026</small></span>
           <span class="ach__year">2025</span>
         </li>
-        <li class="ach__item" data-reveal>
+        <li class="ach__item">
           <span class="ach__result">Merit</span>
           <span class="ach__name">Oxford University Computing Challenge</span>
           <span class="ach__year">2023-24</span>
         </li>
-        <li class="ach__item" data-reveal>
+        <li class="ach__item">
           <span class="ach__result">Bronze</span>
           <span class="ach__name">Duke of Edinburgh's Award<small>Silver in progress</small></span>
           <span class="ach__year">June 2026</span>
@@ -299,7 +313,6 @@
     <!-- BEYOND CODE -->
     <section class="beyond wrap" aria-labelledby="beyond-title">
       <div class="beyond__head">
-        <p class="label">Beyond code</p>
         <h2 class="h2" id="beyond-title" data-split>Choir, flute and the Royal Marines.</h2>
       </div>
       <figure class="beyond__photo">
@@ -311,19 +324,19 @@
         <figcaption>Remembrance service, November 2026. Photo: Blundell's School</figcaption>
       </figure>
       <dl class="beyond__list">
-        <div data-reveal>
+        <div>
           <dt>Music</dt>
           <dd>I sing in Cantorum and three other school choirs. ABRSM Grade 3 Flute with Merit (2026), working towards Grade 5 Singing and Grade 4 Flute.</dd>
         </div>
-        <div data-reveal>
+        <div>
           <dt>CCF</dt>
           <dd>Cadet in the Royal Marines section of the Combined Cadet Force.</dd>
         </div>
-        <div data-reveal>
+        <div>
           <dt>DofE</dt>
           <dd>Bronze award in June 2026, Silver in progress. The volunteering section is a different fitness challenge for charity each month, including £450 raised for Cancer Research UK in September 2026.</dd>
         </div>
-        <div data-reveal>
+        <div>
           <dt>Scholarships</dt>
           <dd>Academic Scholar and DT Scholar at Blundell's School.</dd>
         </div>
@@ -331,33 +344,37 @@
       <a class="link beyond__more" href="/about/">More about me <span aria-hidden="true">→</span></a>
     </section>
 
+    <!-- VR HEADSET -->
+    <section class="vr wrap duo" aria-labelledby="vr-title">
+      <div class="cloud-slot" data-cloud="4" aria-hidden="true">
+        <svg viewBox="-101 -81 202 162" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M-67.6 -43.1H67.6A8 8 0 0 1 75.6 -35.1V35.1A8 8 0 0 1 67.6 43.1H17.8L11 22H-11L-17.8 43.1H-67.6A8 8 0 0 1 -75.6 35.1V-35.1A8 8 0 0 1 -67.6 -43.1ZM-31.5 -20A20 20 0 1 0 -31.5 20 20 20 0 1 0 -31.5 -20ZM31.5 -20A20 20 0 1 0 31.5 20 20 20 0 1 0 31.5 -20ZM-87 -24H-81V24H-87ZM81 -24H87V24H81Z"/></svg>
+      </div>
+      <div class="duo__text">
+        <p class="label">Hardware · December 2026</p>
+        <h2 class="h2" id="vr-title" data-split>DIY VR Headset</h2>
+        <p>A working PC VR headset for SteamVR, with a parametric shell I designed and printed.</p>
+        <a class="link" href="/projects/vr-headset/">See the build <span aria-hidden="true">→</span></a>
+        <a class="vr__photo" href="/projects/vr-headset/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/media/vr/web/flatlay-800.webp 800w, /media/vr/web/flatlay-1600.webp 1600w" sizes="(min-width: 900px) 44vw, 92vw"><img src="/media/vr/web/flatlay-1600.jpg" width="1600" height="1399" loading="lazy" decoding="async" alt=""></picture></a>
+      </div>
+    </section>
+
     <!-- ALSO -->
     <section class="also wrap" aria-label="Other projects">
-      <article class="also__item also__item--media" data-reveal>
-        <a class="also__photo" href="/projects/vr-headset/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/media/vr/web/flatlay-800.webp 800w, /media/vr/web/flatlay-1600.webp 1600w" sizes="(min-width: 761px) 56vw, 92vw"><img src="/media/vr/web/flatlay-1600.jpg" width="1600" height="1399" loading="lazy" decoding="async" alt=""></picture></a>
-        <div class="also__body">
-          <p class="label">Hardware · December 2026</p>
-          <h3 class="h3">DIY VR Headset</h3>
-          <p>A working PC VR headset for SteamVR, with a parametric shell I designed and printed.</p>
-          <a class="link" href="/projects/vr-headset/">See the build <span aria-hidden="true">→</span></a>
-        </div>
-      </article>
-      <div class="also__item" data-reveal>
+      <div class="also__item">
         <p class="label">Investigation · 2026</p>
         <p>I recorded twelve Temu UK listings, some for age-restricted products, added them to the basket with no age check shown, and reported it to Trading Standards, then OPSS and my MP.</p>
         <a class="link" href="/investigation/">Read the investigation <span aria-hidden="true">→</span></a>
       </div>
-      <div class="also__item" data-reveal>
-        <p class="label">Also building</p>
+      <div class="also__item">
+        <h3 class="h3">Also building</h3>
         <p>A high-altitude balloon for a CREST Award, and a beetle watch for GCSE 3D Design.</p>
         <a class="link" href="/about/">More about me <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
+    <section class="contact" id="contact" aria-label="Contact">
       <div class="wrap">
-        <p class="label">Contact</p>
         <h2 class="contact__title" id="contact-title"><a href="mailto:will@willkirby.co.uk" data-split>will@willkirby.co.uk</a></h2>
         <div class="contact__actions">
           <a class="btn btn--primary btn--lg" href="mailto:will@willkirby.co.uk" data-magnet>Email me</a>

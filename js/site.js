@@ -51,6 +51,7 @@
   let lenis = null;
   if (window.Lenis && matchMedia(`${DESKTOP} and ${FINE}`).matches) {
     lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
+    window.__wkLenis = lenis; // the homepage cloud and shelf follow it
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);

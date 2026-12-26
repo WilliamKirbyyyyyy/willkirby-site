@@ -4,6 +4,9 @@
    Fusion dimensions), 5 magnifying glass, 6 RIVET logo, 7 Kirby Systems logo.
    const cloud = createCloud(canvas, { paper: [r, g, b], phone, reduced });  returns null without WebGL2
    cloud.setFrame({ x, y, w, h }, jump)  rect in viewport px that the shape should fill; call as the page scrolls
+   cloud.setDark({ x, y, w, h, color })  rect in viewport px of a dark section, and its colour as [r, g, b] from 0 to 1:
+                                      light particles are drawn on that colour, inside that rect only.
+                                      Call every time you call setFrame while that section is current, null otherwise
    cloud.setShape(n), cloud.play(), cloud.pause(), cloud.move(x, y), cloud.resize(), cloud.destroy() */
 export function createCloud(canvas, { paper = [.957, .953, .937], phone = false, reduced = false } = {}) {
 const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
@@ -225,7 +228,7 @@ void main(){
 }`);
 const draw = program(`#version 300 es
 precision highp float; precision highp sampler2D;
-` + HASH + `uniform sampler2D pos,dye; uniform int side; uniform mat4 mvp; uniform float time,size,gain; out vec3 col;
+` + HASH + `uniform sampler2D pos,dye; uniform int side; uniform mat4 mvp; uniform float time,size,gain,dark; out vec3 col;
 void main(){
   vec4 r=hash4(uint(gl_VertexID)),s=texelFetch(pos,ivec2(gl_VertexID%side,gl_VertexID/side),0);
   gl_Position=mvp*vec4(s.xyz,1); vec2 at=gl_Position.xy/gl_Position.w*.5+.5; float wet=clamp(texture(dye,at).x,0.,1.);
@@ -234,6 +237,7 @@ void main(){
   gl_PointSize=max(size*mix(.7,1.25,r.y)*(1.+spark*1.1)*4./gl_Position.w,1.);
   // values are how much light each point takes away from the paper
   vec3 ink=vec3(.93,.93,.90)*mix(.5,1.3,r.x)*clamp(1.45-abs(s.w),.3,1.4), orange=vec3(.0,.62,1.);
+  if(dark>.5){ ink=1.5*vec3(.92,.95,1.)*mix(.5,1.3,r.x)*abs(s.w); orange=vec3(1.,.30,.02); }
   if(s.w<0.) ink=orange*1.5*mix(.6,1.2,r.x);
   col=mix(ink,orange*1.3,clamp(wet*.9,0.,1.));
   col=mix(col,orange*4.*tw,spark);
@@ -274,21 +278,28 @@ const matrices = t => {
   m.push(ox * D, oy * D, 0, D);
   return { rot: new Float32Array(R), mvp: new Float32Array(m) };
 };
-let time = 0, yaw = -.32, tilt = .16, burst = 0, first = 1, M;
+let time = 0, yaw = -.32, tilt = .16, burst = 1, first = 1, M;
 const step = dt => {
   time += dt; const k = Math.exp(-dt * 3.2); off.x *= k; off.y *= k; off.s = 1 + (off.s - 1) * k; place(); burst *= Math.exp(-dt * 2.2); M = matrices(time);
   gl.disable(gl.BLEND); fluid(dt);
   pass(sim, { pos: P.read.tex, vel: vel.read.tex, dye: dye.read.tex, logo, shape, side: SIDE, time, dt, burst, first, ...M }, P);
   first = 0;
 };
+let dark = null; const setDark = f => { dark = f; };
 const render = () => {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height);
   gl.clearColor(...paper, 1); gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_COLOR);
-  const size = phone ? 1.5 : 1.35; // css px; gain keeps brightness steady at any size
+  if (dark) { // only this rect is black, the rest of the canvas stays paper
+    const x = Math.round(dark.x * DPR), y = Math.round((H - dark.y - dark.h) * DPR);
+    gl.enable(gl.SCISSOR_TEST); gl.scissor(x, y, Math.round(dark.w * DPR), Math.round(dark.h * DPR));
+    gl.clearColor(...(dark.color || [0, 0, 0]), 1); gl.clear(gl.COLOR_BUFFER_BIT);
+  }
+  gl.enable(gl.BLEND); gl.blendFunc(dark ? gl.ONE : gl.ZERO, dark ? gl.ONE : gl.ONE_MINUS_SRC_COLOR);
+  const size = Math.min(2.3, Math.max(1.35, .75 + scale / SIDE)); // bigger dots when there are fewer of them // css px; gain keeps brightness steady at any size
   const gain = Math.min(.8, (phone ? .66 : .78) * scale * scale / (COUNT * size * size));
-  use(draw, { pos: P.read.tex, dye: dye.read.tex, side: SIDE, mvp: M.mvp, time, size: size * DPR, gain });
+  use(draw, { pos: P.read.tex, dye: dye.read.tex, side: SIDE, mvp: M.mvp, time, size: size * DPR, gain, dark: dark ? 1 : 0 });
   gl.drawArrays(gl.POINTS, 0, COUNT);
+  gl.disable(gl.SCISSOR_TEST);
 };
 let running = false, prev = 0, raf = 0;
 const loop = now => {
@@ -305,5 +316,5 @@ document.addEventListener('visibilitychange', () => { prev = performance.now(); 
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); pause(); canvas.hidden = true; }, { signal: ac.signal });
 const destroy = () => { pause(); ac.abort(); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
 resize();
-return { setFrame, setShape, play, pause, move, resize, settle, step, render, destroy, get running() { return running; } };
+return { setFrame, setShape, setDark, play, pause, move, resize, settle, step, render, destroy, get running() { return running; } };
 }

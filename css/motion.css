@@ -8,8 +8,10 @@
 }
 #cloud[hidden] { display: none; }
 
-.cloud-slot { pointer-events: none; }
+.cloud-slot { position: relative; pointer-events: none; }
 .cloud-slot svg { display: none; width: 100%; height: 100%; }
+.cloud-still { position: absolute; display: none; max-width: none; }
+.has-still > .cloud-still { display: block; }
 .no-js .cloud-slot svg, .no-cloud .cloud-slot svg { display: block; }
 
 .motion-toggle {
@@ -27,19 +29,33 @@
 .motion-toggle .is-play, .motion-toggle.is-paused .is-pause { display: none; }
 .motion-toggle.is-paused .is-play { display: block; }
 
-/* ---------- Hero: words on the left, the W on the right, a smaller photo tucked beside its first leg ---------- */
-.hero { grid-template-rows: 1fr auto; padding-top: 88px; }
-.hero__copy { grid-column: 1 / span 6; grid-row: 1 / -1; position: relative; z-index: 1; }
-.hero__cloud {
-  /* On wide screens the W runs past the text column, towards the edge of the window. */
-  --spare: max(0px, (100vw - var(--wrap) - 2 * var(--gutter)) / 2);
-  grid-column: 7 / -1; grid-row: 1 / -1; align-self: start;
-  height: 66vh; height: 66svh; max-height: 700px;
-  margin-right: calc(-.75 * var(--spare) - .5 * var(--gutter));
-}
-.hero__photo { grid-column: 7 / -1; grid-row: 2; justify-self: start; width: clamp(116px, 10vw, 168px); }
-.hero__frame { border-radius: 12px; box-shadow: none; }
+/* ---------- Hero: words, buttons and photo in one block on the left, the W on the right ---------- */
 .hero__lede { text-wrap: pretty; }
+.hero__frame { border-radius: 12px; box-shadow: none; }
+/* No fade-ups: only the name moves in. */
+html.anim .hero__tag, html.anim .hero__lede, html.anim .hero__actions, html.anim .hero__meta { opacity: 1; animation: none; }
+html.anim .hero__frame { transform: none; animation: none; }
+
+@media (min-width: 900px) {
+  .hero { align-content: end; padding-top: 104px; }
+  .hero__copy {
+    grid-column: 1 / span 6; grid-row: 1; position: relative; z-index: 1; padding-bottom: 0;
+    display: grid; grid-template-columns: 1fr auto; column-gap: 24px;
+    max-width: 640px;
+  }
+  .hero__tag, .hero__title, .hero__lede { grid-column: 1 / -1; }
+  .hero__lede { max-width: none; }
+  .hero__actions { grid-column: 1; grid-row: 4; align-self: end; margin-top: 36px; }
+  .hero__meta { grid-column: 1; grid-row: 5; line-height: 1; margin-top: 24px; }
+  .hero__photo { grid-column: 2; grid-row: 4 / span 2; align-self: end; width: 120px; margin-top: 28px; }
+  /* Centred on the text block. The negative margins let it be taller than the text without pushing the hero open. */
+  .hero__cloud {
+    --spare: max(0px, (100vw - var(--wrap) - 2 * var(--gutter)) / 2);
+    grid-column: 7 / -1; grid-row: 1; align-self: center;
+    height: 66vh; height: 66svh; max-height: 700px; margin-block: -30vh;
+    margin-right: calc(-.6 * var(--spare));
+  }
+}
 
 @media (max-width: 899px) {
   .hero { grid-template-columns: 1fr auto; grid-template-rows: none; row-gap: 0; column-gap: 16px; align-items: end; padding-top: 48px; }
@@ -50,4 +66,34 @@
   .hero__copy > .hero__title { grid-column: 1; grid-row: 3; }
   .hero__photo { grid-column: 2; grid-row: 2 / span 2; order: 0; width: clamp(76px, 22vw, 150px); }
   .hero__actions, .hero__meta { justify-self: start; }
+}
+
+/* ---------- A shape on one side, its words on the other ---------- */
+@media (min-width: 900px) {
+  .duo { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center; }
+  .duo > * { grid-row: 1; }
+  .duo > .cloud-slot { grid-column: 7 / -1; height: 66vh; height: 66svh; max-height: 700px; }
+  .duo > :not(.cloud-slot) { grid-column: 1 / span 6; }
+  .duo--flip > .cloud-slot { grid-column: 1 / span 6; }
+  .duo--flip > :not(.cloud-slot) { grid-column: 7 / -1; }
+}
+@media (max-width: 899px) {
+  .duo > .cloud-slot { height: 46vh; height: 46svh; margin-inline: calc(-.6 * var(--gutter)); }
+}
+.duo__text .label { margin-bottom: 20px; }
+.duo__text > p:not(.label) { margin: 24px 0 20px; max-width: 46ch; color: var(--ink-2); }
+.ask, .vr { padding-top: var(--space); }
+.ask .h2 { max-width: 12ch; }
+
+/* The photo sits under the words, cropped to the printed parts. */
+.vr__photo { display: block; overflow: hidden; margin-top: 36px; border-radius: 12px; max-width: 460px; }
+.vr__photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 78%; }
+
+/* Kirby Systems: black in CSS. While the cloud is in it, the engine paints the black instead (js/cloud.js),
+   and these two strips keep the section's own edges. */
+.ks .duo__text > p { color: rgb(var(--bg-rgb) / .75); }
+.ks { background-color: var(--ink); }
+.ks.is-live {
+  background: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 80px no-repeat,
+              linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 80px no-repeat;
 }
