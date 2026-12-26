@@ -109,7 +109,9 @@ const build = () => {
       }
       return { it, u, sc, o, z, k, x, y, turn, c, n };
     });
-    const shift = 0;
+    // Keep what can be seen in the middle of the page. A shelf wider than the screen only moves in to its margin.
+    const half = stage.clientWidth / 2 - margin;
+    const shift = to - from <= half * 2 ? -(from + to) / 2 : clamp(0, half - to, -half - from);
     floor.style.transform = `translateX(${((from + to) / 2 + shift).toFixed(1)}px) scaleX(${((to - from) / floor.offsetWidth * 1.12).toFixed(3)})`;
 
     at.forEach(({ it, u, sc, o, z, k, x, y, turn, c, n }) => {
