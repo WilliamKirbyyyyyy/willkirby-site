@@ -6,6 +6,7 @@ const root = document.documentElement;
 const slots = [...document.querySelectorAll('[data-cloud]')];
 const button = document.querySelector('[data-cloud-toggle]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const oneColumn = matchMedia('(max-width: 899px)'); // no room to travel beside the words: re-form in place
 const KEY = 'wk-motion-paused';
 
 let canvas = document.querySelector('#cloud');
@@ -28,9 +29,11 @@ const nearest = () => {
 const canvasSize = () => `${canvas.clientWidth}x${canvas.clientHeight}@${devicePixelRatio}`;
 
 /* ---------- dark sections ---------- */
-// A dark section is black in CSS. While its slot is the current one it turns see-through and the
-// engine paints the black instead. Its top and bottom strips stay CSS black, and the engine's black
-// stops inside them, so its edges are always the page's own even if the browser scrolls a frame ahead.
+// A dark section is black in CSS. While its slot is the current one, the section turns see-through
+// at the slot only (css/motion.css) and the engine paints the black behind it.
+// Phones can scroll the page a frame or two before the canvas catches up. So the engine's black
+// reaches past the slot on every side but stops short of the section's own edges, with most of
+// that slack on the side the scrolling needs. Neither edge ever shows.
 let band = null, bandColor = null;
 const darkOf = (slot) => slot && slot.closest('[data-cloud-dark]');
 const colorOf = (el) => getComputedStyle(el).backgroundColor.match(/[\d.]+/g).slice(0, 3).map((v) => v / 255);
@@ -41,10 +44,14 @@ const setBand = (el) => {
   else if (cloud) cloud.setDark(null);
   band = el;
 };
+let bandTop = 0;
 const placeBand = () => {
   if (!band) return;
-  const r = band.getBoundingClientRect(), inset = 40;
-  cloud.setDark({ x: r.left, y: r.top + inset, w: r.width, h: r.height - inset * 2, color: bandColor });
+  const r = band.getBoundingClientRect(), h = band.querySelector('[data-cloud]').getBoundingClientRect();
+  const up = r.top < bandTop, down = r.top > bandTop; // which way the page is moving
+  bandTop = r.top;
+  const top = (h.top - r.top) * (up ? .1 : down ? .9 : .5), bottom = (r.bottom - h.bottom) * (up ? .9 : down ? .1 : .5);
+  cloud.setDark({ x: r.left, y: r.top + top, w: r.width, h: r.height - top - bottom, color: bandColor });
 };
 
 // No WebGL2, a lost context or a failed download: each slot shows its own SVG instead.
@@ -66,8 +73,11 @@ const drawStill = (slot, tidy) => {
   const cw = canvas.clientWidth, ch = canvas.clientHeight, x = (cw - r.width) / 2, y = (ch - r.height) / 2;
   cloud.setDark(dark ? { x: 0, y: 0, w: cw, h: ch, color: colorOf(dark) } : null);
   cloud.setFrame({ x, y, w: r.width, h: r.height }, true);
-  if (+canvas.dataset.shape !== n) { canvas.dataset.shape = n; cloud.setShape(n); }
-  else if (tidy || !settled) cloud.settle();
+  if (+canvas.dataset.shape !== n) {
+    // Changing shape while running scatters the particles first, so the new one fills evenly.
+    canvas.dataset.shape = n;
+    cloud.play(); cloud.setShape(n); cloud.pause(); cloud.settle();
+  } else if (tidy || !settled) cloud.settle();
   else { cloud.step(1e-4); cloud.render(); }
   stepped = settled = true;
   cloud.setDark(null);
@@ -102,7 +112,7 @@ function track() {
   }
   canvas.style.visibility = '';
   const r = best.getBoundingClientRect(), before = band, switched = best !== current;
-  cloud.setFrame({ x: r.left, y: r.top, w: r.width, h: r.height }, switched && current ? 'ease' : false);
+  cloud.setFrame({ x: r.left, y: r.top, w: r.width, h: r.height }, switched && current ? (oneColumn.matches || 'ease') : false);
   if (switched) {
     current = best; changedAt = performance.now();
     canvas.dataset.shape = best.dataset.cloud; cloud.setShape(+best.dataset.cloud);
@@ -145,7 +155,7 @@ const measure = (now) => {
 
 const start = () => {
   size = canvasSize();
-  try { cloud = createCloud(canvas, { phone: small, reduced }); } catch { cloud = null; }
+  try { cloud = createCloud(canvas, { phone: small }); } catch { cloud = null; }
   if (!cloud) { giveUp(); return; }
   canvas.dataset.particles = small ? 65536 : 262144;
   canvas.dataset.shape = 0;

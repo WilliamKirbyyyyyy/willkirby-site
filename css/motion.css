@@ -79,6 +79,7 @@ html.anim .hero__frame { transform: none; animation: none; }
 }
 @media (max-width: 899px) {
   .duo > .cloud-slot { height: 46vh; height: 46svh; margin-inline: calc(-.6 * var(--gutter)); }
+  .vr > .cloud-slot { margin-inline: 0; } /* the straps make it the widest shape */
 }
 .duo__text .label { margin-bottom: 20px; }
 .duo__text > p:not(.label) { margin: 24px 0 20px; max-width: 46ch; color: var(--ink-2); }
@@ -89,11 +90,13 @@ html.anim .hero__frame { transform: none; animation: none; }
 .vr__photo { display: block; overflow: hidden; margin-top: 36px; border-radius: 12px; max-width: 460px; }
 .vr__photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 78%; }
 
-/* Kirby Systems: black in CSS. While the cloud is in it, the engine paints the black instead (js/cloud.js),
-   and these two strips keep the section's own edges. */
-.ks .duo__text > p { color: rgb(var(--bg-rgb) / .75); }
+/* Kirby Systems: black in CSS. While the cloud is in it, only the slot is see-through: the slot's shadow
+   is the section's black, and the engine paints the black behind the slot (js/cloud.js). */
 .ks { background-color: var(--ink); }
-.ks.is-live {
-  background: linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 80px no-repeat,
-              linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 80px no-repeat;
-}
+.ks .duo__text { position: relative; }
+.ks .duo__text > p { color: rgb(var(--bg-rgb) / .75); }
+.ks.is-live { background: none; overflow: hidden; overflow: clip; }
+.ks.is-live .cloud-slot { box-shadow: 0 0 0 200vmax var(--ink); }
+
+/* Denser glass, so the menu stays readable over the black section. */
+.nav__bar { background: rgba(255, 255, 255, .86); }
