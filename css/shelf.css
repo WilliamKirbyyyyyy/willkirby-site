@@ -153,6 +153,7 @@
 .cap { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-top: 20px; }
 .cap__row { display: grid; overflow: hidden; }
 .cap__row > span { grid-area: 1 / 1; }
+.cap__size { visibility: hidden; }
 .cap__name { font-size: var(--t-h2); font-weight: 600; line-height: 1.12; letter-spacing: -.035em; }
 .cap__date { margin-top: 6px; color: var(--ink-2); }
 .cap__line { font-size: var(--t-h3); line-height: 1.35; letter-spacing: -.01em; }

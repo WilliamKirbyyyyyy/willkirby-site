@@ -42,7 +42,11 @@ const build = () => {
 
   const cap = el('div', 'cap wrap');
   const text = el('div', 'cap__text');
-  const rows = ['name', 'date', 'line'].map((k) => { const r = el('p', `cap__row cap__${k}`); text.append(r); return [k, r]; });
+  const rows = ['name', 'date', 'line'].map((k) => { const r = el('p', `cap__row cap__${k}`); 
+    // Every book's words stand here unseen, so the row is always as tall as the longest and the buttons never move.
+    items.forEach((it) => { const s = el('span', 'cap__size'); s.setAttribute('aria-hidden', 'true'); s.textContent = it[k]; r.append(s); });
+    text.append(r); return [k, r];
+  });
   const icon = (d) => `<svg viewBox="0 0 14 14" aria-hidden="true"><path d="${d}"/></svg>`;
   const prev = el('button', 'round', icon('M9 2L4 7l5 5')), next = el('button', 'round', icon('M5 2l5 5-5 5'));
   prev.type = next.type = 'button';
@@ -146,7 +150,7 @@ const build = () => {
     });
     prev.disabled = i === 0; next.disabled = i === last;
     rows.forEach(([k, row]) => {
-      const old = [...row.children], now = el('span', '');
+      const old = [...row.querySelectorAll(':scope > :not(.cap__size)')], now = el('span', '');
       now.textContent = items[i][k]; row.append(now);
       if (first || reduced) { old.forEach((o) => o.remove()); return; }
       const opt = { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'both' };
