@@ -96,11 +96,22 @@ const drawStill = (slot, tidy) => {
 };
 const clearStills = () => slots.forEach((s) => s.classList.remove('has-still'));
 
+// The pause button sits in the bottom right corner of the picture it controls, and scrolls with it.
+let buttonAt = '';
+const placeButton = (slot) => {
+  if (!button || button.hidden) return;
+  const r = slot.getBoundingClientRect(), size = 44, edge = 12;
+  const x = Math.min(r.right, root.clientWidth - edge) - size, y = r.bottom + scrollY - size - edge;
+  const at = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+  if (at !== buttonAt) { buttonAt = at; button.style.transform = at; }
+};
+
 /* ---------- following the page ---------- */
 function track() {
   if (!cloud) return false;
   const best = nearest();
   if (button) button.classList.toggle('is-away', !best);
+  if (best) placeButton(best);
   if (still || userPaused) {
     canvas.dataset.mode = still ? 'still' : 'paused';
     canvas.style.visibility = 'hidden';

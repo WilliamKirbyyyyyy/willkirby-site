@@ -15,7 +15,7 @@
 .no-js .cloud-slot svg, .no-cloud .cloud-slot svg { display: block; }
 
 .motion-toggle {
-  position: fixed; right: 12px; bottom: 12px; z-index: 40;
+  position: absolute; left: 0; top: 0; z-index: 40; /* js/cloud.js puts it in the corner of the current picture, never over words */
   display: grid; place-items: center;
   width: 44px; height: 44px; padding: 0;
   border: 1px solid var(--line); border-radius: 50%;

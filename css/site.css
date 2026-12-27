@@ -157,7 +157,7 @@ html.lenis, html.lenis body { height: auto; }
   padding: 7px 7px 7px 22px;
   border-radius: 999px;
 }
-.nav__brand { font-weight: 600; text-decoration: none; letter-spacing: -.01em; margin-right: auto; }
+.nav__brand { white-space: nowrap; font-weight: 600; text-decoration: none; letter-spacing: -.01em; margin-right: auto; }
 .nav__links { display: flex; gap: 4px; }
 .nav__links a {
   position: relative; display: block; padding: 8px 12px;
@@ -177,6 +177,12 @@ html.lenis, html.lenis body { height: auto; }
   .nav__links a { padding: 8px 8px; }
   .nav__links a::after { left: 8px; right: 8px; }
   .nav__bar { padding-left: 18px; gap: 8px; }
+}
+@media (max-width: 380px) {
+  .nav__links { gap: 0; }
+  .nav__links a { padding-inline: 6px; }
+  .nav__links a::after { left: 6px; right: 6px; }
+  .nav .btn--sm { padding: 0 14px; }
 }
 
 /* ---------- Hero ---------- */
