@@ -1,5 +1,18 @@
 /* willkirby.co.uk v5. One grid, five type sizes, no glass and no glows. */
 
+/* Geist and Geist Mono, served from here. Trimmed to the characters the site uses: see tools/build_fonts.py. */
+@font-face { font-family: "Geist"; src: url("/fonts/geist.woff2") format("woff2"); font-weight: 400 860; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+/* Stand-ins while they load: system fonts scaled to Geist's width and height, so the text doesn't jump.
+   Arial on Windows, Mac and iPhone, Roboto on Android. */
+@font-face { font-family: "Geist Arial"; src: local("Arial"), local("ArialMT"); font-weight: 400; size-adjust: 103.8%; ascent-override: 96.82%; descent-override: 28.42%; line-gap-override: 0%; }
+@font-face { font-family: "Geist Arial"; src: local("Arial"), local("ArialMT"); font-weight: 500; size-adjust: 106.08%; ascent-override: 94.74%; descent-override: 27.81%; line-gap-override: 0%; }
+@font-face { font-family: "Geist Arial"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 860; size-adjust: 101.29%; ascent-override: 99.22%; descent-override: 29.12%; line-gap-override: 0%; }
+@font-face { font-family: "Geist Roboto"; src: local("Roboto"), local("Roboto-Regular"); font-weight: 400; size-adjust: 104.78%; ascent-override: 95.92%; descent-override: 28.15%; line-gap-override: 0%; }
+@font-face { font-family: "Geist Roboto"; src: local("Roboto Medium"), local("Roboto-Medium"); font-weight: 500; size-adjust: 106.1%; ascent-override: 94.72%; descent-override: 27.8%; line-gap-override: 0%; }
+@font-face { font-family: "Geist Roboto"; src: local("Roboto Bold"), local("Roboto-Bold"); font-weight: 600 860; size-adjust: 107.55%; ascent-override: 93.45%; descent-override: 27.43%; line-gap-override: 0%; }
+@font-face { font-family: "Geist Consolas"; src: local("Consolas"); font-weight: 400 500; size-adjust: 109.13%; ascent-override: 92.09%; descent-override: 27.03%; line-gap-override: 0%; }
+
 :root {
   /* One warm neutral family: every grey, line and shadow is built from these. */
   --bg: #F4F3EF;
@@ -14,8 +27,8 @@
   --accent-ink: #B83E00;      /* accent dark enough for text on --bg */
   --focus: var(--accent-ink); /* focus ring: 5.1:1 on --bg; dark sections switch it to --accent */
 
-  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --sans: "Geist", "Geist Arial", "Geist Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", "Geist Consolas", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   /* The whole type scale. */
   --t-display: clamp(3.5rem, 1.6rem + 7.4vw, 9.5rem);
