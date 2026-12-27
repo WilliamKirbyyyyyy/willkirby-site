@@ -72,13 +72,14 @@ const setUp = (title) => {
   if (hero) { setTimeout(done, time() + 200); return () => { if (title.classList.contains('is-done')) measure(); }; }
 
   // A title already on screen when the page opens stays as it is. The rest wait below the fold.
+  // The tall margin above catches titles that a fast scroll jumps straight past.
   const onScreen = title.getBoundingClientRect().top < innerHeight;
   split(onScreen);
   if (!onScreen) {
     const io = new IntersectionObserver((es) => {
       if (!es.some((e) => e.isIntersecting)) return;
       io.disconnect(); title.classList.add('is-seen'); setTimeout(done, time());
-    }, { rootMargin: '0px 0px -12% 0px' });
+    }, { rootMargin: '99999px 0px -12% 0px' });
     io.observe(title);
   }
   return () => split(title.classList.contains('is-seen'));
