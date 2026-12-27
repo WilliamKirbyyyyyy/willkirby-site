@@ -18,7 +18,7 @@ if (gl2) {
 
 self.onmessage = async ({ data: phone }) => {
   try {
-    const { createCloud } = await import('./cloud-engine.js');
+    const { createCloud } = await import(`./cloud-engine.js${self.location.search}`);
     const canvas = Object.assign(new OffscreenCanvas(64, 64), { clientWidth: 64, clientHeight: 64 });
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
     const later = gl && gl.getExtension('KHR_parallel_shader_compile');

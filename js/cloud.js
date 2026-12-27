@@ -13,7 +13,11 @@ let canvas = document.querySelector('#cloud');
 let createCloud, cloud = null, current = null;
 let small = innerWidth < 768, still = reduced, userPaused = false;
 let raf = 0, stepped = false, settled = false, changedAt = 0, size = '', rush = 0;
-let frames = 0, since = 0, measuring = true;
+let frames = 0, since = 0, measuring = true, checked = false;
+
+// index.html asks for this file with ?v=... The files it loads carry the same version, so a visitor
+// never gets a new cloud.js with an old engine. Change the number there whenever a cloud file changes.
+const version = new URL(import.meta.url).search;
 
 try { userPaused = localStorage.getItem(KEY) === '1'; } catch { /* storage blocked: start playing */ }
 
@@ -58,11 +62,30 @@ const placeBand = () => {
 
 // No WebGL2, a lost context or a failed download: each slot shows its own SVG instead.
 const giveUp = () => {
+  const old = cloud;
   cancelAnimationFrame(raf); raf = 0; cloud = null;
+  if (old) old.destroy();
+  clearStills();
   setBand(null);
   canvas.hidden = true;
   root.classList.add('no-cloud');
   if (button) button.hidden = true;
+};
+
+// Some phones run the shaders without an error and still get them wrong. So look once, soon after the
+// start: if the particles are bunched together or aren't numbers, show the photo instead.
+const looksRight = () => {
+  if (checked) return true;
+  checked = true;
+  const p = cloud.sample();
+  if (!p) return true; // this device can't say
+  const places = new Set();
+  for (let i = 0; i < p.length; i += 4) {
+    if (!(Math.hypot(p[i], p[i + 1], p[i + 2]) < 4)) return false;
+    places.add(`${Math.round(p[i] * 20)},${Math.round(p[i + 1] * 20)},${Math.round(p[i + 2] * 20)}`);
+  }
+  canvas.dataset.places = places.size; // about 200 of the 256 when all is well, 1 when they have collapsed
+  return places.size > 60;
 };
 
 /* ---------- still pictures ---------- */
@@ -93,6 +116,7 @@ const drawStill = (slot, tidy) => {
   pic.getContext('2d').drawImage(canvas, (x - b) * k, (y - b) * k, pic.width, pic.height, 0, 0, pic.width, pic.height);
   slot.classList.add('has-still');
   current = slot;
+  if (!looksRight()) giveUp();
 };
 const clearStills = () => slots.forEach((s) => s.classList.remove('has-still'));
 
@@ -149,7 +173,12 @@ function track() {
 const frame = (now) => {
   raf = requestAnimationFrame(frame);
   if (!track()) { cancelAnimationFrame(raf); raf = 0; return; }
-  if (rush > 0) { rush--; for (let i = 0; i < 3; i++) cloud.step(1 / 30); return; }
+  if (rush > 0) {
+    rush--;
+    for (let i = 0; i < 3; i++) cloud.step(1 / 30);
+    if (!rush && !looksRight()) giveUp();
+    return;
+  }
   measure(now);
 };
 const wake = () => { if (cloud && !raf) { frames = 0; frame(performance.now()); } };
@@ -174,7 +203,7 @@ const start = () => {
   if (!cloud) { giveUp(); return; }
   canvas.dataset.particles = small ? 65536 : 262144;
   canvas.dataset.shape = 0;
-  current = null; stepped = settled = false;
+  current = null; stepped = settled = checked = false;
   rush = 20; // the first frames run fast, so the shape can be read within a second
   const mine = canvas;
   mine.addEventListener('webglcontextlost', () => { if (mine === canvas) giveUp(); });
@@ -213,7 +242,7 @@ const warm = () => new Promise((done) => {
   const limit = setTimeout(end, 8000);
   try {
     if (!window.OffscreenCanvas) { end(); return; }
-    worker = new Worker('/js/cloud-warm.js', { type: 'module' });
+    worker = new Worker(`/js/cloud-warm.js${version}`, { type: 'module' });
     worker.onmessage = worker.onerror = end;
     worker.postMessage(small);
   } catch { end(); }
@@ -221,7 +250,7 @@ const warm = () => new Promise((done) => {
 
 const init = async () => {
   if (!window.WebGL2RenderingContext) { giveUp(); return; }
-  try { ({ createCloud } = await import('./cloud-engine.js')); } catch { giveUp(); return; }
+  try { ({ createCloud } = await import(`./cloud-engine.js${version}`)); } catch { giveUp(); return; }
   await warm();
   start();
   if (!cloud) return;

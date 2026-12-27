@@ -7,7 +7,8 @@
    cloud.setDark({ x, y, w, h, color })  rect in viewport px of a dark section, and its colour as [r, g, b] from 0 to 1:
                                       light particles are drawn on that colour, inside that rect only.
                                       Call every time you call setFrame while that section is current, null otherwise
-   cloud.setShape(n), cloud.play(), cloud.pause(), cloud.move(x, y), cloud.resize(), cloud.destroy() */
+   cloud.setShape(n), cloud.play(), cloud.pause(), cloud.move(x, y), cloud.resize(), cloud.destroy()
+   cloud.sample()                     a few particle positions, to check the shape is really there */
 export function createCloud(canvas, { paper = [.957, .953, .937], phone = false, reduced = false } = {}) {
 const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
 const full = gl && gl.getExtension('EXT_color_buffer_float');
@@ -16,8 +17,9 @@ let shape = 0;
 const SIDE = phone ? 256 : 512, COUNT = SIDE * SIDE;
 const VS = `#version 300 es
 out vec2 uv; void main(){ uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(uv*2.-1.,0,1); }`;
+/* Fragment shaders default to 16-bit whole numbers on many phones, which breaks hash4: always ask for highp int */
 const HEAD = `#version 300 es
-precision highp float; precision highp sampler2D; in vec2 uv; out vec4 o;
+precision highp float; precision highp int; precision highp sampler2D; in vec2 uv; out vec4 o;
 `;
 const program = (v, f) => {
   const p = gl.createProgram();
@@ -227,7 +229,7 @@ void main(){
   o=vec4(p,w);
 }`);
 const draw = program(`#version 300 es
-precision highp float; precision highp sampler2D;
+precision highp float; precision highp int; precision highp sampler2D;
 ` + HASH + `uniform sampler2D pos,dye; uniform int side; uniform mat4 mvp; uniform float time,size,gain,dark; out vec3 col;
 void main(){
   vec4 r=hash4(uint(gl_VertexID)),s=texelFetch(pos,ivec2(gl_VertexID%side,gl_VertexID/side),0);
@@ -243,7 +245,7 @@ void main(){
   col=mix(col,orange*4.*tw,spark);
   col*=gain*fade;
 }`, `#version 300 es
-precision highp float; in vec3 col; out vec4 o;
+precision highp float; precision highp int; in vec3 col; out vec4 o;
 void main(){ vec2 q=gl_PointCoord*2.-1.; float d=dot(q,q); if(d>1.) discard; o=vec4(col*(1.-d*.65),1); }`);
 
 const P = pair(SIDE, SIDE, !!full, gl.NEAREST);
@@ -309,6 +311,14 @@ const loop = now => {
   raf = requestAnimationFrame(loop);
 };
 const settle = () => { for (let i = 0; i < 90; i++) step(1 / 30); if (goal) render(); }; // still image when paused
+/* 256 particle positions as [x, y, z, w, ...], or null if this device can't read them back */
+const sample = () => {
+  const out = new Float32Array(1024);
+  while (gl.getError()) if (gl.isContextLost()) return null;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, P.read.fb);
+  gl.readPixels(SIDE / 2 - 32, SIDE / 2, 64, 4, gl.RGBA, gl.FLOAT, out);
+  return gl.getError() ? null : out;
+};
 const play = () => { if (running || reduced) return; running = true; prev = performance.now(); raf = requestAnimationFrame(loop); };
 const pause = () => { running = false; cancelAnimationFrame(raf); };
 const setShape = n => { if (n === shape) return; shape = n; if (running) burst = 1; else settle(); };
@@ -316,5 +326,5 @@ document.addEventListener('visibilitychange', () => { prev = performance.now(); 
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); pause(); canvas.hidden = true; }, { signal: ac.signal });
 const destroy = () => { pause(); ac.abort(); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
 resize();
-return { setFrame, setShape, setDark, play, pause, move, resize, settle, step, render, destroy, get running() { return running; } };
+return { setFrame, setShape, setDark, play, pause, move, resize, settle, step, render, sample, destroy, get running() { return running; } };
 }
