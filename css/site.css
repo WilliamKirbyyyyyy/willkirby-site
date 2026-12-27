@@ -336,7 +336,8 @@ html.lenis, html.lenis body { height: auto; }
   .ach__item { grid-template-columns: 1fr auto; }
   .ach__result { grid-column: 1 / -1; }
   .ach__name { grid-column: 1; }
-  .also { grid-template-columns: 1fr; }
+  .also { grid-template-columns: 1fr; gap: 0; }
+  .also__item + .also__item { border-top: 0; }
   .btn--lg { --h: 54px; padding: 0 24px; }
   .hero__actions .btn { flex: 1 1 auto; justify-content: center; }
 }

@@ -220,6 +220,7 @@ const warm = () => new Promise((done) => {
 });
 
 const init = async () => {
+  if (!window.WebGL2RenderingContext) { giveUp(); return; }
   try { ({ createCloud } = await import('./cloud-engine.js')); } catch { giveUp(); return; }
   await warm();
   start();
