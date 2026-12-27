@@ -315,7 +315,7 @@ html.lenis, html.lenis body { height: auto; }
 .beyond__head .h2 { max-width: 14ch; }
 .beyond__photo { grid-column: 1 / span 7; }
 .beyond__frame { overflow: hidden; border-radius: var(--radius); aspect-ratio: 3 / 2; }
-.beyond__frame img { width: 100%; height: 112%; object-fit: cover; }
+.beyond__frame img { width: 100%; height: 100%; object-fit: cover; }
 .beyond__photo figcaption { margin-top: 12px; font-size: var(--t-small); color: var(--ink-2); }
 .beyond__list { grid-column: 9 / span 4; display: grid; gap: 28px; align-content: start; }
 .beyond__list dt { font-weight: 600; margin-bottom: 4px; }
@@ -360,7 +360,6 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* ---------- Motion start states (only with html.anim) ---------- */
-html.anim .hero .mask__in { transform: translateY(105%); animation: rise 1.1s var(--ease) .1s forwards; }
 html.anim .hero__tag, html.anim .hero__lede, html.anim .hero__actions, html.anim .hero__meta {
   opacity: 0; animation: fade-up .9s var(--ease) forwards;
 }

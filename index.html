@@ -40,8 +40,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&amp;family=Geist+Mono:wght@400;500&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&amp;family=Geist+Mono:wght@400;500&amp;display=swap"></noscript>
   <link rel="preload" as="image" href="/img/will-hero-960.webp" imagesrcset="/img/will-hero-480.webp 480w, /img/will-hero-960.webp 960w" imagesizes="(min-width: 900px) 184px, 22vw">
   <link rel="stylesheet" href="/css/site.css">
   <link rel="stylesheet" href="/css/motion.css">
@@ -52,6 +52,7 @@
   <script src="/js/site.js" defer></script>
   <script src="/js/cloud.js" type="module"></script>
   <script src="/js/shelf.js" type="module"></script>
+  <script src="/js/titles.js" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -86,8 +87,9 @@
       </div>
       <div class="hero__copy">
         <p class="label hero__tag">RIVET 3.8 is live on the Microsoft Store</p>
-        <h1 class="hero__title" id="hero-title">
-          <span class="mask"><span class="mask__in">Will Kirby</span></span>
+        <h1 class="hero__title" id="hero-title" data-title>
+          <span class="sr-only">Will Kirby</span>
+          <span class="title__show" aria-hidden="true"><span class="title__line"><span class="title__ch" style="--i:0">W</span><span class="title__ch" style="--i:1">i</span><span class="title__ch" style="--i:2">l</span><span class="title__ch" style="--i:3">l</span> <span class="title__ch" style="--i:4">K</span><span class="title__ch" style="--i:5">i</span><span class="title__ch" style="--i:6">r</span><span class="title__ch" style="--i:7">b</span><span class="title__ch" style="--i:8">y</span></span></span>
         </h1>
         <p class="hero__lede">I built <b>RIVET</b>, a Windows system manager, and shipped it on the Microsoft Store while at school. It now runs its own AI assistant entirely on your PC.</p>
         <div class="hero__actions">
@@ -111,7 +113,7 @@
         <div class="cloud-slot" data-cloud="6" aria-hidden="true">
           <svg viewBox="184 61 1006 1006" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M330 352H428V653H330ZM330 670H428V945H330ZM454 352H684L857 448 831 602 720 668 678 670 935 945H772L553 682 530 670H454ZM472 484H728L770 515 746 560H472Z"/><path fill="#FF5A00" d="M1033 183L884 354 728 355 878 445 850 600 936 477 1044 470 938 412Z"/></svg>
         </div>
-        <h2 class="h2" id="work-title" data-split>From a PowerShell script to the Microsoft Store.</h2>
+        <h2 class="h2" id="work-title" data-title>From a PowerShell script to the Microsoft Store.</h2>
       </div>
 
       <!-- THE SHELF: a plain list here, stood up as boxes by js/shelf.js -->
@@ -219,7 +221,7 @@
       </div>
       <div class="duo__text">
         <p class="label">October 2026 · 3.7</p>
-        <h2 class="h2" id="ask-title" data-split>Ask RIVET, running on your PC</h2>
+        <h2 class="h2" id="ask-title" data-title>Ask RIVET, running on your PC</h2>
         <p>An assistant that answers questions about your machine from its own live readings, with a model that runs on-device.</p>
       </div>
     </section>
@@ -227,7 +229,7 @@
     <!-- HOW IT'S BUILT -->
     <section class="build wrap" aria-labelledby="build-title">
       <div class="build__intro">
-        <h2 class="h3" id="build-title">Run like a professional codebase.</h2>
+        <h2 class="h3" id="build-title" data-title>Run like a professional codebase.</h2>
         <p>I plan the architecture, write the specs and direct AI coding tools, then test, debug and ship each release myself. Version control on GitHub, tasks in Linear, Greptile reviewing code before every release, and 882 automated tests.</p>
       </div>
       <ol class="build__list">
@@ -253,7 +255,7 @@
           <svg viewBox="188 170 880 880" fill="currentColor" stroke="currentColor" stroke-width="24" stroke-linejoin="round" aria-hidden="true"><path d="M395 416L490 354V868L395 802ZM536 540L718 354H848L618 594H592ZM534 690L596 631H678L861 828V868H704Z"/></svg>
         </div>
         <div class="duo__text">
-          <h2 class="h2" id="ks-title" data-split>Software that runs on your machine and stays there.</h2>
+          <h2 class="h2" id="ks-title" data-title>Software that runs on your machine and stays there.</h2>
           <p>Kirby Systems is the brand I publish under. RIVET needs no account and sends no telemetry. Its only network connection is the AI model download, and that only happens if you agree.</p>
           <a class="link link--light" href="https://kirbysystems.uk">kirbysystems.uk <span aria-hidden="true">↗</span></a>
         </div>
@@ -263,7 +265,7 @@
     <!-- ACHIEVEMENTS -->
     <section class="ach wrap" id="achievements" aria-labelledby="ach-title">
       <div class="ach__head">
-        <h2 class="h2" id="ach-title" data-split>Competitions</h2>
+        <h2 class="h2" id="ach-title" data-title>Competitions</h2>
       </div>
       <ol class="ach__list">
         <li class="ach__item ach__item--top">
@@ -317,12 +319,12 @@
     <!-- BEYOND CODE -->
     <section class="beyond wrap" aria-labelledby="beyond-title">
       <div class="beyond__head">
-        <h2 class="h2" id="beyond-title" data-split>Choir, flute and the Royal Marines.</h2>
+        <h2 class="h2" id="beyond-title" data-title>Choir, flute and the Royal Marines.</h2>
       </div>
       <figure class="beyond__photo">
         <div class="beyond__frame">
           <img src="/img/choir-remembrance-2026-1280.webp" srcset="/img/choir-remembrance-2026-640.webp 640w, /img/choir-remembrance-2026-1280.webp 1280w"
-               sizes="(min-width: 961px) 58vw, 92vw" width="1280" height="853" loading="lazy" decoding="async" data-parallax="8"
+               sizes="(min-width: 961px) 58vw, 92vw" width="1280" height="853" loading="lazy" decoding="async"
                alt="Blundell's School choir in white surplices and red poppies, singing outside the chapel at the Remembrance service, November 2026">
         </div>
         <figcaption>Remembrance service, November 2026. Photo: Blundell's School</figcaption>
@@ -355,7 +357,7 @@
       </div>
       <div class="duo__text">
         <p class="label">Hardware · December 2026</p>
-        <h2 class="h2" id="vr-title" data-split>DIY VR Headset</h2>
+        <h2 class="h2" id="vr-title" data-title>DIY VR Headset</h2>
         <p>A working PC VR headset for SteamVR, with a parametric shell I designed and printed.</p>
         <a class="link" href="/projects/vr-headset/">See the build <span aria-hidden="true">→</span></a>
         <a class="vr__photo" href="/projects/vr-headset/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="/media/vr/web/flatlay-800.webp 800w, /media/vr/web/flatlay-1600.webp 1600w" sizes="(min-width: 900px) 44vw, 92vw"><img src="/media/vr/web/flatlay-1600.jpg" width="1600" height="1399" loading="lazy" decoding="async" alt=""></picture></a>
@@ -379,7 +381,7 @@
     <!-- CONTACT -->
     <section class="contact" id="contact" aria-label="Contact">
       <div class="wrap">
-        <h2 class="contact__title" id="contact-title"><a href="mailto:will@willkirby.co.uk" data-split>will@willkirby.co.uk</a></h2>
+        <h2 class="contact__title" id="contact-title"><a href="mailto:will@willkirby.co.uk" data-title>will@willkirby.co.uk</a></h2>
         <div class="contact__actions">
           <a class="btn btn--primary btn--lg" href="mailto:will@willkirby.co.uk" data-magnet>Email me</a>
           <a class="btn btn--ghost btn--lg" href="/will-kirby-cv.pdf" download data-magnet>Download CV <span class="btn__icon" aria-hidden="true">↓</span></a>

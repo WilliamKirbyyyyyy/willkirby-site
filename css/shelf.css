@@ -1,7 +1,6 @@
 /* The shelf: a plain list first, then boxes on a curved shelf once js/shelf.js has stood them up. */
 
 .shelf { margin-top: clamp(56px, 7vw, 104px); }
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- The list, as it reads without JavaScript ---------- */
 .rels[hidden] { display: none; }

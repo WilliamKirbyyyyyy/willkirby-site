@@ -29,6 +29,17 @@
 .motion-toggle .is-play, .motion-toggle.is-paused .is-pause { display: none; }
 .motion-toggle.is-paused .is-play { display: block; }
 
+/* ---------- Titles: letters roll up from behind a mask, once (js/titles.js) ---------- */
+.title__show, .title__line { display: block; }
+.title__line { white-space: nowrap; padding: .08em .1em .16em; margin: -.08em -.1em -.16em; }
+.title__ch { display: inline-block; }
+html.anim .hero .title__line, .is-split:not(.is-done) .title__line { overflow: hidden; }
+html.anim .hero .is-done .title__line { overflow: visible; }
+html.anim .hero .title__ch, .is-split:not(.is-done) .title__ch { transform: translateY(125%); }
+html.anim .hero .title__ch, .is-seen:not(.is-done) .title__ch { animation: letter .55s cubic-bezier(.16, .9, .2, 1) calc(var(--i) * 28ms) forwards; }
+@keyframes letter { to { transform: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; letter-spacing: 0; }
+
 /* ---------- Hero: words, buttons and photo in one block on the left, the W on the right ---------- */
 .hero__lede { text-wrap: pretty; }
 .hero__frame { border-radius: 12px; box-shadow: none; }
