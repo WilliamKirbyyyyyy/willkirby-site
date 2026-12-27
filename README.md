@@ -19,10 +19,11 @@ Motion is progressive. Without JavaScript, or with `prefers-reduced-motion`, eve
 ```
 index.html, rivet/, investigation/, about/, now/   the pages
 css/site.css      all styles (v5)
+fonts/            Geist and Geist Mono (woff2) and their licence
 js/site.js        all motion: GSAP 3.12.5 + ScrollTrigger and Lenis 1.1.13, self-hosted in js/vendor/
 img/              web-ready WebP images
 will-kirby-cv.pdf the CV (allowlisted in .assetsignore)
-tools/            build_inner.py (inner pages), optimize.py (images); not deployed
+tools/            build_inner.py (inner pages), build_fonts.py (fonts), optimize.py (images); not deployed
 ```
 
 ## Editing the inner pages
@@ -69,4 +70,21 @@ python tools/optimize.py
 
 Strip GPS data from photos, and never publish an IP address in a screenshot.
 
-Fonts: Geist and Geist Mono from Google Fonts.
+## Fonts
+
+Geist and Geist Mono are served from `fonts/`, trimmed to keep them small. They hold all of Basic Latin and Latin-1 (so é, £, © and ½ work), curly quotes, dashes, the minus sign, the ellipsis, bullets and the arrows → ↓ ↗. Anything else shows in a system font until it is added.
+
+To add characters or weights:
+
+1. Add the character's code to `KEEP` in `tools/build_fonts.py`, or change the weights in `FONTS`. If you change the weights, update the `@font-face` rules at the top of `css/site.css` too.
+2. From [google/fonts](https://github.com/google/fonts/tree/main/ofl), download `ofl/geist/Geist[wght].ttf` and `ofl/geistmono/GeistMono[wght].ttf` into one folder outside this repo, and rename them `Geist.ttf` and `GeistMono.ttf`.
+3. Run:
+
+```bash
+pip install fonttools brotli
+python tools/build_fonts.py path/to/that/folder
+```
+
+It prints each file's size and lists any character the font doesn't have. U+00AD, the invisible soft hyphen, is always listed and is fine.
+
+The licence is the SIL Open Font License, in `fonts/OFL.txt`. Keep it next to the font files.

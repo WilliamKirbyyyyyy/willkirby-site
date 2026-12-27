@@ -1,6 +1,7 @@
-"""Builds /fonts/ from the official Geist sources: only the weights and characters the site uses.
+"""Builds /fonts/ from the official Geist sources: only the weights and characters the site needs.
 
-Run it again after adding a character the site hasn't used before (an accent, a new symbol):
+Accents, pounds, curly quotes, dashes and the usual symbols are already in. Run it again only for
+something new, such as another arrow or alphabet:
   1. Download Geist[wght].ttf as Geist.ttf and GeistMono[wght].ttf as GeistMono.ttf from
      https://github.com/google/fonts (ofl/geist and ofl/geistmono) into one folder.
   2. pip install fonttools brotli
@@ -18,11 +19,20 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = [ROOT / "index.html"] + [p for d in ("about", "now", "rivet", "investigation", "projects") for p in (ROOT / d).rglob("*.html")]
 CODE = list((ROOT / "js").glob("*.js")) + list((ROOT / "css").glob("*.css"))
 # Titles grow from 600 to 860 under the pointer (js/titles.js), so Geist keeps that whole range.
+# Always kept, even if no page uses them today. Written as codes so they can't be mistyped.
+KEEP = [
+    *range(0x20, 0x7F),                              # Basic Latin
+    *range(0xA0, 0x100),                             # Latin-1: accents, pound, copyright, degree, fractions
+    0x2018, 0x2019, 0x201A, 0x201C, 0x201D, 0x201E,  # curly quotes
+    0x2013, 0x2014, 0x2212,                          # en dash, em dash, minus
+    0x2022, 0x2026,                                  # bullet, ellipsis
+    0x2192, 0x2193, 0x2197,                          # arrows: right, down, up-right
+]
 FONTS = {"Geist.ttf": ("geist.woff2", 400, 860), "GeistMono.ttf": ("geist-mono.woff2", 400, 500)}
 
 source = Path(sys.argv[1])
-text = html.unescape("".join(p.read_text(encoding="utf-8") for p in PAGES + CODE)) + "\u00a0"
-chars = {ord(c) for c in text if c.isprintable() or c == "\u00a0"} | set(range(0x20, 0x7F))
+text = html.unescape("".join(p.read_text(encoding="utf-8") for p in PAGES + CODE))
+chars = {ord(c) for c in text if c.isprintable()} | set(KEEP)
 
 (ROOT / "fonts").mkdir(exist_ok=True)
 for name, (out, low, high) in FONTS.items():
