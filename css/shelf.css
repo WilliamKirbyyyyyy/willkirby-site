@@ -183,11 +183,11 @@ button.btn { cursor: pointer; color: inherit; }
 }
 .unbox::backdrop { background: none; }
 .unbox__in { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 40px; align-items: center; min-height: 100%; max-width: calc(var(--wrap) + var(--gutter) * 2); margin: auto; padding: 88px var(--gutter) 56px; }
-.unbox__text { grid-column: 1 / span 5; }
+.unbox__text { grid-column: 1 / span 5; container-type: inline-size; }
 .unbox__shot { grid-column: 6 / -1; justify-self: end; }
 .unbox__shot img { display: block; width: auto; max-width: 100%; max-height: 78vh; max-height: 78svh; border-radius: 2px; }
 .unbox__shot .script { width: min(46vw, 640px); aspect-ratio: 16 / 10; border: 1px solid rgb(238 237 240 / .35); }
-.unbox__title { margin: 12px 0 0 -.03em; font-size: clamp(3rem, 1.6rem + 4.6vw, 6.5rem); font-weight: 600; line-height: 1; letter-spacing: -.05em; }
+.unbox__title { margin: 12px 0 0 -.03em; font-size: clamp(2.75rem, 1.6rem + 3.2vw, 5.25rem); font-size: min(clamp(3rem, 1.6rem + 4.6vw, 6.5rem), 17.4cqi); /* never wider than its column */ font-weight: 600; line-height: 1; letter-spacing: -.05em; }
 .unbox__title .mask { padding-bottom: .12em; margin-bottom: 0; }
 .unbox__line { margin-top: 12px; font-size: var(--t-h3); font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
 .unbox__copy { margin-top: 16px; max-width: 46ch; }
@@ -199,7 +199,8 @@ button.btn { cursor: pointer; color: inherit; }
 .unbox.box--r38 .unbox__link { color: #F4F3EF; }
 .unbox__close { position: fixed; top: 16px; right: var(--gutter); z-index: 1; height: 48px; padding: 0 22px; border: 1px solid currentColor; border-radius: 999px; background: var(--c); color: inherit; font: 500 1rem/1 var(--sans); cursor: pointer; }
 @media (max-width: 899px) {
-  .unbox__text, .unbox__shot { grid-column: 1 / -1; justify-self: start; }
+  .unbox__text, .unbox__shot { grid-column: 1 / -1; }
+  .unbox__shot { justify-self: start; }
   .unbox__in { align-content: start; }
   .unbox__shot .script { width: calc(100vw - 2 * var(--gutter)); }
 }
