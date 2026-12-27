@@ -85,6 +85,8 @@ pip install fonttools brotli
 python tools/build_fonts.py path/to/that/folder
 ```
 
-It prints each file's size and lists any character the font doesn't have. U+00AD, the invisible soft hyphen, is always listed and is fine.
+4. Raise `?v=1` to the next number in the `@font-face` rules in `css/site.css`, the preload line in `index.html` and the same line in `tools/build_inner.py`, then run `python tools/build_inner.py`. Browsers keep fonts for a year (see `_headers`), so without this returning visitors keep the old ones.
+
+The build prints each file's size and lists any character the font doesn't have. U+00AD, the invisible soft hyphen, is always listed and is fine.
 
 The licence is the SIL Open Font License, in `fonts/OFL.txt`. Keep it next to the font files.

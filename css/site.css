@@ -1,8 +1,8 @@
 /* willkirby.co.uk v5. One grid, five type sizes, no glass and no glows. */
 
 /* Geist and Geist Mono, served from here. Trimmed to the characters the site uses: see tools/build_fonts.py. */
-@font-face { font-family: "Geist"; src: url("/fonts/geist.woff2") format("woff2"); font-weight: 400 860; font-display: swap; }
-@font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("/fonts/geist.woff2?v=1") format("woff2"); font-weight: 400 860; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono.woff2?v=1") format("woff2"); font-weight: 400 500; font-display: swap; }
 /* Stand-ins while they load: system fonts scaled to Geist's width and height, so the text doesn't jump.
    Arial on Windows, Mac and iPhone, Roboto on Android. */
 @font-face { font-family: "Geist Arial"; src: local("Arial"), local("ArialMT"); font-weight: 400; size-adjust: 103.8%; ascent-override: 96.82%; descent-override: 28.42%; line-gap-override: 0%; }
