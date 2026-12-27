@@ -13,6 +13,8 @@
 .cloud-still { position: absolute; display: none; max-width: none; }
 .has-still > .cloud-still { display: block; }
 .no-js .cloud-slot svg, .no-cloud .cloud-slot svg { display: block; }
+/* A still is a little bigger than its slot, for loose particles. The words beside it always stay on top. */
+.cloud-slot ~ *, .cloud-slot ~ .hero__copy > * { position: relative; z-index: 1; }
 
 .motion-toggle {
   position: absolute; left: 0; top: 0; z-index: 40; /* js/cloud.js puts it in the corner of the current picture, never over words */
