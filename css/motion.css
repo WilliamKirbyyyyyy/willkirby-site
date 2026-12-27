@@ -109,5 +109,12 @@ html.anim .hero__frame { transform: none; animation: none; }
 .ks.is-live { background: none; overflow: hidden; overflow: clip; }
 .ks.is-live .cloud-slot { box-shadow: 0 0 0 200vmax var(--ink); }
 
-/* Denser glass, so the menu stays readable over the black section. */
-.nav__bar { background: rgba(255, 255, 255, .86); }
+/* Dates and facts in the same type as the shelf's, not small typewriter labels. */
+.label, .ach__year, .hero__tag { font: 400 1rem/1.4 var(--sans); letter-spacing: 0; }
+.ach__year { font-variant-numeric: tabular-nums; }
+
+/* The numbers read as one line of plain words. */
+.stats { display: flex; flex-wrap: wrap; gap: .1em 1.1em; padding-top: 28px; font-size: clamp(2.125rem, 1rem + 3vw, 3.75rem); line-height: 1.1; letter-spacing: -.04em; }
+.stats > div { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: .24em; padding: 0; }
+.stats dd { margin: 0; font-size: inherit; letter-spacing: inherit; line-height: inherit; }
+.stats .label { font: inherit; letter-spacing: inherit; text-transform: lowercase; }

@@ -1,4 +1,4 @@
-/* willkirby.co.uk v5. One grid, five type sizes, glass in one place (the nav). */
+/* willkirby.co.uk v5. One grid, five type sizes, no glass and no glows. */
 
 :root {
   /* One warm neutral family: every grey, line and shadow is built from these. */
@@ -97,18 +97,8 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---------- Glass (nav only) ---------- */
 .glass {
-  background: rgba(255, 255, 255, .58);
-  -webkit-backdrop-filter: blur(20px) saturate(1.7);
-  backdrop-filter: blur(20px) saturate(1.7);
-  border: 1px solid rgba(255, 255, 255, .75);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .9),
-    inset 0 -1px 0 rgb(var(--ink-rgb) / .04),
-    0 1px 2px rgb(var(--ink-rgb) / .06),
-    0 12px 32px -12px rgb(var(--ink-rgb) / .22);
-}
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass { background: rgba(255, 255, 255, .94); }
+  background: var(--surface); /* solid now: the menu was frosted glass */
+  border: 1px solid var(--line);
 }
 
 /* ---------- Buttons ---------- */
@@ -127,16 +117,8 @@ html.lenis, html.lenis body { height: auto; }
 .btn--lg { --h: 60px; padding: 0 30px; font-size: 1.0625rem; }
 .btn--primary {
   background: var(--accent); color: var(--ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 8px 20px -8px rgba(255, 90, 0, .7);
 }
 .btn--primary:hover { background: #FF6D1F; }
-/* The bigger hover shadow sits on a layer that fades in, so only opacity animates. */
-.btn--primary { position: relative; }
-.btn--primary::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: 0 12px 28px -8px rgba(255, 90, 0, .8); opacity: 0; transition: opacity .25s;
-}
-.btn--primary:hover::after { opacity: 1; }
 .btn--ghost { border: 1px solid var(--line); background: var(--surface); }
 .btn--ghost:hover { border-color: var(--ink); }
 .btn__icon { display: inline-block; transition: transform .35s var(--ease); }
@@ -327,7 +309,7 @@ html.lenis, html.lenis body { height: auto; }
   padding-top: var(--space);
   display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
 }
-.also__item { padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.also__item { padding: 24px 0; border-block: 1px solid var(--line); }
 .also__item p:not(.label) { margin: 12px 0 18px; color: var(--ink-2); font-size: 1rem; }
 
 /* ---------- Contact ---------- */
