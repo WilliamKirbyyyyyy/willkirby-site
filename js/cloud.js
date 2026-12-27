@@ -205,8 +205,23 @@ const onResize = () => {
   onScroll();
 };
 
+// The shaders compile in a worker first (js/cloud-warm.js), so the page never freezes. If that can't
+// work here, or takes too long, the cloud starts anyway.
+const warm = () => new Promise((done) => {
+  let worker;
+  const end = () => { clearTimeout(limit); if (worker) worker.terminate(); done(); };
+  const limit = setTimeout(end, 8000);
+  try {
+    if (!window.OffscreenCanvas) { end(); return; }
+    worker = new Worker('/js/cloud-warm.js', { type: 'module' });
+    worker.onmessage = worker.onerror = end;
+    worker.postMessage(small);
+  } catch { end(); }
+});
+
 const init = async () => {
   try { ({ createCloud } = await import('./cloud-engine.js')); } catch { giveUp(); return; }
+  await warm();
   start();
   if (!cloud) return;
   if (button && !reduced) {
