@@ -16,7 +16,7 @@
 @media (max-width: 760px) { .rel__text, .rel__shot { grid-column: 1 / -1; } }
 
 /* ---------- The colours of each box. Taken from the thing itself ---------- */
-.box--temu { --c: #FFFFFF; --t: #13120F; --v: #13120F; --crop-w: .5; --crop-x: .01; --crop-y: .053; }
+.box--temu { --c: #FFFFFF; --t: #13120F; --v: #13120F; --crop-w: 1; --crop-x: 0; --crop-y: .027; }
 .box--r2   { --c: #012456; --t: #EEEDF0; --v: #FFD23F; }
 .box--r30  { --c: #17181A; --t: #F4F3EF; --v: #FF5A00; --crop-w: .37; --crop-x: .132; --crop-y: .06; }
 .box--xp   { --c: #214FA1; --t: #ECE9D6; --v: #ECE9D6; --crop-w: .44; --crop-x: 0; --crop-y: .02; }
@@ -126,7 +126,11 @@
 .box__title span { display: block; }
 .box__title span + span { color: var(--v); }
 .box--vr .box__title { font-size: calc(var(--H) * .135); line-height: 1; }
-.box--temu .box__title { font-size: calc(var(--H) * .102); line-height: 1.05; }
+/* One line, so the photo, the listing and its price all fit under it. */
+.box--temu .box__title { top: calc(var(--H) * .034); font-size: calc(var(--H) * .068); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.box--temu .box__title span { display: inline; }
+.box--temu .box__title span + span::before { content: " "; }
+.box--temu .box__art { height: 87%; }
 /* Printed on the board, clear of the hinge. */
 .box__art { position: absolute; inset: auto 0 0 calc(var(--H) * .06); height: 58%; overflow: hidden; background: var(--shade); }
 .box__art img {
