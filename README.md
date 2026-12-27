@@ -1,6 +1,6 @@
 # willkirby.co.uk
 
-My personal site. Plain HTML, CSS and JavaScript: no framework, no build step, no trackers.
+My personal site. Plain HTML, CSS and JavaScript: no framework and no build step. It has no ads or advertising trackers, and uses Cloudflare Web Analytics for visitor counts.
 
 ## What's in it (v5, branch v5-remake)
 
