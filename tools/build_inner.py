@@ -182,11 +182,11 @@ rivet_body = head(
       </figure>
       <dl class="facts" style="margin-top: clamp(48px, 6vw, 80px)">
         <div><dt class="label">Current version</dt><dd>3.8</dd></div>
-        <div><dt class="label">Store installs</dt><dd data-count="93">93</dd></div>
-        <div><dt class="label">2.x downloads</dt><dd data-count="137">137</dd></div>
+        <div><dt class="label">Store installs</dt><dd data-count="125">125</dd></div>
+        <div><dt class="label">2.x downloads</dt><dd data-count="141">141</dd></div>
         <div><dt class="label">Built with</dt><dd>.NET 10</dd></div>
       </dl>
-      <p class="stats__note">Store figures from Partner Center, 10 December 2026: 93 installs across 29 countries from 543 listing views, a 17.1% conversion rate. itch.io figure as of 7 December 2026.</p>
+      <p class="stats__note">Store figures from Partner Center, 2 January 2027: 125 installs across 38 countries from 816 listing views, a 15.3% conversion rate. itch.io figure as of 2 January 2027.</p>
     </div>
 
     <section class="section wrap" aria-labelledby="story-title">
@@ -196,7 +196,7 @@ rivet_body = head(
       </div>
       <ol class="rows">
         <li data-reveal><span class="rows__key">1.0</span><h3 class="rows__title">Jarvis</h3><p class="rows__text">A personal productivity tool. Never shipped, but it started everything.</p></li>
-        <li data-reveal><span class="rows__key">2.x</span><h3 class="rows__title">PowerShell</h3><p class="rows__text">Thousands of lines in a single script. Released on itch.io in Free, Lite and Pro tiers: 137 downloads. <a class="link" href="https://github.com/WilliamKirbyyyyyy/rivet-2">Source on GitHub</a></p></li>
+        <li data-reveal><span class="rows__key">2.x</span><h3 class="rows__title">PowerShell</h3><p class="rows__text">Thousands of lines in a single script. Released on itch.io in Free, Lite and Pro tiers: 141 downloads. <a class="link" href="https://github.com/WilliamKirbyyyyyy/rivet-2">Source on GitHub</a></p></li>
         <li data-reveal><span class="rows__key">3.0 to 3.3</span><h3 class="rows__title">Native app</h3><p class="rows__text">Rebuilt from scratch in C# with .NET 10 and WPF. Live on the Microsoft Store since 29 July 2026.</p></li>
         <li data-reveal><span class="rows__key">3.5</span><h3 class="rows__title">Guard &amp; rollback</h3><p class="rows__text">Eleven new features, including a first-run checkup, Guard &amp; Restore and roll back to a date.</p></li>
         <li data-reveal><span class="rows__key">3.6</span><h3 class="rows__title">Ten languages, new looks</h3><p class="rows__text">Translated into nine more languages, with new themes that each have their own layout, all meeting WCAG AA contrast.</p></li>
@@ -436,7 +436,7 @@ about_body = head(
           <p class="label">Music</p>
           <h2 class="h2" id="music-title" data-split>Four choirs and a flute.</h2>
           <p>I sing in four choirs at Blundell’s: the Full Choir, Chamber Choir, Boys’ Close Harmony and Cantorum. I also play in the Senior Orchestra and the Junior Instrumental Ensemble.</p>
-          <p>Highlights so far: concerts at Exeter Cathedral and Bath Abbey, a tour to Vienna singing at <b>St Stephen’s Cathedral</b> and St Peter’s Church, and this term’s Halloween concert, with the Lacrimosa and the Dies Irae.</p>
+          <p>Highlights so far: concerts at Exeter Cathedral and Bath Abbey, a tour to Vienna singing at <b>St Stephen’s Cathedral</b> and St Peter’s Church, and the 2026 Halloween concert, with the Lacrimosa and the Dies Irae.</p>
           <p><b>ABRSM Grade 3 Flute with Merit</b> (2026). I was awarded a year of funded singing lessons and I’m working towards Grade 5 Singing and Grade 4 Flute.</p>
         </div>
       </div>
@@ -450,7 +450,7 @@ about_body = head(
       </div>
       <ul class="rows rows--two">
         <li data-reveal><span>Cadet, Royal Marines section, Combined Cadet Force</span><span class="label">CCF</span></li>
-        <li data-reveal><span>Movember: <a class="link" href="https://uk.movember.com/mospace/15556991">2,580 pull-ups (1,500 plus 5 for every £1 donated), £216 raised, finishing over the Christmas holidays</a></span><span class="label">In progress</span></li>
+        <li data-reveal><span>Movember: <a class="link" href="https://uk.movember.com/mospace/15556991">2,580 pull-ups (1,500 plus 5 for every £1 donated), £216 raised, still going</a></span><span class="label">In progress</span></li>
         <li data-reveal><span>School Council representative for Francis House (previously School House)</span><span class="label">Two houses</span></li>
         <li data-reveal><span>Senior interhouse debating competition</span><span class="label">Competed</span></li>
         <li data-reveal><span>Was House Captain and a STEM Ambassador in Year 8</span><span class="label">Leadership</span></li>
@@ -516,7 +516,7 @@ page('/about/', 'About · Will Kirby', 'Student and indie developer at Blundell�
 
 
 # ---------------- Now ----------------
-now_body = head('Now · December 2026', 'What I’m on now.', 'Live means it’s out. Done means it’s finished. In progress means I’m working on it now. Planned means it hasn’t started yet.') + """
+now_body = head('Now · January 2027', 'What I’m on now.', 'Live means it’s out. Done means it’s finished. In progress means I’m working on it now. Planned means it hasn’t started yet.') + """
     <section class="section wrap" style="padding-top: clamp(56px, 7vw, 96px)" aria-label="Now">
       <ul class="now">
         <li data-reveal><h2>Shipping</h2><ul><li><span class="status">Live</span>RIVET 3.8</li><li><span class="status">Live</span>RIVET XP 1.1</li></ul></li>
@@ -524,7 +524,7 @@ now_body = head('Now · December 2026', 'What I’m on now.', 'Live means it’s
         <li data-reveal><h2>Building</h2><ul><li><span class="status">Done</span><a class="link" href="/projects/vr-headset/">A DIY VR headset</a></li><li><span class="status">In progress</span>A beetle watch for GCSE 3D Design</li><li><span class="status">In progress</span>A CREST high-altitude balloon</li></ul></li>
         <li data-reveal><h2>Planning</h2><ul><li><span class="status">Planned</span>An entry for CERN Beamline for Schools 2028</li></ul></li>
       </ul>
-      <p class="label" style="margin-top:24px">Last updated 12 December 2026</p>
+      <p class="label" style="margin-top:24px">Last updated 2 January 2027</p>
     </section>
 """
 page('/now/', 'Now · Will Kirby', 'What Will Kirby is working on now.', now_body, '/#contact', 'Contact')
